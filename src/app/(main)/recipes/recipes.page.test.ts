@@ -15,6 +15,9 @@ jest.mock(
     }),
     { virtual: true }
 );
+jest.mock("@/utils/server/getUserIdFromCookies", () => ({
+    getUserIdFromCookies: jest.fn().mockResolvedValue(null),
+}));
 
 jest.mock("@/utils/client", () => ({
     client: { fetch: jest.fn() },
@@ -34,7 +37,7 @@ jest.mock("@/utils/getRecipeById", () => ({
 
 jest.mock("./RecipesClient", () => ({
     __esModule: true,
-    default: jest.fn(({ initialRecipes, initialFavorites, hasActiveFilters, recipesError }: { initialRecipes?: unknown[]; initialFavorites?: string[]; hasActiveFilters?: boolean; recipesError?: boolean }) =>
+    default: jest.fn(({ initialRecipes, initialFavorites, hasActiveFilters, recipesError, filters }: { initialRecipes?: unknown[]; initialFavorites?: string[]; hasActiveFilters?: boolean; recipesError?: boolean; filters?: Partial<FilterState> }) =>
         React.createElement("div", {
             "data-testid": "recipes-client",
             "data-props": JSON.stringify({
@@ -53,6 +56,7 @@ jest.mock("@/utils/server/getUserFromCookies", () => ({
 
 import RecipesPage from "./page";
 import { getRecipesForCards } from "@/utils/getRecipesForCards";
+import { FilterState } from "@/models/filters";
 
 const mockedGetRecipesForCards = getRecipesForCards as jest.MockedFunction<typeof getRecipesForCards>;
 

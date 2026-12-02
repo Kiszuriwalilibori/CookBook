@@ -79,5 +79,5 @@ export default async function RecipesPage({ searchParams }: RecipesPageProps) {
         console.error("Error fetching favorites:", err);
     }
 
-    return <RecipesClient initialRecipes={initialRecipes} initialFavorites={initialFavorites} hasActiveFilters={hasActiveFilters} recipesError={recipesError} />;
+    return <RecipesClient filters={filters} initialRecipes={initialRecipes} initialFavorites={initialFavorites} hasActiveFilters={hasActiveFilters} recipesError={recipesError} />;
 }

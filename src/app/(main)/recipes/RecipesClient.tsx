@@ -15,6 +15,8 @@ import { LastRecipes } from "@/utils/LastRecipes";
 
 import type { Recipe } from "@/types";
 import { useAdminRefetch, useHydrateSSR, useNonAdminRefetch } from "./effects";
+import ActiveRecipeFilters from "./ActiveRecipeFilters";
+import type { FilterState } from "@/models/filters";
 
 import { useFavoritesStore } from "@/stores/useFavoritesStore";
 
@@ -22,10 +24,11 @@ interface RecipesClientProps {
     initialRecipes: Recipe[];
     initialFavorites: string[];
     hasActiveFilters: boolean;
+    filters: Partial<FilterState>;
     recipesError: boolean;
 }
 
-export default function RecipesClient({ initialRecipes, initialFavorites, hasActiveFilters, recipesError }: RecipesClientProps) {
+export default function RecipesClient({ initialRecipes, filters, initialFavorites, hasActiveFilters, recipesError }: RecipesClientProps) {
     const [displayRecipes, setDisplayRecipes] = useState<Recipe[]>(initialRecipes);
     const router = useRouter();
 
@@ -49,6 +52,7 @@ export default function RecipesClient({ initialRecipes, initialFavorites, hasAct
         return (
             <Box sx={pageContainerStyle}>
                 <PageTitle title="Przepisy" />
+                <ActiveRecipeFilters filters={filters} hasActiveFilters={hasActiveFilters} />
 
                 {recipesError ? (
                     <EmptyState title="Nie udało się załadować przepisów" description="Spróbuj ponownie później." />
@@ -66,6 +70,7 @@ export default function RecipesClient({ initialRecipes, initialFavorites, hasAct
     return (
         <Box sx={pageContainerStyle}>
             <PageTitle title="Przepisy" />
+            <ActiveRecipeFilters filters={filters} hasActiveFilters={hasActiveFilters} />
             <Grid container spacing={3} justifyContent="center">
                 {displayRecipes.map(recipe => (
                     <Grid

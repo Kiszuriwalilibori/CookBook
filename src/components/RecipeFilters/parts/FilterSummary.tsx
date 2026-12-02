@@ -22,8 +22,11 @@ const icons = {
     "source.author": "✍️",
     "source.where": "📍",
 };
+// interface FilterSummaryProps {
+//     filters: FilterState;
+// }
 interface FilterSummaryProps {
-    filters: FilterState;
+    filters: Partial<FilterState>;
 }
 
 export default function FilterSummary({ filters }: FilterSummaryProps) {
