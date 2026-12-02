@@ -6,7 +6,7 @@ import { Grid, Box, Typography } from "@mui/material";
 import { PageTitle } from "@/components";
 import { RecipeCard } from "@/components/RecipeCard/RecipeCard";
 
-import { useRouter } from "next/navigation";
+// import { useRouter } from "next/navigation";
 import SearchOffIcon from "@mui/icons-material/SearchOff";
 import { EmptyState } from "@/components/EmptyState";
 
@@ -30,7 +30,7 @@ interface RecipesClientProps {
 
 export default function RecipesClient({ initialRecipes, filters, initialFavorites, hasActiveFilters, recipesError }: RecipesClientProps) {
     const [displayRecipes, setDisplayRecipes] = useState<Recipe[]>(initialRecipes);
-    const router = useRouter();
+    // const router = useRouter();
 
     useHydrateSSR(initialRecipes, setDisplayRecipes);
 
@@ -57,7 +57,7 @@ export default function RecipesClient({ initialRecipes, filters, initialFavorite
                 {recipesError ? (
                     <EmptyState title="Nie udało się załadować przepisów" description="Spróbuj ponownie później." />
                 ) : hasActiveFilters ? (
-                    <EmptyState icon={<SearchOffIcon />} title="Nie znaleziono przepisów" description="Spróbuj zmienić filtry i wyszukaj ponownie." actionLabel="Wyczyść filtry" onAction={() => router.push("/recipes")} />
+                    <EmptyState icon={<SearchOffIcon />} title="Nie znaleziono przepisów" description="Spróbuj zmienić filtry i wyszukaj ponownie." /*actionLabel="Wyczyść filtry" onAction={() => router.push("/recipes")} */ />
                 ) : (
                     <Typography variant="h6" textAlign="center" mt={4}>
                         Brak przepisów do wyświetlenia.

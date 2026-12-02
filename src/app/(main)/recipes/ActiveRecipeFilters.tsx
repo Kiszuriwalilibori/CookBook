@@ -1,6 +1,10 @@
 "use client";
 
-import { Box } from "@mui/material";
+import { Box, Button } from "@mui/material";
+import ClearIcon from "@mui/icons-material/Clear";
+import { useRouter } from "next/navigation";
+
+import { containerSx, clearButtonSx } from "./ActiveRecipeFilters.styles";
 
 import { FilterSummary } from "@/components/RecipeFilters/parts";
 import type { FilterState } from "@/models/filters";
@@ -11,15 +15,17 @@ interface ActiveRecipeFiltersProps {
 }
 
 export default function ActiveRecipeFilters({ filters, hasActiveFilters }: ActiveRecipeFiltersProps) {
+    const router = useRouter();
+
     return (
-        <Box
-            sx={{
-                minHeight: 36,
-                visibility: hasActiveFilters ? "visible" : "hidden",
-            }}
-            aria-hidden={!hasActiveFilters}
-        >
+        <Box sx={containerSx(hasActiveFilters)} aria-hidden={!hasActiveFilters}>
             <FilterSummary filters={filters} />
+
+            {hasActiveFilters && (
+                <Button sx={clearButtonSx} variant="contained" color="secondary" size="small" startIcon={<ClearIcon />} onClick={() => router.push("/recipes")}>
+                    Wyczyść filtry
+                </Button>
+            )}
         </Box>
     );
 }
