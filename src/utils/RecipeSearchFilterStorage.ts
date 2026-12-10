@@ -1,9 +1,11 @@
-import { FilterState } from "@/models/filters";
+import type { FilterState } from "@/models/filters";
 
 const STORAGE_KEY = "recipe-search-filters";
 
 export class RecipeSearchFiltersStorage {
     static get(): Partial<FilterState> | null {
+        if (typeof window === "undefined") return null;
+
         try {
             const savedFilters = localStorage.getItem(STORAGE_KEY);
 
@@ -22,6 +24,8 @@ export class RecipeSearchFiltersStorage {
     }
 
     static set(filters: FilterState): void {
+        if (typeof window === "undefined") return;
+
         try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(filters));
         } catch {
@@ -30,6 +34,8 @@ export class RecipeSearchFiltersStorage {
     }
 
     static clear(): void {
+        if (typeof window === "undefined") return;
+
         try {
             localStorage.removeItem(STORAGE_KEY);
         } catch {

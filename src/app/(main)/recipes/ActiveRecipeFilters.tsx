@@ -9,7 +9,7 @@ import { containerSx, clearButtonSx } from "./ActiveRecipeFilters.styles";
 import { FilterSummary } from "@/components/RecipeFilters/parts";
 import type { FilterState } from "@/models/filters";
 import { LastRecipes } from "@/utils/LastRecipes";
-import { recipeSearchFiltersStorage } from "@/utils/recipeSearchFiltersStorage";
+import { RecipeSearchFiltersStorage } from "@/utils/RecipeSearchFilterStorage";
 
 interface ActiveRecipeFiltersProps {
     filters: Partial<FilterState>;
@@ -20,7 +20,7 @@ export default function ActiveRecipeFilters({ filters, hasActiveFilters }: Activ
     const router = useRouter();
 
     const handleClear = () => {
-        recipeSearchFiltersStorage.clear();
+        RecipeSearchFiltersStorage.clear();
         LastRecipes.clear();
         router.push("/recipes");
     };

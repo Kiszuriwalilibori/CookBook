@@ -5,8 +5,7 @@ import { RecipeFilters } from "@/components";
 import { initialFilters } from "@/hooks/useFilters";
 import { FilterState } from "@/models/filters";
 import { RecipeFilter } from "@/types";
-
-const STORAGE_KEY = "recipe-search-filters";
+import { RecipeSearchFiltersStorage } from "@/utils/RecipeSearchFilterStorage";
 
 interface SearchFiltersProps {
     options: RecipeFilter;
@@ -18,16 +17,13 @@ export default function SearchFilters({ options }: SearchFiltersProps) {
 
     useEffect(() => {
         try {
-            const savedFilters = localStorage.getItem(STORAGE_KEY);
+            const savedFilters = RecipeSearchFiltersStorage.get();
 
             if (savedFilters) {
-                const parsed: unknown = JSON.parse(savedFilters);
-                if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
-                    setInitialValues({
-                        ...initialFilters,
-                        ...(parsed as Partial<FilterState>),
-                    });
-                }
+                setInitialValues({
+                    ...initialFilters,
+                    ...savedFilters,
+                });
             }
         } catch {
             // Ignorujemy nieprawidłowy zapis.
@@ -38,7 +34,7 @@ export default function SearchFilters({ options }: SearchFiltersProps) {
 
     const handleFiltersChange = (filters: FilterState) => {
         try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(filters));
+            RecipeSearchFiltersStorage.set(filters);
         } catch {
             // Brak możliwości zapisania filtrów nie blokuje wyszukiwania.
         }
