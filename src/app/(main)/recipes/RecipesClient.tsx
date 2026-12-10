@@ -46,7 +46,10 @@ export default function RecipesClient({ initialRecipes, filters, initialFavorite
     }, [hydrated, initialFavorites, setFavorites]);
     useEffect(() => {
         LastRecipes.save(`${window.location.pathname}${window.location.search}`);
-    }, []);
+    }, [filters]);
+    // useEffect(() => {
+    //     LastRecipes.save(`${window.location.pathname}${window.location.search}`);
+    // }, []);
 
     if (displayRecipes.length === 0) {
         return (
