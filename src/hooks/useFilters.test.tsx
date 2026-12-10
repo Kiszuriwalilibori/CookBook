@@ -107,4 +107,56 @@ describe("useFilters – automatyczny zapis filtrów", () => {
             title: "test",
         });
     });
+
+    it("clears validation errors and restores initial filters after clear()", async () => {
+        const onFiltersChange = jest.fn();
+
+        const tags = Array.from({ length: 11 }, (_, i) => `tag-${i}`);
+
+        const extendedOptions: RecipeFilter = {
+            ...options,
+            tags,
+        };
+
+        const { result } = renderHook(() => useFilters(extendedOptions, onFiltersChange));
+
+        await waitFor(() => {
+            expect(onFiltersChange).toHaveBeenCalled();
+        });
+
+        act(() => {
+            result.current.handleChange("tags", tags);
+        });
+
+        let applyResult: boolean | undefined;
+
+        act(() => {
+            applyResult = result.current.apply();
+        });
+
+        expect(applyResult).toBe(false);
+        expect(result.current.errors.tags).toBe("Maksymalnie 10 tagów");
+
+        act(() => {
+            result.current.clear();
+        });
+
+        expect(result.current.filters).toEqual(initialFilters);
+        expect(result.current.errors).toEqual({
+            title: "",
+            cuisine: "",
+            tags: "",
+            dietary: "",
+            products: "",
+            kizia: "",
+            status: "",
+            "source.url": "",
+            "source.book": "",
+            "source.title": "",
+            "source.author": "",
+            "source.where": "",
+        });
+
+        expect(onFiltersChange).toHaveBeenLastCalledWith(initialFilters);
+    });
 });
