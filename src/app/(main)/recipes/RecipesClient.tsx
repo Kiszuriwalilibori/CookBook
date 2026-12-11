@@ -19,6 +19,8 @@ import ActiveRecipeFilters from "./ActiveRecipeFilters";
 import type { FilterState } from "@/models/filters";
 
 import { useFavoritesStore } from "@/stores/useFavoritesStore";
+import type { ApiErrorPayload } from "@/models/apiResponse";
+import ShowSnackbar from "@/components/ShowSnackBar";
 
 interface RecipesClientProps {
     initialRecipes: Recipe[];
@@ -26,11 +28,11 @@ interface RecipesClientProps {
     hasActiveFilters: boolean;
     filters: Partial<FilterState>;
     recipesError: boolean;
+    favoritesLoadError: ApiErrorPayload | null;
 }
 
-export default function RecipesClient({ initialRecipes, filters, initialFavorites, hasActiveFilters, recipesError }: RecipesClientProps) {
+export default function RecipesClient({ initialRecipes, filters, initialFavorites, hasActiveFilters, recipesError, favoritesLoadError }: RecipesClientProps) {
     const [displayRecipes, setDisplayRecipes] = useState<Recipe[]>(initialRecipes);
-    // const router = useRouter();
 
     useHydrateSSR(initialRecipes, setDisplayRecipes);
 
@@ -54,6 +56,7 @@ export default function RecipesClient({ initialRecipes, filters, initialFavorite
     if (displayRecipes.length === 0) {
         return (
             <Box sx={pageContainerStyle}>
+                <ShowSnackbar error={favoritesLoadError} />
                 <PageTitle title="Przepisy" />
                 <ActiveRecipeFilters filters={filters} hasActiveFilters={hasActiveFilters} />
 
@@ -72,6 +75,7 @@ export default function RecipesClient({ initialRecipes, filters, initialFavorite
 
     return (
         <Box sx={pageContainerStyle}>
+            <ShowSnackbar error={favoritesLoadError} />
             <PageTitle title="Przepisy" />
             <ActiveRecipeFilters filters={filters} hasActiveFilters={hasActiveFilters} />
             <Grid container spacing={3} justifyContent="center">

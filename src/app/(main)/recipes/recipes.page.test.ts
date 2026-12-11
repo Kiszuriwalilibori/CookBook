@@ -1,6 +1,9 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
 import { Recipe, Status } from "@/types";
+import type { ApiErrorPayload } from "@/models/apiResponse";
+import { getUserFavorites, USER_FAVORITES_LOAD_ERROR } from "@/utils/getUserFavorites";
+import { getUserIdFromCookies } from "@/utils/server/getUserIdFromCookies";
 
 // ==================== MOCKS ====================
 
@@ -17,6 +20,11 @@ jest.mock(
 );
 jest.mock("@/utils/server/getUserIdFromCookies", () => ({
     getUserIdFromCookies: jest.fn().mockResolvedValue(null),
+}));
+
+jest.mock("@/utils/getUserFavorites", () => ({
+    ...jest.requireActual("@/utils/getUserFavorites"),
+    getUserFavorites: jest.fn(),
 }));
 
 jest.mock("@/utils/client", () => ({
@@ -37,18 +45,21 @@ jest.mock("@/utils/getRecipeById", () => ({
 
 jest.mock("./RecipesClient", () => ({
     __esModule: true,
-    default: jest.fn(({ initialRecipes, initialFavorites, hasActiveFilters, recipesError, filters }: { initialRecipes?: unknown[]; initialFavorites?: string[]; hasActiveFilters?: boolean; recipesError?: boolean; filters?: Partial<FilterState> }) =>
-        React.createElement("div", {
-            "data-testid": "recipes-client",
-            "data-props": JSON.stringify({
-                initialRecipes,
-                initialFavorites,
-                hasActiveFilters,
-                recipesError,
-            }),
-        })
+    default: jest.fn(
+        ({ initialRecipes, initialFavorites, hasActiveFilters, recipesError, filters, favoritesLoadError }: { initialRecipes?: unknown[]; initialFavorites?: string[]; hasActiveFilters?: boolean; recipesError?: boolean; filters?: Partial<FilterState>; favoritesLoadError?: ApiErrorPayload | null }) =>
+            React.createElement("div", {
+                "data-testid": "recipes-client",
+                "data-props": JSON.stringify({
+                    initialRecipes,
+                    initialFavorites,
+                    hasActiveFilters,
+                    recipesError,
+                    favoritesLoadError,
+                }),
+            })
     ),
 }));
+
 jest.mock("@/utils/server/getUserFromCookies", () => ({
     getUserFromCookies: jest.fn(),
 }));
@@ -59,7 +70,8 @@ import { getRecipesForCards } from "@/utils/getRecipesForCards";
 import { FilterState } from "@/models/filters";
 
 const mockedGetRecipesForCards = getRecipesForCards as jest.MockedFunction<typeof getRecipesForCards>;
-
+const mockedGetUserFavorites = getUserFavorites as jest.MockedFunction<typeof getUserFavorites>;
+const mockedGetUserIdFromCookies = getUserIdFromCookies as jest.MockedFunction<typeof getUserIdFromCookies>;
 describe("RecipesPage (server component)", () => {
     beforeEach(() => {
         jest.clearAllMocks();
@@ -164,5 +176,31 @@ describe("RecipesPage (server component)", () => {
 
         expect(props.initialRecipes).toEqual([]);
         expect(props.recipesError).toBe(true);
+    });
+    // 4. Przekazuje błąd pobierania ulubionych do RecipesClient.
+    test("passes favorites loading error to RecipesClient", async () => {
+        const searchParams = Promise.resolve({});
+        const error = new Error("Favorites fetch failed");
+
+        mockedGetRecipesForCards.mockResolvedValueOnce([]);
+        mockedGetUserIdFromCookies.mockResolvedValueOnce("user-1");
+        mockedGetUserFavorites.mockRejectedValueOnce(error);
+
+        const consoleErrorSpy = jest.spyOn(console, "error").mockImplementation(() => {});
+
+        try {
+            const element = await RecipesPage({ searchParams });
+            render(element as React.ReactElement);
+
+            const client = screen.getByTestId("recipes-client");
+            const props = JSON.parse(client.getAttribute("data-props")!);
+
+            expect(props.initialFavorites).toEqual([]);
+            expect(props.favoritesLoadError).toEqual(USER_FAVORITES_LOAD_ERROR);
+
+            expect(consoleErrorSpy).toHaveBeenCalledWith("Error fetching favorites:", error);
+        } finally {
+            consoleErrorSpy.mockRestore();
+        }
     });
 });

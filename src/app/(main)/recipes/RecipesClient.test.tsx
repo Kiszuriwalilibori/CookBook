@@ -141,6 +141,11 @@ jest.mock("@/components/EmptyState", () => ({
     EmptyState: () => <div data-testid="empty-state" />,
 }));
 
+jest.mock("@/components/ShowSnackBar", () => ({
+    __esModule: true,
+    default: () => null,
+}));
+
 jest.mock("./effects", () => ({
     useHydrateSSR: jest.fn(),
     useNonAdminRefetch: jest.fn(),
@@ -197,20 +202,20 @@ describe("RecipesClient", () => {
     });
 
     it("renders EmptyState when active filters return no recipes", () => {
-        render(<RecipesClient filters={activeFilters} initialRecipes={[]} initialFavorites={[]} hasActiveFilters={true} recipesError={false} />);
+        render(<RecipesClient favoritesLoadError={null} filters={activeFilters} initialRecipes={[]} initialFavorites={[]} hasActiveFilters={true} recipesError={false} />);
 
         expect(screen.getByTestId("empty-state")).toBeInTheDocument();
     });
 
     it("renders the default empty message when there are no active filters", () => {
-        render(<RecipesClient filters={emptyFilters} initialRecipes={[]} initialFavorites={[]} hasActiveFilters={false} recipesError={false} />);
+        render(<RecipesClient favoritesLoadError={null} filters={emptyFilters} initialRecipes={[]} initialFavorites={[]} hasActiveFilters={false} recipesError={false} />);
 
         expect(screen.getByText("Brak przepisów do wyświetlenia.")).toBeInTheDocument();
         expect(screen.queryByTestId("empty-state")).not.toBeInTheDocument();
     });
 
     it("renders EmptyState when loading recipes fails", () => {
-        render(<RecipesClient filters={emptyFilters} initialRecipes={[]} initialFavorites={[]} hasActiveFilters={true} recipesError={true} />);
+        render(<RecipesClient favoritesLoadError={null} filters={emptyFilters} initialRecipes={[]} initialFavorites={[]} hasActiveFilters={true} recipesError={true} />);
 
         expect(screen.getByTestId("empty-state")).toBeInTheDocument();
     });
@@ -218,7 +223,7 @@ describe("RecipesClient", () => {
     it("saves the current recipes URL including query parameters", () => {
         window.history.replaceState({}, "", "/recipes?tags=vegetarian&cuisine=italian");
 
-        render(<RecipesClient filters={emptyFilters} initialRecipes={[]} initialFavorites={[]} hasActiveFilters={true} recipesError={false} />);
+        render(<RecipesClient favoritesLoadError={null} filters={emptyFilters} initialRecipes={[]} initialFavorites={[]} hasActiveFilters={true} recipesError={false} />);
 
         expect(LastRecipes.save).toHaveBeenCalledWith("/recipes?tags=vegetarian&cuisine=italian");
     });
@@ -226,7 +231,7 @@ describe("RecipesClient", () => {
     it("updates the saved recipes URL when filters change", () => {
         window.history.replaceState({}, "", "/recipes?tags=vegetarian");
 
-        const { rerender } = render(<RecipesClient filters={emptyFilters} initialRecipes={[]} initialFavorites={[]} hasActiveFilters={true} recipesError={false} />);
+        const { rerender } = render(<RecipesClient favoritesLoadError={null} filters={emptyFilters} initialRecipes={[]} initialFavorites={[]} hasActiveFilters={true} recipesError={false} />);
 
         expect(LastRecipes.save).toHaveBeenLastCalledWith("/recipes?tags=vegetarian");
 
@@ -238,7 +243,7 @@ describe("RecipesClient", () => {
             cuisine: ["italian"],
         };
 
-        rerender(<RecipesClient filters={changedFilters} initialRecipes={[]} initialFavorites={[]} hasActiveFilters={true} recipesError={false} />);
+        rerender(<RecipesClient favoritesLoadError={null} filters={changedFilters} initialRecipes={[]} initialFavorites={[]} hasActiveFilters={true} recipesError={false} />);
 
         expect(LastRecipes.save).toHaveBeenLastCalledWith("/recipes?tags=vegetarian&cuisine=italian");
     });

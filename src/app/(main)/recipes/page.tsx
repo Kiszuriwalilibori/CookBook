@@ -2,9 +2,10 @@ import RecipesClient from "./RecipesClient";
 import { getRecipesForCards } from "@/utils/getRecipesForCards";
 import { Status, type Recipe } from "@/types";
 import { FilterState } from "@/models/filters";
-import { getUserFavorites } from "@/utils/getUserFavorites";
 import { getUserFromCookies } from "@/utils/server/getUserFromCookies";
 import { getUserIdFromCookies } from "@/utils/server/getUserIdFromCookies";
+import type { ApiErrorPayload } from "@/models/apiResponse";
+import { getUserFavorites, USER_FAVORITES_LOAD_ERROR } from "@/utils/getUserFavorites";
 
 interface RecipesPageProps {
     searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
@@ -69,7 +70,18 @@ export default async function RecipesPage({ searchParams }: RecipesPageProps) {
 
     // --- SSR favorites (NO CACHE, per-request) ---
 
+    // let initialFavorites: string[] = [];
+    // try {
+    //     const user = await getUserIdFromCookies();
+    //     if (user) {
+    //         initialFavorites = await getUserFavorites(user);
+    //     }
+    // } catch (err) {
+    //     console.error("Error fetching favorites:", err);
+    // }
     let initialFavorites: string[] = [];
+    let favoritesLoadError: ApiErrorPayload | null = null;
+
     try {
         const user = await getUserIdFromCookies();
         if (user) {
@@ -77,7 +89,8 @@ export default async function RecipesPage({ searchParams }: RecipesPageProps) {
         }
     } catch (err) {
         console.error("Error fetching favorites:", err);
+        favoritesLoadError = USER_FAVORITES_LOAD_ERROR;
     }
-
-    return <RecipesClient filters={filters} initialRecipes={initialRecipes} initialFavorites={initialFavorites} hasActiveFilters={hasActiveFilters} recipesError={recipesError} />;
+    return <RecipesClient filters={filters} initialRecipes={initialRecipes} initialFavorites={initialFavorites} hasActiveFilters={hasActiveFilters} recipesError={recipesError} favoritesLoadError={favoritesLoadError} />;
+    // return <RecipesClient filters={filters} initialRecipes={initialRecipes} initialFavorites={initialFavorites} hasActiveFilters={hasActiveFilters} recipesError={recipesError} />;
 }
