@@ -17,7 +17,8 @@ export default async function TopRatedRecipesSection() {
                 ))}
             </Box>
         );
-    } catch {
+    } catch (error) {
+        console.error("Error fetching top rated recipes:", error);
         return <Typography>Nie udało się pobrać najwyżej ocenianych przepisów.</Typography>;
     }
 }
