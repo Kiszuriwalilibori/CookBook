@@ -17,7 +17,8 @@ export default async function LatestRecipesSection() {
                 ))}
             </Box>
         );
-    } catch {
+    } catch (error) {
+        console.error("Error fetching latest recipes:", error);
         return <Typography>Nie udało się pobrać najnowszych przepisów.</Typography>;
     }
 }
