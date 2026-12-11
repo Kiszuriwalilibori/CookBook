@@ -14,14 +14,14 @@ import { useRecipeNotesModalFocus } from "./useRecipeNotesModalFocus";
 interface Props {
     open: boolean;
     onClose: () => void;
-    initialValue?: string;
+    initialRecipeNotes?: string;
     recipeId: string;
 }
 
 export const NOTES_SAVE_STATUS_ID = "notes-save-status";
 
-export const RecipeNotesModal = ({ open, onClose, initialValue = "", recipeId }: Props) => {
-    const [notes, setNotes] = useState(initialValue);
+export const RecipeNotesModal = ({ open, onClose, initialRecipeNotes = "", recipeId }: Props) => {
+    const [recipeNotes, setRecipeNotes] = useState(initialRecipeNotes);
     const [saving, setSaving] = useState(false);
     const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
     const textFieldRef = useRecipeNotesModalFocus(open);
@@ -34,43 +34,22 @@ export const RecipeNotesModal = ({ open, onClose, initialValue = "", recipeId }:
     };
     useEscapeKey(open, handleClose);
 
-    //     if (!open) return;
-
-    //     setNotes(initialValue);
-
-    //     if (hasOpenedOnce.current) return;
-
-    //     hasOpenedOnce.current = true;
-
-    //     const timeoutId = setTimeout(() => {
-    //         const input = textFieldRef.current;
-
-    //         if (input) {
-    //             input.focus();
-
-    //             const length = input.value.length;
-    //             input.setSelectionRange(length, length);
-    //         }
-    //     }, 100);
-
-    //     return () => clearTimeout(timeoutId);
-    // }, [open, initialValue]);
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const value = e.target.value.slice(0, MAX_PRIVATE_NOTE_LENGTH);
-        setNotes(value);
+        setRecipeNotes(value);
     };
     useEffect(() => {
         if (!open) return;
 
-        setNotes(initialValue);
-    }, [open, initialValue]);
+        setRecipeNotes(initialRecipeNotes);
+    }, [open, initialRecipeNotes]);
 
     const handleSave = async () => {
         if (!recipeId) return;
 
-        const sanitized = notes.trim();
+        const sanitizedRecipeNotes = recipeNotes.trim();
 
-        if (!sanitized) {
+        if (!sanitizedRecipeNotes) {
             alert("Notatka nie może być pusta!");
             return;
         }
@@ -78,7 +57,7 @@ export const RecipeNotesModal = ({ open, onClose, initialValue = "", recipeId }:
         setSaving(true);
 
         try {
-            await saveRecipeNote(recipeId, sanitized);
+            await saveRecipeNote(recipeId, sanitizedRecipeNotes);
             router.refresh();
             handleClose();
         } catch (err) {
@@ -105,7 +84,7 @@ export const RecipeNotesModal = ({ open, onClose, initialValue = "", recipeId }:
     };
 
     const handleDelete = async () => {
-        if (!notes?.trim()) return;
+        if (!recipeNotes?.trim()) return;
 
         setSaving(true);
 
@@ -157,9 +136,9 @@ export const RecipeNotesModal = ({ open, onClose, initialValue = "", recipeId }:
                         </Box>
 
                         <Stack spacing={2}>
-                            <TextField id=" TextField" label="Twoje notatki" multiline minRows={6} fullWidth value={notes} onChange={handleChange} inputRef={textFieldRef} />
+                            <TextField id=" TextField" label="Twoje notatki" multiline minRows={6} fullWidth value={recipeNotes} onChange={handleChange} inputRef={textFieldRef} />
                             <Box sx={recipeNotesModalStyles.counterText}>
-                                {notes.length} /{MAX_PRIVATE_NOTE_LENGTH} znaków (pozostało {MAX_PRIVATE_NOTE_LENGTH - notes.length})
+                                {recipeNotes.length} /{MAX_PRIVATE_NOTE_LENGTH} znaków (pozostało {MAX_PRIVATE_NOTE_LENGTH - recipeNotes.length})
                             </Box>
                             <Stack direction="row" spacing={2} justifyContent="center" flexWrap="wrap">
                                 <Button variant="contained" color="secondary" onClick={onClose} disabled={saving}>
@@ -173,7 +152,7 @@ export const RecipeNotesModal = ({ open, onClose, initialValue = "", recipeId }:
                                     variant="contained"
                                     color="error"
                                     onClick={openDeleteDialog}
-                                    disabled={saving || !notes?.trim()} // opcjonalnie blokuj jeśli brak treści
+                                    disabled={saving || !recipeNotes?.trim()} // opcjonalnie blokuj jeśli brak treści
                                 >
                                     Usuń
                                 </Button>

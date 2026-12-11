@@ -131,7 +131,7 @@ export default async function RecipePage({ params }: { params: Promise<Params> }
                     <RecipePdfButton recipe={recipe} slug={slug} />
                     <RecipeKeepAwakeButton />
                     <RecipeShareButton title={recipe.title} />
-                    <RecipeNotesButton recipeId={recipe._id} initialNotes={recipeNotes} />
+                    <RecipeNotesButton recipeId={recipe._id} initialRecipeNotes={recipeNotes} />
                     <RecipeCommentsButton />
                 </Box>
                 <Separator />

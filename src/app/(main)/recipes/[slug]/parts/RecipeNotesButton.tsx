@@ -8,10 +8,10 @@ import { useIsUserSet } from "@/stores/userStore";
 import { styles } from "../styles";
 interface Props {
     recipeId: string;
-    initialNotes?: string;
+    initialRecipeNotes?: string;
 }
 
-export function RecipeNotesButton({ recipeId, initialNotes = "" }: Props) {
+export function RecipeNotesButton({ recipeId, initialRecipeNotes = "" }: Props) {
     const [open, setOpen] = useState(false);
 
     // jeśli nie ma usera → nie renderuj
@@ -26,7 +26,7 @@ export function RecipeNotesButton({ recipeId, initialNotes = "" }: Props) {
                 </IconButton>
             </Tooltip>
 
-            <RecipeNotesModal open={open} onClose={() => setOpen(false)} recipeId={recipeId} initialValue={initialNotes} />
+            <RecipeNotesModal open={open} onClose={() => setOpen(false)} recipeId={recipeId} initialRecipeNotes={initialRecipeNotes} />
         </>
     );
 }

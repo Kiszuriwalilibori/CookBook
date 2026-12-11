@@ -62,7 +62,7 @@ describe("RecipeNotesModal", () => {
     const defaultProps = {
         open: true,
         onClose: jest.fn(),
-        initialValue: "Moja notatka",
+        initialRecipeNotes: "Moja notatka",
         recipeId: "recipe-1",
     };
 
