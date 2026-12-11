@@ -89,7 +89,9 @@ export default async function RecipePage({ params }: { params: Promise<Params> }
         redirect(`/recipes/${canonicalSlug}`);
     }
     // 4️⃣ initial comments
-    const initialComments = await getInitialRecipeComments(recipe._id);
+    // const initialComments = await getInitialRecipeComments(recipe._id);
+
+    const { comments, totalComments, totalThreads, commentsLoadError } = await getInitialRecipeComments(recipe._id);
     // 4️ schema.org
     const jsonLd = generateRecipeSchema(recipe);
     const metadata = mapRecipeToMetadata(recipe);
@@ -97,6 +99,7 @@ export default async function RecipePage({ params }: { params: Promise<Params> }
     return (
         <>
             {recipeNotesLoadError && <ShowSnackbar error={recipeNotesLoadError} />}
+            {commentsLoadError && <ShowSnackbar error={commentsLoadError} />}
             {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />}
             <LastRecipesTracker />
             <Box id="RecipePage" sx={styles.root}>
@@ -135,7 +138,8 @@ export default async function RecipePage({ params }: { params: Promise<Params> }
                     <RecipeCommentsButton />
                 </Box>
                 <Separator />
-                <Comments recipeId={recipe._id} initialComments={initialComments.comments} totalComments={initialComments.totalComments} totalThreads={initialComments.totalThreads} />
+                <Comments recipeId={recipe._id} initialComments={comments} totalComments={totalComments} totalThreads={totalThreads} />
+                {/* <Comments recipeId={recipe._id} initialComments={initialComments.comments} totalComments={initialComments.totalComments} totalThreads={initialComments.totalThreads} /> */}
                 {/* <Comments recipeId={recipe._id} /> */}
             </Box>
         </>
