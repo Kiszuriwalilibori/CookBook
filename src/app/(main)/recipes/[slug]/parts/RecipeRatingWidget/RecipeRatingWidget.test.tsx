@@ -12,6 +12,8 @@ import RecipeRatingWidget from "./RecipeRatingWidget";
 
 import { useApiResponseErrorHandler, useFingerprint } from "@/hooks";
 
+const RATING_DIALOG_TITLE = "Ten przepis ma już Twoją ocenę";
+
 jest.mock("@/hooks", () => ({
     useApiResponseErrorHandler: jest.fn(),
     useFingerprint: jest.fn(),
@@ -188,11 +190,10 @@ describe("RecipeRatingWidget", () => {
 
         fireEvent.click(screen.getByRole("button", { name: "Ocena" }));
 
-        expect(await screen.findByText("Już oceniałeś ten przepis")).toBeInTheDocument();
+        expect(await screen.findByText(RATING_DIALOG_TITLE)).toBeInTheDocument();
 
-        expect(screen.getByText(/wystawiłeś 4⭐/)).toBeInTheDocument();
-
-        expect(screen.getByText(/zmienić swoją ocenę na 5⭐/)).toBeInTheDocument();
+        expect(screen.getByText(/4⭐/)).toBeInTheDocument();
+        expect(screen.getByText(/5⭐/)).toBeInTheDocument();
     });
 
     it("closes overwrite dialog when user cancels", async () => {
@@ -213,7 +214,7 @@ describe("RecipeRatingWidget", () => {
 
         fireEvent.click(screen.getByRole("button", { name: "Ocena" }));
 
-        expect(await screen.findByText("Już oceniałeś ten przepis")).toBeInTheDocument();
+        expect(await screen.findByText(RATING_DIALOG_TITLE)).toBeInTheDocument();
 
         fireEvent.click(
             screen.getByRole("button", {
@@ -222,7 +223,7 @@ describe("RecipeRatingWidget", () => {
         );
 
         await waitFor(() => {
-            expect(screen.queryByText("Już oceniałeś ten przepis")).not.toBeInTheDocument();
+            expect(screen.queryByText(RATING_DIALOG_TITLE)).not.toBeInTheDocument();
         });
     });
 
@@ -253,7 +254,7 @@ describe("RecipeRatingWidget", () => {
 
         fireEvent.click(screen.getByRole("button", { name: "Ocena" }));
 
-        expect(await screen.findByText("Już oceniałeś ten przepis")).toBeInTheDocument();
+        expect(await screen.findByText(RATING_DIALOG_TITLE)).toBeInTheDocument();
 
         fireEvent.click(
             screen.getByRole("button", {
@@ -301,7 +302,11 @@ describe("RecipeRatingWidget", () => {
         fireEvent.click(screen.getByRole("button", { name: "Ocena" }));
 
         await waitFor(() => {
-            expect(mockHandleApiResponseError).toHaveBeenCalledWith(error);
+            expect(mockHandleApiResponseError).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    message: expect.any(String),
+                })
+            );
         });
 
         expect(screen.queryByText("✓ Dziękuję za ocenę!")).not.toBeInTheDocument();

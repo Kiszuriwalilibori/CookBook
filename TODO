@@ -410,14 +410,3 @@ Strona Search jakoby - będąc serwerową - pobiera skutecznie dane ze store i n
 Wątpliwe czy to musi bć akurat stamtąd, czy nie można do ogólnych import GoogleLogoutButton from "@/app/(main)/kiszuriwalilibori-admin-jestem/GoogleLogoutButton";
 
 nazwa goodSummary jest kiepska, lepsze by było publicSummary
-
-Zlecić chatowi gpt:
-"Przejrzyj testy pod kątem asercji sprawdzających dosłowną treść komunikatów (np. `message` w obiektach błędów).
-
-Jeżeli test sprawdza tekst komunikatu, zamiast wpisywać jego treść na sztywno, wykorzystaj eksportowaną stałą z kodu produkcyjnego, o ile taka istnieje. Jeśli nie istnieje, zaproponuj jej wprowadzenie.
-
-Zależy mi, aby testy weryfikowały przede wszystkim logikę działania i poprawność zwracanych danych, a nie były niepotrzebnie uzależnione od redakcyjnego brzmienia komunikatów.
-
-Nie zmieniaj jednak automatycznie wszystkich asercji. Najpierw wskaż znalezione przypadki, oceń ich zasadność i zaproponuj zmiany do akceptacji."
-
-Albo : „Przeprowadź audyt testów pod kątem kruchych asercji sprawdzających dosłowne ciągi znaków”.

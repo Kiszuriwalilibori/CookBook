@@ -19,6 +19,9 @@ interface RecipeRatingWidgetProps {
     onRatingUpdated?: () => Promise<void>;
 }
 
+const RATING_DIALOG_TITLE = "Ten przepis ma już Twoją ocenę";
+const RATING_DIALOG_MESSAGE = (date: string, rating: number | undefined, pendingRating: RatingValue | null) => `Twoja ocena tego przepisu z dnia ${date} to ${rating}⭐. Czy chcesz zmienić ją na ${pendingRating}⭐?`;
+
 export function RecipeRatingWidget({ recipeId, averageRating, totalRatings, onRatingUpdated }: RecipeRatingWidgetProps) {
     const [rating, setRating] = useState<RatingValue | 0>(0);
     const [isLoading, setIsLoading] = useState(false);
@@ -171,11 +174,9 @@ export function RecipeRatingWidget({ recipeId, averageRating, totalRatings, onRa
                     },
                 }}
             >
-                <DialogTitle>Już oceniałeś ten przepis</DialogTitle>
+                <DialogTitle>{RATING_DIALOG_TITLE}</DialogTitle>
                 <DialogContent>
-                    <DialogContentText>
-                        Oceniałeś już ten przepis dnia {existingRating ? new Date(existingRating.updatedAt).toLocaleDateString() : ""}, wystawiłeś {existingRating?.rating}⭐. Czy chcesz zmienić swoją ocenę na {pendingRating}⭐?
-                    </DialogContentText>
+                    <DialogContentText>{RATING_DIALOG_MESSAGE(existingRating ? new Date(existingRating.updatedAt).toLocaleDateString() : "", existingRating?.rating, pendingRating)}</DialogContentText>
                 </DialogContent>
                 <DialogActions>
                     <Button variant="contained" onClick={handleOverwriteCancel} disableFocusRipple color="secondary">
