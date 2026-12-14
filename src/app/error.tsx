@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect } from "react";
 import { Box, Button, Container, Typography } from "@mui/material";
 import type { SxProps, Theme } from "@mui/material/styles";
