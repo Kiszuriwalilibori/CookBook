@@ -3,9 +3,9 @@
  */
 /*
  * Testy sprawdzają:
- * - zwracanie przepisów pobranych przez klienta Sanity i przekształcanie ich danych na potrzeby odpowiedzi API,
+ * - zwracanie przepisów pobranych przez mockowanego klienta Sanity i przekształcanie ich danych na potrzeby odpowiedzi API,
  * - zwracanie pustej tablicy, gdy Sanity nie zwraca żadnych przepisów,
- * - zwracanie odpowiedzi błędu w przypadku niepowodzenia pobierania danych z Sanity.
+ * - zwracanie odpowiedzi z błędem w przypadku niepowodzenia pobierania danych z Sanity.
  */
 
 jest.mock("next/server", () => ({

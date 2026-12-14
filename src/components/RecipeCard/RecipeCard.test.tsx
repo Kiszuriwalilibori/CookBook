@@ -17,7 +17,7 @@ import { useConfirmDialog } from "@/hooks/useConfirmDialog";
  * - otwieranie dialogu potwierdzenia podczas próby usunięcia przepisu z ulubionych,
  * - blokowanie akcji przycisku ulubionych podczas trwającej operacji,
  * - wyświetlanie otwartego dialogu potwierdzenia z tytułem przepisu,
- * - niewyświetlanie dialogu, gdy nie ma aktywnego payloadu,
+ * - niewyświetlanie dialogu w stanie domyślnym, gdy nie jest otwarty i nie ma payloadu,
  * - wywoływanie funkcji potwierdzenia lub anulowania usunięcia,
  * - umieszczenie przycisku ulubionych poza linkiem prowadzącym do przepisu.
  */
