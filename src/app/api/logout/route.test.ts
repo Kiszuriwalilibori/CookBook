@@ -2,6 +2,13 @@
  * @jest-environment node
  */
 
+/*
+ * Testy sprawdzają:
+ * - poprawną obsługę żądania wylogowania,
+ * - usuwanie ciasteczka zawierającego token sesyjny,
+ * - zwracanie prawidłowej odpowiedzi API.
+ */
+
 import { POST } from "./route";
 
 describe("POST /api/logout", () => {

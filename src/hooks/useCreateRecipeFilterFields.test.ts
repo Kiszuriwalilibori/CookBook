@@ -1,3 +1,9 @@
+/*
+ * Testy sprawdzają:
+ * - tworzenie definicji pól filtrów przepisów,
+ * - przypisywanie odpowiednich opcji do poszczególnych pól,
+ * - poprawność struktury zwracanych definicji filtrów.
+ */
 import { useCreateRecipeFilterFields } from "./useCreateRecipeFilterFields";
 import { RecipeFilter } from "@/types";
 import { renderHook } from "@testing-library/react";

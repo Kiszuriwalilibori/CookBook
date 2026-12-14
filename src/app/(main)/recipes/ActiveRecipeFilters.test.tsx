@@ -6,7 +6,7 @@ TESTY KOMPONENTU ActiveRecipeFilters
 2. Sprawdzamy, czy podsumowanie filtrów jest ukrywane,
    gdy nie ma aktywnych filtrów.
 
-3. Sprawdzamy, czy po ukryciu podsumowania zachowana jest
+3. Sprawdzamy, czy po ukryciu podsumowania filtrów zachowana jest
    zarezerwowana wysokość kontenera.
 
 4. Sprawdzamy, czy podsumowanie jest widoczne,

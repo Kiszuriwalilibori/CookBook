@@ -2,6 +2,12 @@
  * @jest-environment node
  */
 
+/*
+ * Testy sprawdzają:
+ * - obsługę użytkownika posiadającego już identyfikator,
+ * - generowanie identyfikatora dla nowego użytkownika,
+ * - poprawność odpowiedzi API w obu przypadkach.
+ */
 import { cookies } from "next/headers";
 import { randomUUID } from "crypto";
 

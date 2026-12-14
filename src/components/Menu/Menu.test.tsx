@@ -20,6 +20,8 @@ Przycisk otwierający mobilne menu ma aria-controls="navigation-drawer", gdy men
 Mobilne menu otrzymuje informację o swoim aktualnym stanie otwarcia.
 
 Po zamknięciu mobilnego menu fokus wraca na przycisk otwierający menu.
+
+przywracanie fokusu na przycisk otwierający menu po jego zamknięciu.
 */
 
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";

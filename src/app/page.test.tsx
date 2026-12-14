@@ -1,3 +1,10 @@
+/*
+ * Testy sprawdzają:
+ * - pobieranie losowych przepisów podczas renderowania strony głównej,
+ * - przekazywanie pobranych przepisów do komponentu Slider,
+ * - poprawność danych przekazywanych do komponentu.
+ */
+
 import { render, screen } from "@testing-library/react";
 
 import Page from "./page";

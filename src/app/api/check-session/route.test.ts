@@ -2,6 +2,14 @@
  * @jest-environment node
  */
 
+/*
+ * Testy sprawdzają:
+ * - weryfikację poprawności sesji użytkownika,
+ * - obsługę sesji administratora,
+ * - zachowanie endpointu w przypadku braku lub nieprawidłowego tokenu,
+ * - poprawność zwracanych odpowiedzi API.
+ */
+
 process.env.MY_EMAIL = "admin@example.com";
 process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID = "test-client-id.apps.googleusercontent.com";
 

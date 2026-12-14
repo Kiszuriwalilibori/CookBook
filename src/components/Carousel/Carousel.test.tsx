@@ -1,3 +1,12 @@
+/*
+ * Testy sprawdzają:
+ * - poprawne renderowanie komponentu Carousel,
+ * - wyświetlanie przekazanych slajdów,
+ * - obsługę stanu ładowania i pustych danych,
+ * - działanie nawigacji karuzeli,
+ * - zachowanie komponentu w przypadku błędów.
+ */
+
 import { act, render, screen, waitFor } from "@testing-library/react";
 
 import Carousel, { DELAY } from "./Carousel";

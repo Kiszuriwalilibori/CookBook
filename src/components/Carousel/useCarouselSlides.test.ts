@@ -2,6 +2,13 @@
  * @jest-environment jsdom
  */
 
+/*
+ * Testy sprawdzają:
+ * - pobieranie danych slajdów,
+ * - obsługę danych początkowych,
+ * - zachowanie hooka w przypadku pustego wyniku,
+ * - obsługę błędów podczas pobierania danych.
+ */
 import { renderHook, waitFor } from "@testing-library/react";
 import { useCarouselSlides } from "./useCarouselSlides";
 

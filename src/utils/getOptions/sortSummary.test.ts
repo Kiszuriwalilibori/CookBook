@@ -1,3 +1,10 @@
+/*
+ * Testy sprawdzają:
+ * - sortowanie elementów podsumowania alfabetycznie,
+ * - uwzględnianie polskich znaków zgodnie z polskimi zasadami sortowania,
+ * - poprawność kolejności elementów o podobnych nazwach.
+ */
+
 import { sortSummary } from "./sortSummary";
 import type { RecipeFilter } from "@/types";
 

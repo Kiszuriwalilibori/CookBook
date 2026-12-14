@@ -1,5 +1,12 @@
 "use client";
 
+/*
+ * Testy sprawdzają:
+ * - wywoływanie przekazanej funkcji po naciśnięciu klawisza Escape,
+ * - ignorowanie pozostałych klawiszy,
+ * - prawidłowe rejestrowanie i usuwanie nasłuchiwania zdarzeń klawiatury.
+ */
+
 import { renderHook } from "@testing-library/react";
 import useEscapeKey from "./useEscapeKey";
 

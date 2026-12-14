@@ -2,6 +2,13 @@
  * @jest-environment jsdom
  */
 
+/*
+ * Testy integracyjne sprawdzają:
+ * - współpracę komponentu Carousel z warstwą pobierania danych,
+ * - obsługę odpowiedzi API przechwytywanych przez MSW,
+ * - poprawne wyświetlanie danych po ich pobraniu,
+ * - zachowanie komponentu w przypadku błędów odpowiedzi API.
+ */
 import "whatwg-fetch";
 
 import { render, screen, waitFor } from "@testing-library/react";

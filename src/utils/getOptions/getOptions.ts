@@ -9,6 +9,7 @@ export interface SummaryResult {
     fullSummary: RecipeFilter;
     publicSummary: RecipeFilter;
     sanitizeIssues: string[];
+    fetchError: boolean;
 }
 
 export async function getOptions(): Promise<SummaryResult> {
@@ -16,13 +17,14 @@ export async function getOptions(): Promise<SummaryResult> {
         const query = `*[_type == "options"][0]{fullSummary, goodSummary}`;
 
         const raw = await client.fetch(query);
-        
+
         if (!raw) {
             console.warn("No summary document found, returning initialSummary");
             return {
                 fullSummary: initialSummary,
                 publicSummary: initialSummary,
                 sanitizeIssues: INITIAL_SANITIZE_ISSUES,
+                fetchError: false,
             };
         }
 
@@ -42,13 +44,14 @@ export async function getOptions(): Promise<SummaryResult> {
         const fullSummary = sortSummary(sanitizedFull);
         const publicSummary = sortSummary(sanitizedPublic);
 
-        return { fullSummary, publicSummary, sanitizeIssues };
+        return { fullSummary, publicSummary, sanitizeIssues, fetchError: false };
     } catch (error) {
         console.error("Error fetching recipes summary:", error);
         return {
             fullSummary: initialSummary,
             publicSummary: initialSummary,
             sanitizeIssues: INITIAL_SANITIZE_ISSUES,
+            fetchError: true,
         };
     }
 }

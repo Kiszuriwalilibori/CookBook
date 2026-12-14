@@ -1,3 +1,11 @@
+/*
+ * Testy sprawdzają:
+ * - wykrywanie nieprawidłowych danych w podsumowaniu filtrów,
+ * - oczyszczanie błędnych wartości,
+ * - zachowanie prawidłowych danych,
+ * - raportowanie wykrytych problemów.
+ */
+
 import { sanitizeSummary } from "./sanitizeSummary";
 import { CLEAN_SUMMARY_MESSAGES } from "./helpers";
 import type { RecipeFilter } from "@/types";

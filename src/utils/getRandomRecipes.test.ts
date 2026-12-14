@@ -1,3 +1,10 @@
+/*
+ * Testy sprawdzają:
+ * - pobieranie losowych przepisów,
+ * - poprawność zwracanych danych,
+ * - obsługę pustego wyniku i błędów występujących podczas pobierania danych.
+ */
+
 jest.mock("next-sanity", () => ({
     groq: jest.fn(),
 }));

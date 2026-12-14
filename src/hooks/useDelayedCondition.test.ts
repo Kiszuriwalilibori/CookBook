@@ -1,3 +1,10 @@
+/*
+ * Testy sprawdzają:
+ * - opóźnioną zmianę wartości warunku,
+ * - zachowanie wartości przed upływem określonego czasu,
+ * - anulowanie lub aktualizowanie opóźnionej zmiany po zmianie warunku.
+ */
+
 import { act, renderHook } from "@testing-library/react";
 
 import useDelayedCondition from "./useDelayedCondition";

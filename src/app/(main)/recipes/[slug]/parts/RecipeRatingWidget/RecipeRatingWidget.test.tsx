@@ -1,3 +1,11 @@
+/*
+ * Testy sprawdzają:
+ * - poprawne wyświetlanie informacji o ocenach przepisu,
+ * - obsługę oddawania głosu,
+ * - aktualizowanie prezentowanych danych po oddaniu głosu,
+ * - obsługę błędów związanych z ocenianiem przepisu.
+ */
+
 import { render, screen, fireEvent, waitFor, act } from "@testing-library/react";
 
 import RecipeRatingWidget from "./RecipeRatingWidget";

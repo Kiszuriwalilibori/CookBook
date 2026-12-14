@@ -1,3 +1,11 @@
+/*
+ * Testy sprawdzają:
+ * - pobieranie danych potrzebnych do wyświetlenia strony przepisów,
+ * - normalizację początkowych filtrów,
+ * - przekazywanie danych do komponentu klienckiego,
+ * - obsługę błędów występujących podczas pobierania danych.
+ */
+
 import React from "react";
 import { render, screen } from "@testing-library/react";
 import { Recipe, Status } from "@/types";

@@ -1,3 +1,10 @@
+/*
+ * Testy sprawdzają:
+ * - wyświetlanie źródła przepisu,
+ * - uzależnienie widoczności informacji o źródle od uprawnień użytkownika,
+ * - zachowanie komponentu w przypadku braku lub nieprawidłowych danych źródłowych.
+ */
+
 import { render, screen } from "@testing-library/react";
 import { RecipeSource } from "./RecipeSource";
 import { Recipe, Status } from "@/types";

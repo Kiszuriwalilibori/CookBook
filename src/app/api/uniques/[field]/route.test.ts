@@ -1,7 +1,13 @@
 /**
  * @jest-environment node
  */
-
+/*
+ * Testy sprawdzają:
+ * - walidację pola przekazanego w adresie żądania,
+ * - pobieranie unikalnych wartości dla wskazanego pola,
+ * - poprawność odpowiedzi API,
+ * - obsługę nieprawidłowych danych i błędów pobierania.
+ */
 jest.mock("next-sanity", () => ({
     createClient: jest.fn(() => ({
         fetch: (...args: unknown[]) => mockFetch(...args),

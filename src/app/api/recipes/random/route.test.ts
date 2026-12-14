@@ -1,7 +1,13 @@
 /**
  * @jest-environment node
  */
-
+/*
+ * Testy sprawdzają:
+ * - poprawną obsługę żądania pobrania losowych przepisów,
+ * - uwzględnianie parametrów przekazanych w żądaniu,
+ * - strukturę zwracanej odpowiedzi,
+ * - obsługę błędów występujących podczas pobierania danych.
+ */
 import { GET } from "./route";
 import getRandomRecipes from "@/utils/getRandomRecipes";
 import { NextRequest } from "next/server";

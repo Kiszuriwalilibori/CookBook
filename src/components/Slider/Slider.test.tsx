@@ -1,3 +1,10 @@
+/*
+ * Testy sprawdzają:
+ * - poprawne przekazywanie danych i konfiguracji do komponentu Carousel,
+ * - obsługę pustych danych,
+ * - zachowanie komponentu w przypadku błędów.
+ */
+
 import { render, waitFor } from "@testing-library/react";
 
 import Slider from "./Slider";
