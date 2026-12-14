@@ -5,6 +5,11 @@ import { ApiResponse } from "@/models/apiResponse";
 import { urlFor } from "../lib/sanity/imageUrl";
 import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
 
+export const GET_RANDOM_RECIPES_ERROR = {
+    code: "INTERNAL_SERVER_ERROR",
+    message: "Nie udało się pobrać losowych przepisów",
+} as const;
+
 export type MinimalRecipe = {
     _id: string;
     slug?: string | null;
@@ -86,10 +91,7 @@ export async function getRandomRecipes(count = 5): Promise<ApiResponse<MinimalRe
 
         return {
             ok: false,
-            error: {
-                code: "INTERNAL_SERVER_ERROR",
-                message: "Nie udało się pobrać losowych przepisów",
-            },
+            error: GET_RANDOM_RECIPES_ERROR,
         };
     }
 }

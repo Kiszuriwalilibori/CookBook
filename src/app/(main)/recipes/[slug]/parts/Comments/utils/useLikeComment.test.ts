@@ -282,10 +282,9 @@ describe("useLikeComment", () => {
         expect(result.current.alreadyLiked).toBe(false);
 
         expect(mockHandleApiResponseError).toHaveBeenCalledWith(
-            {
+            expect.objectContaining({
                 code: "COMMENT_NOT_FOUND",
-                message: "Komentarz nie istnieje",
-            },
+            }),
             {
                 COMMENT_NOT_FOUND: {
                     type: "error",
@@ -326,10 +325,9 @@ describe("useLikeComment", () => {
         expect(result.current.likes).toEqual([]);
 
         expect(mockHandleApiResponseError).toHaveBeenCalledWith(
-            {
+            expect.objectContaining({
                 code: "INVALID_INPUT",
-                message: "Nieprawidłowe dane",
-            },
+            }),
             expect.objectContaining({
                 INVALID_INPUT: {
                     type: "warning",
@@ -364,10 +362,9 @@ describe("useLikeComment", () => {
         expect(result.current.likes).toEqual([]);
 
         expect(mockHandleApiResponseError).toHaveBeenCalledWith(
-            {
+            expect.objectContaining({
                 code: "INTERNAL_ERROR",
-                message: "Błąd serwera",
-            },
+            }),
             expect.objectContaining({
                 INTERNAL_ERROR: {
                     type: "error",

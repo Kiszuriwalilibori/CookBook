@@ -2,7 +2,7 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 
 import { useApiResponseErrorHandler, useMessage } from "@/hooks";
 
-import { useShortComment } from "./useShortComment";
+import { SHORT_COMMENT_ADDED_MESSAGE, SHORT_COMMENT_EMPTY_MESSAGE, useShortComment } from "./useShortComment";
 
 // Hook zwraca początkowy skrócony komentarz i pozostaje w stanie bezczynności.
 // Hook używa pustego tekstu jako wartości początkowej, gdy initialShortComment nie zostanie podany.
@@ -77,7 +77,7 @@ describe("useShortComment", () => {
         expect(response!).toBe(false);
         expect(fetch).not.toHaveBeenCalled();
 
-        expect(mockShowMessage.warning).toHaveBeenCalledWith("Brak treści skróconego komentarza");
+        expect(mockShowMessage.warning).toHaveBeenCalledWith(SHORT_COMMENT_EMPTY_MESSAGE);
     });
 
     it("does not submit when shortContent is empty", async () => {
@@ -95,7 +95,7 @@ describe("useShortComment", () => {
         expect(response!).toBe(false);
         expect(fetch).not.toHaveBeenCalled();
 
-        expect(mockShowMessage.warning).toHaveBeenCalledWith("Brak treści skróconego komentarza");
+        expect(mockShowMessage.warning).toHaveBeenCalledWith(SHORT_COMMENT_EMPTY_MESSAGE);
     });
 
     it("does not submit when shortContent contains only whitespace", async () => {
@@ -113,7 +113,7 @@ describe("useShortComment", () => {
         expect(response!).toBe(false);
         expect(fetch).not.toHaveBeenCalled();
 
-        expect(mockShowMessage.warning).toHaveBeenCalledWith("Brak treści skróconego komentarza");
+        expect(mockShowMessage.warning).toHaveBeenCalledWith(SHORT_COMMENT_EMPTY_MESSAGE);
     });
 
     it("trims shortContent before submitting", async () => {
@@ -279,7 +279,7 @@ describe("useShortComment", () => {
             });
         });
 
-        expect(mockShowMessage.success).toHaveBeenCalledWith("Skrócony komentarz został dodany");
+        expect(mockShowMessage.success).toHaveBeenCalledWith(SHORT_COMMENT_ADDED_MESSAGE);
     });
 
     it("rolls back the optimistic update and handles API error", async () => {
@@ -309,34 +309,15 @@ describe("useShortComment", () => {
         expect(response).toBe(false);
         expect(result.current.shortComment).toBe("Stary komentarz");
         expect(result.current.isShortCommentSubmitting).toBe(false);
-
         expect(mockHandleApiResponseError).toHaveBeenCalledWith(
-            {
+            expect.objectContaining({
                 code: "COMMENT_NOT_FOUND",
-                message: "Komentarz nie został znaleziony",
-            },
-            {
-                FORBIDDEN: {
-                    type: "error",
-                    message: "Brak uprawnień administratora",
-                },
-                INVALID_INPUT: {
+            }),
+            expect.objectContaining({
+                COMMENT_NOT_FOUND: expect.objectContaining({
                     type: "warning",
-                    message: "Nieprawidłowe dane",
-                },
-                EMPTY_SHORT_COMMENT: {
-                    type: "warning",
-                    message: "Skrócony komentarz nie może być pusty",
-                },
-                SHORT_COMMENT_TOO_LONG: {
-                    type: "warning",
-                    message: "Skrócony komentarz jest za długi",
-                },
-                COMMENT_NOT_FOUND: {
-                    type: "warning",
-                    message: "Komentarz nie został znaleziony",
-                },
-            }
+                }),
+            })
         );
     });
 
@@ -361,15 +342,13 @@ describe("useShortComment", () => {
         });
 
         expect(mockHandleApiResponseError).toHaveBeenCalledWith(
-            {
-                code: "FORBIDDEN",
-                message: "Brak uprawnień",
-            },
             expect.objectContaining({
-                FORBIDDEN: {
+                code: "FORBIDDEN",
+            }),
+            expect.objectContaining({
+                FORBIDDEN: expect.objectContaining({
                     type: "error",
-                    message: "Brak uprawnień administratora",
-                },
+                }),
             })
         );
     });

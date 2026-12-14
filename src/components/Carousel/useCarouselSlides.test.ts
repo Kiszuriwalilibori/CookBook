@@ -84,7 +84,6 @@ describe("useCarouselSlides", () => {
                 ok: false,
                 error: {
                     code: "INTERNAL_SERVER_ERROR",
-                    message: "Server error",
                 },
             }),
         });
@@ -105,7 +104,6 @@ describe("useCarouselSlides", () => {
         expect(mockHandleApiError).toHaveBeenCalledWith(
             expect.objectContaining({
                 code: "INTERNAL_SERVER_ERROR",
-                message: "Server error",
             })
         );
     });

@@ -3,6 +3,11 @@ import { useState, useEffect } from "react";
 import { Slide } from "./Carousel.types";
 import { ApiResponse } from "@/models/apiResponse";
 
+export const CAROUSEL_PARSE_ERROR = {
+    type: "PARSE_ERROR",
+    message: "Invalid JSON response",
+} as const;
+
 interface UseCarouselSlidesProps {
     count: number;
     initialSlides?: Slide[] | null;
@@ -11,10 +16,7 @@ async function parseApiResponse<T>(res: Response): Promise<ApiResponse<T>> {
     try {
         return await res.json();
     } catch {
-        throw {
-            type: "PARSE_ERROR",
-            message: "Invalid JSON response",
-        };
+        throw CAROUSEL_PARSE_ERROR;
     }
 }
 

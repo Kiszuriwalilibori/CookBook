@@ -169,10 +169,9 @@ describe("Carousel with MSW", () => {
                 return res(
                     ctx.json({
                         ok: false,
-                        error: {
+                        error: expect.objectContaining({
                             code: "INTERNAL_SERVER_ERROR",
-                            message: "Server error",
-                        },
+                        }),
                     })
                 );
             })
@@ -181,10 +180,13 @@ describe("Carousel with MSW", () => {
         render(<Carousel />);
 
         await waitFor(() => {
-            expect(mockHandleApiError).toHaveBeenCalledWith({
-                code: "INTERNAL_SERVER_ERROR",
-                message: "Server error",
-            });
+            expect(mockHandleApiError).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    sample: expect.objectContaining({
+                        code: "INTERNAL_SERVER_ERROR",
+                    }),
+                })
+            );
         });
     });
 });

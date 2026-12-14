@@ -5,6 +5,8 @@
  * - obsługę pustego wyniku i błędów występujących podczas pobierania danych.
  */
 
+import { GET_RANDOM_RECIPES_ERROR } from "./getRandomRecipes";
+
 jest.mock("next-sanity", () => ({
     groq: jest.fn(),
 }));
@@ -136,10 +138,7 @@ describe("getRandomRecipes", () => {
         expect(result.ok).toBe(false);
 
         if (!result.ok) {
-            expect(result.error).toEqual({
-                code: "INTERNAL_SERVER_ERROR",
-                message: "Nie udało się pobrać losowych przepisów",
-            });
+            expect(result.error).toEqual(GET_RANDOM_RECIPES_ERROR);
         }
     });
 

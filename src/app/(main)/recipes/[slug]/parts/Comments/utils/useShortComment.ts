@@ -1,5 +1,8 @@
 "use client";
 
+export const SHORT_COMMENT_EMPTY_MESSAGE = "Brak treści skróconego komentarza";
+export const SHORT_COMMENT_ADDED_MESSAGE = "Skrócony komentarz został dodany";
+
 import { useCallback } from "react";
 import { ApiResponse, ApiSuccessResponse } from "@/models/apiResponse";
 
@@ -25,7 +28,7 @@ export function useShortComment({ initialShortComment = "" }: UseShortCommentArg
             const trimmedContent = shortContent.trim();
 
             if (!commentId || !trimmedContent) {
-                showMessage.warning("Brak treści skróconego komentarza");
+                showMessage.warning(SHORT_COMMENT_EMPTY_MESSAGE);
 
                 return false;
             }
@@ -59,7 +62,7 @@ export function useShortComment({ initialShortComment = "" }: UseShortCommentArg
                     },
 
                     onSuccess: result => {
-                        showMessage.success("Skrócony komentarz został dodany");
+                        showMessage.success(SHORT_COMMENT_ADDED_MESSAGE);
 
                         return result.data.shortComment.content;
                     },

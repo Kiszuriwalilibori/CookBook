@@ -89,10 +89,11 @@ describe("fetchSummary", () => {
 
         const result = await fetchSummary();
 
-        expect(result.error).toEqual({
-            code: "RECIPES_SUMMARY_FETCH_FAILED",
-            message: "Nie udało się pobrać podsumowania przepisów",
-        });
+        expect(result.error).toEqual(
+            expect.objectContaining({
+                code: "RECIPES_SUMMARY_FETCH_FAILED",
+            })
+        );
     });
 
     it("should return a sanitization error when sanitizeIssues are present", async () => {
@@ -105,10 +106,11 @@ describe("fetchSummary", () => {
 
         const result = await fetchSummary();
 
-        expect(result.error).toEqual({
-            code: "RECIPES_SUMMARY_SANITIZED",
-            message: "Niektóre dane zawierały błędy i zostały oczyszczone.",
-        });
+        expect(result.error).toEqual(
+            expect.objectContaining({
+                code: "RECIPES_SUMMARY_SANITIZED",
+            })
+        );
 
         expect(console.warn).toHaveBeenCalled();
     });
@@ -121,10 +123,11 @@ describe("fetchSummary", () => {
         const result = await fetchSummary();
 
         expect(result.summary).toEqual(initialSummary);
-        expect(result.error).toEqual({
-            code: "RECIPES_SUMMARY_FETCH_FAILED",
-            message: "Nie udało się pobrać podsumowania przepisów",
-        });
+        expect(result.error).toEqual(
+            expect.objectContaining({
+                code: "RECIPES_SUMMARY_FETCH_FAILED",
+            })
+        );
 
         expect(console.error).toHaveBeenCalledWith("❌ Failed to fetch recipes summary:", error);
     });

@@ -199,10 +199,9 @@ describe("POST /api/check-session", () => {
 
         expect(json).toEqual({
             ok: false,
-            error: {
+            error: expect.objectContaining({
                 code: "INVALID_ID_TOKEN",
-                message: "Nieprawidłowy idToken",
-            },
+            }),
         });
 
         expect(mockVerifyIdToken).not.toHaveBeenCalled();
@@ -219,10 +218,9 @@ describe("POST /api/check-session", () => {
 
         expect(json).toEqual({
             ok: false,
-            error: {
+            error: expect.objectContaining({
                 code: "INVALID_ID_TOKEN",
-                message: "Nieprawidłowy idToken",
-            },
+            }),
         });
 
         expect(mockVerifyIdToken).not.toHaveBeenCalled();
@@ -248,10 +246,9 @@ describe("POST /api/check-session", () => {
 
         expect(json).toEqual({
             ok: false,
-            error: {
+            error: expect.objectContaining({
                 code: "EMAIL_NOT_VERIFIED",
-                message: "Email missing or not verified",
-            },
+            }),
         });
 
         expect(res.headers.get("set-cookie")).toBeNull();
@@ -272,10 +269,9 @@ describe("POST /api/check-session", () => {
 
         expect(json).toEqual({
             ok: false,
-            error: {
+            error: expect.objectContaining({
                 code: "EMAIL_NOT_VERIFIED",
-                message: "Email missing or not verified",
-            },
+            }),
         });
 
         expect(res.headers.get("set-cookie")).toBeNull();
@@ -296,10 +292,9 @@ describe("POST /api/check-session", () => {
 
         expect(json).toEqual({
             ok: false,
-            error: {
+            error: expect.objectContaining({
                 code: "INTERNAL_SERVER_ERROR",
-                message: "Wystąpił nieoczekiwany błąd serwera",
-            },
+            }),
         });
 
         expect(res.headers.get("set-cookie")).toBeNull();

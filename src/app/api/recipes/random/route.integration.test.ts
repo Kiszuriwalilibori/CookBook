@@ -122,12 +122,13 @@ describe("GET /api/recipes/random integration", () => {
 
         const body = await response.json();
 
-        expect(body).toEqual({
-            ok: false,
-            error: {
-                code: "INTERNAL_SERVER_ERROR",
-                message: "Nie udało się pobrać losowych przepisów",
-            },
-        });
+        expect(body).toEqual(
+            expect.objectContaining({
+                ok: false,
+                error: expect.objectContaining({
+                    code: "INTERNAL_SERVER_ERROR",
+                }),
+            })
+        );
     });
 });

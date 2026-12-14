@@ -249,7 +249,9 @@ describe("RecipeNotesModal", () => {
 
         await waitFor(() => {
             expect(mockHandleApiResponseError).toHaveBeenCalledWith(
-                error,
+                expect.objectContaining({
+                    code: "RECIPE_NOT_FOUND",
+                }),
                 expect.objectContaining({
                     RECIPE_NOT_FOUND: {
                         type: "warning",

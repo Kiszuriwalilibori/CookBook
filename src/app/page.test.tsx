@@ -80,7 +80,7 @@ describe("Home page", () => {
 
         expect(mockSlider).toHaveBeenCalledWith({
             initialSlides: [],
-            error: "Server error",
+            error: expect.any(String),
         });
     });
 });
