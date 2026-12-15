@@ -1,13 +1,10 @@
 "use client";
 
 import { Box, Checkbox, Typography } from "@mui/material";
-
 import { RecipeIngredient } from "@/types";
-
 import { useIngredientChecksStore } from "@/stores";
-
 import getIngredientKey from "@/utils/getIngredientKey";
-import { styles } from "../../styles";
+import { styles } from "./RecipeIngredientsItem.styles";
 
 interface RecipeIngredientItemProps {
     recipeId: string;
@@ -37,12 +34,9 @@ export function RecipeIngredientItem({ recipeId, ingredient }: RecipeIngredientI
     const toggle = useIngredientChecksStore(state => state.toggle);
 
     return (
-        <Box component="li" role="listitem" sx={styles.ingredientsListItemFull}>
+        <Box component="li" role="listitem" sx={styles.item}>
             <Checkbox
-                sx={{
-                    p: 0,
-                    mr: 1,
-                }}
+                sx={styles.checkbox}
                 color="primary"
                 checked={checked}
                 onChange={() => toggle(key)}
@@ -53,9 +47,9 @@ export function RecipeIngredientItem({ recipeId, ingredient }: RecipeIngredientI
                 }}
             />
 
-            <Typography sx={styles.ingredientsName}>{ingredient.name}</Typography>
+            <Typography sx={styles.name}>{ingredient.name}</Typography>
 
-            <Typography sx={styles.ingredientsQuantity}>{formatIngredient(ingredient)}</Typography>
+            <Typography sx={styles.quantity}>{formatIngredient(ingredient)}</Typography>
         </Box>
     );
 }

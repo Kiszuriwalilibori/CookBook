@@ -7,10 +7,10 @@ import Image from "next/image";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 
 import { Recipe } from "@/types";
-import { styles } from "../../styles";
-import { RecipePreparationProgressBar } from "../../parts/RecipePreparationProgressBar";
-import { PortableContentComponents } from "../../parts/PortableContentComponents";
-import { useRecipePreparationProgress } from "../../parts/useRecipePreparationProgress";
+import { styles, imageStyle } from "./RecipePreparationSteps.styles";
+import { PortableContentComponents } from "./PortableContentComponents";
+import { useRecipePreparationProgress } from "./useRecipePreparationProgress";
+import { RecipePreparationProgressBar } from "./RecipePreparationProgressBar";
 
 interface RecipePreparationStepsProps {
     recipe: Recipe;
@@ -59,11 +59,7 @@ export function RecipePreparationSteps({ recipe }: RecipePreparationStepsProps) 
                                         alt={step.image.alt || `Zdjęcie do kroku ${i + 1}`}
                                         width={step.image.asset.metadata?.dimensions?.width || 1200}
                                         height={step.image.asset.metadata?.dimensions?.height || 800}
-                                        style={{
-                                            display: "block",
-                                            width: "100%",
-                                            height: "auto",
-                                        }}
+                                        style={imageStyle}
                                         sizes="(max-width: 768px) 100vw, 50vw"
                                     />
                                 </Box>

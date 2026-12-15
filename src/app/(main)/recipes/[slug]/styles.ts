@@ -1,7 +1,7 @@
 import { SxProps, Theme } from "@mui/material";
 import { design } from "@/themes/design";
 const { radius } = design;
-export const FONT_SIZE = { xs: "16px", sm: "17px", md: "18px" };
+const FONT_SIZE = { xs: "16px", sm: "17px", md: "18px" };
 
 export const styles: { [key: string]: SxProps<Theme> } = {
     root: {
@@ -260,16 +260,16 @@ export const styles: { [key: string]: SxProps<Theme> } = {
         fontSize: "48px",
     },
 
-    ingredientsQuantity: {
-        fontSize: FONT_SIZE,
-        textAlign: "right",
-        whiteSpace: "nowrap",
-    },
-    ingredientsNotes: {
-        mt: 2,
-        fontSize: FONT_SIZE,
-        color: "text.primary",
-    },
+    // ingredientsQuantity: {
+    //     fontSize: FONT_SIZE,
+    //     textAlign: "right",
+    //     whiteSpace: "nowrap",
+    // },
+    // ingredientsNotes: {
+    //     mt: 2,
+    //     fontSize: FONT_SIZE,
+    //     color: "text.primary",
+    // },
 
     ingredientsName: {
         fontSize: FONT_SIZE,

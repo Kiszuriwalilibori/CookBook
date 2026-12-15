@@ -1,7 +1,7 @@
 import { Typography } from "@mui/material";
 
 import { Recipe } from "@/types";
-import { styles } from "../../styles";
+import { styles } from "./RecipeIngredientsNotes.styles";
 
 interface RecipeIngredientsNotesProps {
     recipe: Recipe;
@@ -10,5 +10,5 @@ interface RecipeIngredientsNotesProps {
 export function RecipeIngredientsNotes({ recipe }: RecipeIngredientsNotesProps) {
     if (!recipe.ingredientsNotes) return null;
 
-    return <Typography sx={styles.ingredientsNotes}>{recipe.ingredientsNotes}</Typography>;
+    return <Typography sx={styles.notes}>{recipe.ingredientsNotes}</Typography>;
 }
