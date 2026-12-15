@@ -8,11 +8,9 @@
 
 import { render, screen, fireEvent, waitFor, act } from "@testing-library/react";
 
-import RecipeRatingWidget from "./RecipeRatingWidget";
+import RecipeRatingWidget, { RATING_DIALOG_TITLE, RATING_NO_CHANGE_MESSAGE, RATING_OVERWRITE_CANCEL_LABEL, RATING_OVERWRITE_CONFIRM_LABEL, RATING_PROMPT_LABEL, RATING_SUCCESS_MESSAGE } from "./RecipeRatingWidget";
 
 import { useApiResponseErrorHandler, useFingerprint } from "@/hooks";
-
-const RATING_DIALOG_TITLE = "Ten przepis ma już Twoją ocenę";
 
 jest.mock("@/hooks", () => ({
     useApiResponseErrorHandler: jest.fn(),
@@ -58,15 +56,14 @@ describe("RecipeRatingWidget", () => {
         expect(screen.getByText(/\/ 5/)).toBeInTheDocument();
         expect(screen.getByText(/12/)).toBeInTheDocument();
         expect(screen.getByText(/ocen/)).toBeInTheDocument();
-        expect(screen.getByText("Oceń")).toBeInTheDocument();
+        expect(screen.getByText(RATING_PROMPT_LABEL)).toBeInTheDocument();
     });
 
     it("renders empty state when there are no ratings", () => {
         render(<RecipeRatingWidget recipeId="recipe-1" averageRating={null} totalRatings={0} />);
 
         expect(screen.getByText("Brak ocen - bądź pierwszy!")).toBeInTheDocument();
-
-        expect(screen.getByText("Oceń")).toBeInTheDocument();
+        expect(screen.getByText(RATING_PROMPT_LABEL)).toBeInTheDocument();
     });
 
     it("submits a rating and shows success message", async () => {
@@ -103,7 +100,7 @@ describe("RecipeRatingWidget", () => {
 
         expect(mockOnRatingUpdated).toHaveBeenCalledTimes(1);
 
-        expect(await screen.findByText("✓ Dziękuję za ocenę!")).toBeInTheDocument();
+        expect(await screen.findByText(RATING_SUCCESS_MESSAGE)).toBeInTheDocument();
     });
 
     it("hides success message after 5 seconds", async () => {
@@ -123,20 +120,20 @@ describe("RecipeRatingWidget", () => {
         fireEvent.click(screen.getByRole("button", { name: "Ocena" }));
 
         await waitFor(() => {
-            expect(screen.getByText("✓ Dziękuję za ocenę!")).toBeInTheDocument();
+            expect(screen.getByText(RATING_SUCCESS_MESSAGE)).toBeInTheDocument();
         });
 
         act(() => {
             jest.advanceTimersByTime(4999);
         });
 
-        expect(screen.getByText("✓ Dziękuję za ocenę!")).toBeInTheDocument();
+        expect(screen.getByText(RATING_SUCCESS_MESSAGE)).toBeInTheDocument();
 
         act(() => {
             jest.advanceTimersByTime(1);
         });
 
-        expect(screen.queryByText("✓ Dziękuję za ocenę!")).not.toBeInTheDocument();
+        expect(screen.queryByText(RATING_SUCCESS_MESSAGE)).not.toBeInTheDocument();
     });
 
     it("shows noChange message and hides it after 5 seconds", async () => {
@@ -156,20 +153,20 @@ describe("RecipeRatingWidget", () => {
         fireEvent.click(screen.getByRole("button", { name: "Ocena" }));
 
         await waitFor(() => {
-            expect(screen.getByText("✓ Nie zmieniono oceny")).toBeInTheDocument();
+            expect(screen.getByText(RATING_NO_CHANGE_MESSAGE)).toBeInTheDocument();
         });
 
         act(() => {
             jest.advanceTimersByTime(4999);
         });
 
-        expect(screen.getByText("✓ Nie zmieniono oceny")).toBeInTheDocument();
+        expect(screen.getByText(RATING_NO_CHANGE_MESSAGE)).toBeInTheDocument();
 
         act(() => {
             jest.advanceTimersByTime(1);
         });
 
-        expect(screen.queryByText("✓ Nie zmieniono oceny")).not.toBeInTheDocument();
+        expect(screen.queryByText(RATING_NO_CHANGE_MESSAGE)).not.toBeInTheDocument();
     });
 
     it("opens overwrite dialog when rating already exists", async () => {
@@ -218,7 +215,7 @@ describe("RecipeRatingWidget", () => {
 
         fireEvent.click(
             screen.getByRole("button", {
-                name: "Nie, zostaw starą ocenę",
+                name: RATING_OVERWRITE_CANCEL_LABEL,
             })
         );
 
@@ -258,7 +255,7 @@ describe("RecipeRatingWidget", () => {
 
         fireEvent.click(
             screen.getByRole("button", {
-                name: "Tak, zmień ocenę",
+                name: RATING_OVERWRITE_CONFIRM_LABEL,
             })
         );
 
@@ -282,7 +279,7 @@ describe("RecipeRatingWidget", () => {
 
         expect(mockOnRatingUpdated).toHaveBeenCalledTimes(1);
 
-        expect(await screen.findByText("✓ Dziękuję za ocenę!")).toBeInTheDocument();
+        expect(await screen.findByText(RATING_SUCCESS_MESSAGE)).toBeInTheDocument();
     });
 
     it("handles API error response", async () => {
@@ -309,7 +306,7 @@ describe("RecipeRatingWidget", () => {
             );
         });
 
-        expect(screen.queryByText("✓ Dziękuję za ocenę!")).not.toBeInTheDocument();
+        expect(screen.queryByText(RATING_SUCCESS_MESSAGE)).not.toBeInTheDocument();
     });
 
     it("handles fetch error", async () => {

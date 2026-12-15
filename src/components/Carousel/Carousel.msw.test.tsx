@@ -130,7 +130,7 @@ describe("Carousel with MSW", () => {
 
         render(<Carousel />);
 
-        expect(await screen.findByText("Nie ma polecanych przepisów")).toBeInTheDocument();
+        expect(await screen.findByTestId("empty-state")).toBeInTheDocument();
     });
 
     it("requests default amount of slides", async () => {

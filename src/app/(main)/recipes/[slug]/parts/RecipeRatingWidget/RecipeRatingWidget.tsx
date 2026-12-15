@@ -12,6 +12,13 @@ import { getRatingsText } from "./getRatingText";
 
 import { containerSx, textSx, averageSx, countSx, successSx, loaderContainerSx } from "./recipeRatingWidget.styles";
 
+export const RATING_SUCCESS_MESSAGE = "✓ Dziękuję za ocenę!";
+export const RATING_NO_CHANGE_MESSAGE = "✓ Nie zmieniono oceny";
+export const RATING_DIALOG_TITLE = "Ten przepis ma już Twoją ocenę";
+export const RATING_OVERWRITE_CANCEL_LABEL = "Nie, zostaw starą ocenę";
+export const RATING_OVERWRITE_CONFIRM_LABEL = "Tak, zmień ocenę";
+export const RATING_PROMPT_LABEL = "Oceń";
+
 interface RecipeRatingWidgetProps {
     recipeId: string;
     averageRating: number | null;
@@ -19,7 +26,6 @@ interface RecipeRatingWidgetProps {
     onRatingUpdated?: () => Promise<void>;
 }
 
-const RATING_DIALOG_TITLE = "Ten przepis ma już Twoją ocenę";
 const RATING_DIALOG_MESSAGE = (date: string, rating: number | undefined, pendingRating: RatingValue | null) => `Twoja ocena tego przepisu z dnia ${date} to ${rating}⭐. Czy chcesz zmienić ją na ${pendingRating}⭐?`;
 
 export function RecipeRatingWidget({ recipeId, averageRating, totalRatings, onRatingUpdated }: RecipeRatingWidgetProps) {
@@ -79,14 +85,14 @@ export function RecipeRatingWidget({ recipeId, averageRating, totalRatings, onRa
             }
 
             if (data.data.status === "noChange") {
-                showTemporaryMessage("Nie zmieniono oceny");
+                showTemporaryMessage(RATING_NO_CHANGE_MESSAGE);
                 return;
             }
 
             if (data.data.status === "updated") {
                 await onRatingUpdated?.();
                 setHasInteracted(false);
-                showTemporaryMessage("Dziękuję za ocenę!");
+                showTemporaryMessage(RATING_SUCCESS_MESSAGE);
                 return;
             }
         } catch (err) {
@@ -155,7 +161,7 @@ export function RecipeRatingWidget({ recipeId, averageRating, totalRatings, onRa
                 filledIcon={<span style={{ fontSize: 24 }}>★</span>}
             />
 
-            {!hasRated && <Typography sx={textSx}>Oceń</Typography>}
+            {!hasRated && <Typography sx={textSx}>{RATING_PROMPT_LABEL}</Typography>}
             {isLoading && (
                 <Box sx={loaderContainerSx}>
                     <CircularProgress size={20} color="primary" />
@@ -163,7 +169,7 @@ export function RecipeRatingWidget({ recipeId, averageRating, totalRatings, onRa
             )}
 
             {/* {error && <Typography sx={errorSx}>{error}</Typography>} */}
-            {showThanks && <Typography sx={successSx}>✓ {message}</Typography>}
+            {showThanks && <Typography sx={successSx}>{message}</Typography>}
 
             <Dialog
                 open={showOverwriteDialog}
@@ -180,10 +186,10 @@ export function RecipeRatingWidget({ recipeId, averageRating, totalRatings, onRa
                 </DialogContent>
                 <DialogActions>
                     <Button variant="contained" onClick={handleOverwriteCancel} disableFocusRipple color="secondary">
-                        Nie, zostaw starą ocenę
+                        {RATING_OVERWRITE_CANCEL_LABEL}
                     </Button>
                     <Button variant="contained" onClick={handleOverwriteConfirm} color="primary" autoFocus disableFocusRipple>
-                        Tak, zmień ocenę
+                        {RATING_OVERWRITE_CONFIRM_LABEL}
                     </Button>
                 </DialogActions>
             </Dialog>
