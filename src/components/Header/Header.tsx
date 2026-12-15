@@ -6,6 +6,8 @@ import { useNavItems } from "@/hooks";
 
 import GoogleLogoutButton from "@/app/(main)/kiszuriwalilibori-admin-jestem/GoogleLogoutButton";
 
+import { useRememberAdminLoginReturnTo } from "./useRememberAdminLoginReturnTo";
+
 const Header = () => {
     const [ui, setUI] = useState({
         mobileMenuOpen: false,
@@ -16,6 +18,7 @@ const Header = () => {
     const closeMobileMenu = () => setUI(s => ({ ...s, mobileMenuOpen: false }));
 
     const navItems = useNavItems();
+    useRememberAdminLoginReturnTo();
 
     return (
         <>

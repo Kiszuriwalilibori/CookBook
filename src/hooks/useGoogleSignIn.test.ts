@@ -11,12 +11,23 @@ import { useAdminStore } from "@/stores/useAdminStore";
 // Po pomyślnej odpowiedzi API status zalogowania użytkownika zostaje ustawiony.
 // Żądanie do /api/check-session zawiera token Google i właściwe parametry.
 // Po pomyślnej odpowiedzi API status administratora zostaje ustawiony.
+// Po pomyślnym logowaniu użytkownik zostaje przekierowany na wcześniej zapamiętaną ścieżkę.
+// Gdy nie ma zapamiętanej ścieżki powrotnej, użytkownik zostaje przekierowany na stronę główną.
+// Po wykorzystaniu zapamiętanej ścieżki wpis zostaje usunięty z sessionStorage.
 // Błędna odpowiedź API powoduje ustawienie statusu not_logged.
 // Błąd wykonania żądania powoduje ustawienie statusu not_logged.
 // Ponowna inicjalizacja Google Sign-In nie następuje, jeśli został już zainicjalizowany.
 
 jest.mock("@/stores/useAdminStore", () => ({
     useAdminStore: jest.fn(),
+}));
+
+const mockReplace = jest.fn();
+
+jest.mock("next/navigation", () => ({
+    useRouter: () => ({
+        replace: mockReplace,
+    }),
 }));
 
 const mockSetLoginStatus = jest.fn();
@@ -37,7 +48,7 @@ const mockedUseAdminStore = useAdminStore as unknown as jest.MockedFunction<type
 describe("useGoogleSignIn", () => {
     beforeEach(() => {
         jest.clearAllMocks();
-
+        sessionStorage.clear();
         mockedUseAdminStore.mockReturnValue({
             setLoginStatus: mockSetLoginStatus,
         } as ReturnType<typeof useAdminStore>);
@@ -146,6 +157,75 @@ describe("useGoogleSignIn", () => {
         });
 
         expect(mockSetLoginStatus).toHaveBeenCalledWith("user", "google login");
+    });
+    it("returns to the previously visited page after successful login", async () => {
+        const returnTo = "/recipes/testowy-przepis";
+        sessionStorage.setItem("adminLoginReturnTo", returnTo);
+
+        const container = document.createElement("div");
+        container.id = "google-signin-button";
+        document.body.appendChild(container);
+
+        (global.fetch as jest.Mock).mockResolvedValue({
+            json: jest.fn().mockResolvedValue({
+                ok: true,
+                data: {
+                    isAdminLogged: true,
+                    loginStatus: "admin",
+                },
+            }),
+        });
+
+        renderHook(() => useGoogleSignIn());
+
+        const script = document.querySelector('script[src="https://accounts.google.com/gsi/client"]');
+        script?.dispatchEvent(new Event("load"));
+
+        await waitFor(() => {
+            expect(mockInitialize).toHaveBeenCalledTimes(1);
+        });
+
+        const config = mockInitialize.mock.calls[0][0];
+
+        await config.callback({
+            credential: "test-google-token",
+        });
+
+        expect(mockReplace).toHaveBeenCalledWith(returnTo);
+        expect(sessionStorage.getItem("adminLoginReturnTo")).toBeNull();
+    });
+    it("redirects to the home page when no return path was saved", async () => {
+        const container = document.createElement("div");
+        container.id = "google-signin-button";
+        document.body.appendChild(container);
+
+        (global.fetch as jest.Mock).mockResolvedValue({
+            json: jest.fn().mockResolvedValue({
+                ok: true,
+                data: {
+                    isAdminLogged: true,
+                    loginStatus: "admin",
+                },
+            }),
+        });
+
+        renderHook(() => useGoogleSignIn());
+
+        const script = document.querySelector('script[src="https://accounts.google.com/gsi/client"]');
+        script?.dispatchEvent(new Event("load"));
+
+        await waitFor(() => {
+            expect(mockInitialize).toHaveBeenCalledTimes(1);
+        });
+
+        const config = mockInitialize.mock.calls[0][0];
+
+        await config.callback({
+            credential: "test-google-token",
+        });
+
+        expect(mockReplace).toHaveBeenCalledWith("/");
+        expect(sessionStorage.getItem("adminLoginReturnTo")).toBeNull();
     });
 
     it("sets admin login status from the unified API response", async () => {
