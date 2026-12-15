@@ -54,8 +54,9 @@ TESTY KOMPONENTU RecipePreparationSteps
 */
 import { render, screen, cleanup } from "@testing-library/react";
 import { act } from "react";
-import { RecipePreparationSteps } from "./RecipePreparationSteps";
+
 import type { Recipe } from "@/types";
+import { RecipePreparationSteps } from "./RecipePreparationSteps";
 
 const mockObserve = jest.fn();
 const mockUnobserve = jest.fn();

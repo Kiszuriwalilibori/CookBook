@@ -358,3 +358,5 @@ Strona Search jakoby - będąc serwerową - pobiera skutecznie dane ze store i n
 Wątpliwe czy to musi bć akurat stamtąd, czy nie można do ogólnych import GoogleLogoutButton from "@/app/(main)/kiszuriwalilibori-admin-jestem/GoogleLogoutButton";
 
 nazwa goodSummary jest kiepska, lepsze by było publicSummary
+
+useFingerprits - tam jest cała notatka o todo

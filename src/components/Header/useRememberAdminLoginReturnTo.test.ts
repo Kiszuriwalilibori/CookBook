@@ -1,8 +1,7 @@
 /*
  * Testy sprawdzają:
  * - zapisywanie aktualnej ścieżki w sessionStorage,
- * - pomijanie strony logowania administratora,
- * - zachowanie wcześniej zapamiętanej ścieżki powrotnej podczas przebywania na stronie logowania.
+ * - pomijanie strony logowania administratora i zachowanie wcześniej zapisanej ścieżki powrotnej.
  */
 
 import { renderHook } from "@testing-library/react";

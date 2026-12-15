@@ -2,27 +2,11 @@ import { Box } from "@mui/material";
 import { notFound, redirect } from "next/navigation";
 import { getInitialRecipeComments } from "@/utils/getInitialRecipeComments";
 import ShowSnackbar from "@/components/ShowSnackBar";
+import { RecipeCookingSection } from "./sections/RecipeCookingSection";
 
 import { Separator } from "@/components";
 
-import {
-    RecipeCommentsButton,
-    RecipeCopyButton,
-    RecipeDescription,
-    RecipeHero,
-    RecipeIngredientsGeneric,
-    RecipeIngredientsNotes,
-    RecipeKeepAwakeButton,
-    RecipeMetadata,
-    RecipeNotesButton,
-    RecipeNutrition,
-    RecipePdfButton,
-    RecipePreparationSteps,
-    RecipePrintButton,
-    RecipeRatingSection,
-    RecipeShareButton,
-    RecipeSource,
-} from "./parts";
+import { RecipeCommentsButton, RecipeCopyButton, RecipeDescription, RecipeHero, RecipeKeepAwakeButton, RecipeMetadata, RecipeNotesButton, RecipePdfButton, RecipePrintButton, RecipeRatingSection, RecipeShareButton, RecipeSource } from "./parts";
 
 import Comments from "./parts/Comments";
 
@@ -32,7 +16,6 @@ import { mapRecipeToMetadata } from "./parts/RecipeMetadata/RecipeMetadata.utils
 import { generateRecipeMetadata, generateRecipeSchema, getRecipeById, resolveRecipeIdFromSlug } from "@/utils";
 
 import { getUserIdFromCookies } from "@/utils/server/getUserIdFromCookies";
-import { RecipeIngredientsClearButton } from "./parts/RecipeIngredientsClearButton";
 
 import PrivateRecipeNotes from "./parts/Comments/PrivateRecipeNotes";
 import { getInitialRecipeNotes } from "./parts/Comments/utils/getInitialRecipeNotes";
@@ -110,19 +93,7 @@ export default async function RecipePage({ params }: { params: Promise<Params> }
                 <Separator />
                 <RecipeRatingSection recipeId={recipe._id} averageRating={recipe.ratingSummary?.average ?? null} totalRatings={recipe.ratingSummary?.count ?? 0} />
                 <Separator />
-                <Box component="section" id="Ingredients prep wrapper" sx={styles.ingredientsPrepWrapper}>
-                    <Box component="section" sx={styles.ingredientsWrapper}>
-                        <RecipeIngredientsGeneric recipe={recipe} id="RecipeIngredients" title="Składniki" ingredients={recipe.ingredients} />
-                        <RecipeIngredientsGeneric recipe={recipe} id="RecipeOptionalIngredients" title="Składniki opcjonalne" ingredients={recipe.optionalIngredients} />
-                        <RecipeIngredientsClearButton recipeId={recipe._id} />
-                        <RecipeIngredientsNotes recipe={recipe} />
-                    </Box>
-
-                    <Box component="section" sx={styles.preparationSectionWrapper}>
-                        <RecipePreparationSteps recipe={recipe} />
-                        <RecipeNutrition nutrition={recipe.nutrition} />
-                    </Box>
-                </Box>
+                <RecipeCookingSection recipe={recipe} />
 
                 <RecipeSource recipe={recipe} />
 

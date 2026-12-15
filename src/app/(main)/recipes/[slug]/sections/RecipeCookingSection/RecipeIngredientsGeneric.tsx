@@ -1,6 +1,6 @@
 import { Box, Typography, List } from "@mui/material";
 import { Recipe } from "@/types";
-import { styles } from "../styles";
+import { styles } from "../../styles";
 import getIngredientKey from "@/utils/getIngredientKey";
 import { RecipeIngredientItem } from "./RecipeIngredientsItem";
 

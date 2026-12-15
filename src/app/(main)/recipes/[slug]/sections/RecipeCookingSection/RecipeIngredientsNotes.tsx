@@ -1,7 +1,7 @@
 import { Typography } from "@mui/material";
 
 import { Recipe } from "@/types";
-import { styles } from "../styles";
+import { styles } from "../../styles";
 
 interface RecipeIngredientsNotesProps {
     recipe: Recipe;

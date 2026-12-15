@@ -3,10 +3,11 @@
 import { Box, Checkbox, Typography } from "@mui/material";
 
 import { RecipeIngredient } from "@/types";
-import { styles } from "../styles";
+
 import { useIngredientChecksStore } from "@/stores";
 
 import getIngredientKey from "@/utils/getIngredientKey";
+import { styles } from "../../styles";
 
 interface RecipeIngredientItemProps {
     recipeId: string;

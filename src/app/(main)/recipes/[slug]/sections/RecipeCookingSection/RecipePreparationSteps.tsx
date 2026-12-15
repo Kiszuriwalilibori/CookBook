@@ -7,10 +7,10 @@ import Image from "next/image";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 
 import { Recipe } from "@/types";
-import { styles } from "../styles";
-import { RecipePreparationProgressBar } from "./RecipePreparationProgressBar";
-import { PortableContentComponents } from "./PortableContentComponents";
-import { useRecipePreparationProgress } from "./useRecipePreparationProgress";
+import { styles } from "../../styles";
+import { RecipePreparationProgressBar } from "../../parts/RecipePreparationProgressBar";
+import { PortableContentComponents } from "../../parts/PortableContentComponents";
+import { useRecipePreparationProgress } from "../../parts/useRecipePreparationProgress";
 
 interface RecipePreparationStepsProps {
     recipe: Recipe;

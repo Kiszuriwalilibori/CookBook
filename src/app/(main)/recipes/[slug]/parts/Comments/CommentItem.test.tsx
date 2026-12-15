@@ -14,6 +14,7 @@ import { useRepliesVisibility } from "./utils/useRepliesVisibility";
 // Komponent wyświetla treść komentarza „Świetny przepis!”.
 // Hook useLikeComment otrzymuje identyfikator komentarza, fingerprint użytkownika, początkową listę polubień oraz callback animacji polubienia.
 // Przycisk polubienia wyświetla prawidłową liczbę polubień.
+//Sprawdza, czy komponent CommentItem przekazuje aktualny fingerprintużytkownika oraz fingerprint autora komentarza do funkcji checkIsOwnComment w celu ustalenia, czy komentarz należy do użytkownika.
 // Kliknięcie przycisku polubienia wywołuje funkcję handleLike.
 // Komponent wyświetla skrócony komentarz, gdy jest dostępny.
 // Komponent wyświetla autora skróconego komentarza „Piotr”.
@@ -183,6 +184,11 @@ describe("CommentItem", () => {
         render(<CommentItem comment={comment} recipeId="recipe-1" handleAddComment={mockHandleAddComment} />);
 
         expect(screen.getByTestId("like-button")).toHaveAttribute("data-likes-count", "2");
+    });
+    it("checks comment ownership using the current user's fingerprint", () => {
+        render(<CommentItem comment={comment} recipeId="recipe-1" handleAddComment={mockHandleAddComment} />);
+
+        expect(mockCheckIsOwnComment).toHaveBeenCalledWith("user-fingerprint", "other-fingerprint");
     });
 
     it("calls handleLike when the like button is clicked", async () => {
