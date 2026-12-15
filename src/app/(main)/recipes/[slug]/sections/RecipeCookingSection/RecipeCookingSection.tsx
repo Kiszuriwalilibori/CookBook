@@ -1,13 +1,12 @@
 import { Box } from "@mui/material";
 
 import type { Recipe } from "@/types";
-
-import { styles } from "../../styles";
 import { RecipeIngredientsClearButton } from "./RecipeIngredientsClearButton";
 import { RecipeNutrition } from "./RecipeNutrition";
 import { RecipeIngredientsGeneric } from "./RecipeIngredientsGeneric";
 import { RecipeIngredientsNotes } from "./RecipeIngredientsNotes";
 import { RecipePreparationSteps } from "./RecipePreparationSteps";
+import { styles } from "./RecipeCookingSection.styles";
 
 interface RecipeCookingSectionProps {
     recipe: Recipe;
