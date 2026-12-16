@@ -5,10 +5,6 @@ import { alpha, Theme } from "@mui/material/styles";
 const { radius } = design;
 /* -------- Comments -------- */
 
-export const skeletonContainerSx = {
-    // opcjonalne — na przyszłość
-};
-
 //CommentItem
 export const commentWrapperSx = (depth: number) => ({
     position: "relative",
@@ -177,10 +173,6 @@ export const replyButtonSx = (theme: Theme) => ({
 
 //Comments
 
-// export const collapseSx = {
-//     mt: 1,
-// };
-
 export const commentsContainerSx = {
     display: "flex",
     flexDirection: "column",
@@ -219,41 +211,12 @@ export const desktopCommentButtonWrapperSx = {
     display: { xs: "none", md: "flex" },
     zIndex: 1300,
 };
-// export const actionsBoxSx = {
-//     display: "flex",
-//     flexDirection: { xs: "column-reverse", sm: "row" },
-//     justifyContent: { xs: "stretch", sm: "space-evenly" },
-//     // alignItems: "center",
-//     alignItems: { xs: "stretch", sm: "center" },
-//     gap: 1,
-//     mt: 1,
-// };
-
-// export const cancelButtonSx = {
-//     flex: { sm: 1 },
-//     minWidth: { sm: 140 },
-// };
-// export const cancelButtonSx = {
-//     width: { xs: "100%", sm: "auto" },
-//     flex: { sm: 1 },
-//     minWidth: { sm: 140 },
-// };
 
 export const dotSx = { mx: 0.75, fontSize: "1.5rem", lineHeight: 0, verticalAlign: "middle" };
-
-// export const honeypotSx = {
-//     position: "absolute",
-//     left: "-9999px",
-//     width: "1px",
-//     height: "1px",
-//     overflow: "hidden",
-//     opacity: 0,
-// };
 
 export const shortCommentWrapperSx = {
     display: "flex",
     justifyContent: "end",
-    // border: "2px solid",
 };
 
 export const shortCommentCardSx = (theme: Theme) => ({

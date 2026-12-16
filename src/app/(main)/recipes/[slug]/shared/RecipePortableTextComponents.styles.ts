@@ -1,5 +1,5 @@
 import { SxProps, Theme } from "@mui/material";
-import { FONT_SIZE } from "./RecipeTypography.constants";
+import { FONT_SIZE } from "../shared/RecipeTypography.constants";
 
 export const portableTextSx: { [key: string]: SxProps<Theme> } = {
     block: {

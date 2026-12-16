@@ -11,7 +11,7 @@ import { styles, imageStyle } from "./RecipePreparationSteps.styles";
 
 import { useRecipePreparationProgress } from "./useRecipePreparationProgress";
 import { RecipePreparationProgressBar } from "./RecipePreparationProgressBar";
-import { RecipePortableTextComponents } from "../RecipePortableTextComponents";
+import { RecipePortableTextComponents } from "../../shared/RecipePortableTextComponents";
 
 interface RecipePreparationStepsProps {
     recipe: Recipe;

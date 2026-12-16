@@ -1,6 +1,6 @@
 import { nanoid } from "nanoid";
 import { analyzeComment, writeClient } from "@/utils";
-import { checkCommentCooldown } from "@/app/(main)/recipes/[slug]/parts/Comments/utils";
+import { checkCommentCooldown } from "@/app/(main)/recipes/[slug]/sections/DiscussionSection/Comments/utils";
 import { getUserFromCookies } from "@/utils/server/getUserFromCookies";
 import { ApiError } from "@/models/apiResponse";
 

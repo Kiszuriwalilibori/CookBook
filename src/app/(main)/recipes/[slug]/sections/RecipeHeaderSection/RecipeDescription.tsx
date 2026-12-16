@@ -3,7 +3,7 @@ import { Box, Typography } from "@mui/material";
 import { PortableText } from "@portabletext/react";
 import { Recipe } from "@/types";
 import { styles } from "./RecipeHeaderSection.styles";
-import { RecipePortableTextComponents } from "../RecipePortableTextComponents";
+import { RecipePortableTextComponents } from "../../shared/RecipePortableTextComponents";
 
 interface RecipeDescriptionProps {
     recipe: Recipe;

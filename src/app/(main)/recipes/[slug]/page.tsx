@@ -11,11 +11,11 @@ import { getUserIdFromCookies } from "@/utils/server/getUserIdFromCookies";
 import { RecipeActionsSection } from "./sections/RecipeActionsSection";
 import { RecipeCookingSection } from "./sections/RecipeCookingSection";
 import { RecipeHeaderSection } from "./sections/RecipeHeaderSection";
+import { DiscussionSection } from "./sections/DiscussionSection";
 import { mapRecipeToMetadata } from "./sections/RecipeHeaderSection/RecipeMetadata/RecipeMetadata.utils";
 
-import Comments from "./parts/Comments";
-import PrivateRecipeNotes from "./parts/Comments/PrivateRecipeNotes";
-import { getInitialRecipeNotes } from "./parts/Comments/utils/getInitialRecipeNotes";
+import PrivateRecipeNotes from "./parts/PrivateRecipeNotes";
+import { getInitialRecipeNotes } from "./parts/PrivateRecipeNotes/getInitialRecipeNotes";
 import { RecipeSource } from "./parts";
 
 import { styles } from "./RecipePage.styles";
@@ -83,17 +83,12 @@ export default async function RecipePage({ params }: { params: Promise<Params> }
             <LastRecipesTracker />
             <Box id="RecipePage" sx={styles.root}>
                 <RecipeHeaderSection recipe={recipe} metadata={metadata} />
-
                 <RecipeCookingSection recipe={recipe} />
-
                 <RecipeSource recipe={recipe} />
-
                 <Separator />
                 {userId && recipeNotes?.trim() && <PrivateRecipeNotes recipeNotes={recipeNotes} />}
                 <RecipeActionsSection recipe={recipe} slug={slug} initialRecipeNotes={recipeNotes} />
-
-                <Separator />
-                <Comments recipeId={recipe._id} initialComments={comments} totalComments={totalComments} totalThreads={totalThreads} />
+                <DiscussionSection recipeId={recipe._id} initialComments={comments} totalComments={totalComments} totalThreads={totalThreads} />
             </Box>
         </>
     );

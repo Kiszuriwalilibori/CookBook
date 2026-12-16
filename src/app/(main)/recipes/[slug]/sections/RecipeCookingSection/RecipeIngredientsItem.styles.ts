@@ -1,5 +1,5 @@
 import type { SxProps, Theme } from "@mui/material";
-import { FONT_SIZE } from "../RecipeTypography.constants";
+import { FONT_SIZE } from "../../shared/RecipeTypography.constants";
 
 export const styles: Record<string, SxProps<Theme>> = {
     item: {

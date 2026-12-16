@@ -360,3 +360,5 @@ Wątpliwe czy to musi bć akurat stamtąd, czy nie można do ogólnych import Go
 nazwa goodSummary jest kiepska, lepsze by było publicSummary
 
 useFingerprits - tam jest cała notatka o todo
+
+Powinien być sposób, żeby z jednego wybranego przpisu wrócić do tego co wyświetla pozycja przepisy z aktualnymi filtrami
