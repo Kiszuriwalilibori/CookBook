@@ -18,13 +18,14 @@ type CommentItemHeaderProps = {
 
 export default function CommentItemHeader({ author, createdAt, isAdminComment: isAdminComment, isOwnComment, relativeTime, absoluteDate }: CommentItemHeaderProps) {
     return (
-        <Box sx={commentHeaderSx}>
-            {isAdminComment && <Avatar src="/images/author.jpg" alt="Piotr" sx={authorAvatarSx} />}
+        <Box data-testid="comment-item-header" sx={commentHeaderSx}>
+            {isAdminComment && <Avatar data-testid="comment-admin-avatar" src="/images/author.jpg" alt="Piotr" sx={authorAvatarSx} />}
 
             {/* <Typography variant="body1">
                 <strong>{author}</strong>
             </Typography> */}
             <Typography
+                data-testid="comment-item-author"
                 variant="body1"
                 sx={{
                     color: isOwnComment ? "success.main" : "text.primary",
@@ -33,9 +34,9 @@ export default function CommentItemHeader({ author, createdAt, isAdminComment: i
             >
                 {author}
             </Typography>
-            {isAdminComment && <Chip label="Autor" size="small" color="primary" sx={authorChipSx} />}
+            {isAdminComment && <Chip data-testid="comment-admin-chip" label="Autor" size="small" color="primary" sx={authorChipSx} />}
 
-            <Typography variant="caption" sx={commentDateSx} dateTime={createdAt} component="time">
+            <Typography data-testid="comment-item-date" variant="caption" sx={commentDateSx} dateTime={createdAt} component="time">
                 <Dot />
 
                 {relativeTime}

@@ -89,12 +89,12 @@ export default function CommentItem({ comment, recipeId, depth = 0, handleAddCom
 
                     <CommentItemHeader isOwnComment={isOwnComment} author={comment.author} createdAt={comment.createdAt} isAdminComment={isAdminComment} relativeTime={getRelativeTime(comment.createdAt)} absoluteDate={getAbsoluteCommentDate(comment.createdAt)} />
 
-                    <Typography variant="body1" sx={commentContentSx}>
+                    <Typography data-testid="comment-item-content" variant="body1" sx={commentContentSx}>
                         {comment.content}
                     </Typography>
 
                     {shortComment && (
-                        <Box sx={shortCommentWrapperSx}>
+                        <Box data-testid="short-comment" sx={shortCommentWrapperSx}>
                             <Box sx={shortCommentCardSx}>
                                 <Avatar src="/images/author.jpg" alt="Piotr" sx={authorAvatarSx} />
 
@@ -110,7 +110,7 @@ export default function CommentItem({ comment, recipeId, depth = 0, handleAddCom
                     <Box sx={commentActionsSx}>
                         <LikeItButton alreadyLiked={alreadyLiked} likesCount={likes.length} isLiking={isLiking} animate={animateLike} onLike={handleLike} />
 
-                        <ReplyButton onToggle={toggleReplyForm} commentId={comment._id} author={comment.author} />
+                        <ReplyButton data-testid="toggle-replies" onToggle={toggleReplyForm} commentId={comment._id} author={comment.author} />
                     </Box>
 
                     <ReplyCollapse open={formOpen} commentId={comment._id}>

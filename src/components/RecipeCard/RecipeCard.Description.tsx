@@ -18,7 +18,7 @@ export const RecipeCardDescription = React.memo(function RecipeCardDescription({
     }, [description]);
 
     return (
-        <Typography variant="body2" sx={styles.description}>
+        <Typography data-testid="recipe-card-description" variant="body2" sx={styles.description}>
             {descTitle}
         </Typography>
     );

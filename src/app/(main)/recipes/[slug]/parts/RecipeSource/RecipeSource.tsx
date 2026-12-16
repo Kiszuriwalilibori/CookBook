@@ -44,7 +44,7 @@ export default function RecipeSource({ recipe }: RecipeSourceProps) {
 
     return (
         <Box id="RecipeSource" sx={styles.sourceContainer}>
-            <Typography variant="body2" sx={styles.sourceText}>
+            <Typography data-testid="recipe-source-content" variant="body2" sx={styles.sourceText}>
                 {sourceText}
             </Typography>
         </Box>

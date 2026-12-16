@@ -8,7 +8,6 @@
  * - zastosowanie poprawnych filtrów i nawigację do strony wyników wyszukiwania.
  */
 
-import React from "react";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 
 import RecipeFilters from "./RecipeFilters";
@@ -16,8 +15,9 @@ import { useFilters, useCreateRecipeFilterFields } from "@/hooks";
 import { LastRecipes } from "@/utils/LastRecipes";
 
 import type { RecipeFilter } from "@/types";
-import type { FilterField } from "@/hooks/useCreateRecipeFilterFields";
-import type { FilterState, FilterValuesTypes } from "@/models/filters";
+
+import type { FilterState } from "@/models/filters";
+import userEvent from "@testing-library/user-event";
 
 const mockRouterPush = jest.fn();
 const mockClearFilters = jest.fn();
@@ -37,24 +37,6 @@ const emptyFilters: FilterState = {
     "source.title": "",
     "source.author": "",
     "source.where": "",
-};
-
-interface MockFilterFieldRendererProps {
-    field: FilterField;
-    filters: FilterState;
-    handleChange: (key: keyof FilterState, value: FilterValuesTypes) => void;
-    getErrorProps: (key: keyof FilterState) => {
-        error: boolean;
-        helperText: string;
-    };
-}
-
-const getInputValue = (value: FilterValuesTypes): string => {
-    if (Array.isArray(value)) {
-        return value.join(", ");
-    }
-
-    return String(value ?? "");
 };
 
 jest.mock("next/navigation", () => ({
@@ -78,35 +60,6 @@ jest.mock("@/hooks", () => ({
     useCreateRecipeFilterFields: jest.fn(),
 }));
 
-jest.mock("@/hooks/useDelayedCondition", () => ({
-    __esModule: true,
-    default: () => false,
-}));
-
-jest.mock("./parts", () => {
-    const React = jest.requireActual("react");
-
-    return {
-        FilterFieldRenderer: ({ field, filters, handleChange, getErrorProps }: MockFilterFieldRendererProps) => {
-            const errorProps = getErrorProps(field.key);
-            const value = filters[field.key];
-
-            return React.createElement(
-                "div",
-                null,
-                React.createElement("input", {
-                    "aria-label": field.label,
-                    value: getInputValue(value),
-                    onChange: (event: React.ChangeEvent<HTMLInputElement>) => handleChange(field.key, event.target.value),
-                    "aria-invalid": errorProps.error,
-                }),
-                errorProps.helperText ? React.createElement("span", null, errorProps.helperText) : null
-            );
-        },
-        FilterSummary: () => null,
-    };
-});
-
 const mockUseFilters = useFilters as jest.Mock;
 const mockUseCreateRecipeFilterFields = useCreateRecipeFilterFields as jest.Mock;
 
@@ -129,7 +82,7 @@ describe("RecipeFilters", () => {
                 key: "title",
                 label: "Tytuł",
                 multiple: false,
-                options: [],
+                options: ["Bigos"],
                 component: "autocomplete",
             },
             {
@@ -152,12 +105,12 @@ describe("RecipeFilters", () => {
         expect(mockRouterPush).not.toHaveBeenCalled();
     });
 
-    it("passes changed filter field values to useFilters", () => {
+    it("passes the selected autocomplete value to useFilters", async () => {
+        const user = userEvent.setup();
         render(<RecipeFilters options={{} as RecipeFilter} />);
 
-        fireEvent.change(screen.getByRole("textbox", { name: "Tytuł" }), {
-            target: { value: "Bigos" },
-        });
+        await user.type(screen.getByRole("combobox", { name: "Tytuł" }), "Bigos");
+        await user.click(await screen.findByRole("option", { name: "Bigos" }));
 
         expect(mockHandleChange).toHaveBeenCalledWith("title", "Bigos");
     });

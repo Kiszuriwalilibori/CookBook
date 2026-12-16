@@ -1,22 +1,10 @@
 import { Card, Box } from "@mui/material";
+import { recipeCardSkeletonStyles } from "./RecipeCard.Skeleton.style";
 
 export function RecipeCardSkeleton() {
     return (
-        <Card
-            sx={{
-                minWidth: "330px",
-                minHeight: "400px",
-                backgroundColor: "secondary.light",
-                position: "relative",
-                overflow: "hidden",
-            }}
-        >
-            <Box
-                sx={{
-                    height: "50%",
-                    backgroundColor: "grey",
-                }}
-            />
+        <Card sx={recipeCardSkeletonStyles.card}>
+            <Box sx={recipeCardSkeletonStyles.placeholder} />
         </Card>
     );
 }

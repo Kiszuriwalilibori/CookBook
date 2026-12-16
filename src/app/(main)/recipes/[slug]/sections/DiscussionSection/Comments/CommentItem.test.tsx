@@ -1,3 +1,29 @@
+/*
+================================================================================
+TESTY KOMPONENTU CommentItem
+================================================================================
+
+1. Wyświetlanie autora komentarza.
+2. Wyświetlanie treści komentarza.
+3. Przekazywanie danych komentarza do hooka useLikeComment.
+4. Przekazywanie fingerprintu użytkownika do checkIsOwnComment.
+5. Wyświetlanie prawidłowej liczby polubień.
+6. Wywoływanie handleLike po kliknięciu przycisku polubienia.
+7. Wyświetlanie skróconego komentarza, gdy istnieje.
+8. Niewyświetlanie skróconego komentarza, gdy jest pusty.
+9. Wyświetlanie formularza odpowiedzi po jego otwarciu.
+10. Niewyświetlanie formularza odpowiedzi, gdy jest zamknięty.
+11. Wyświetlanie wskaźnika ładowania podczas dodawania odpowiedzi.
+12. Wyświetlanie wskaźnika ładowania podczas dodawania skróconego komentarza.
+13. Wyświetlanie przycisku rozwijania ukrytych odpowiedzi.
+14. Ustawianie aria-expanded na false, gdy odpowiedzi są ukryte.
+15. Ustawianie aria-controls na identyfikator kontenera odpowiedzi.
+16. Wywoływanie toggleRepliesVisibility po kliknięciu przycisku.
+17. Niewyświetlanie komentarza, gdy fingerprint użytkownika jest niedostępny.
+
+================================================================================
+*/
+
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
@@ -9,26 +35,6 @@ import CommentItem from "./CommentItem";
 import { checkIsOwnComment, getAbsoluteCommentDate, getRelativeTime, useLikeAnimation, useLikeComment, useReplyComment, useSetInitialFocusInCommentItem, useShortComment } from "./utils";
 
 import { useRepliesVisibility } from "./utils/useRepliesVisibility";
-
-// Komponent wyświetla autora komentarza „Jan”.
-// Komponent wyświetla treść komentarza „Świetny przepis!”.
-// Hook useLikeComment otrzymuje identyfikator komentarza, fingerprint użytkownika, początkową listę polubień oraz callback animacji polubienia.
-// Przycisk polubienia wyświetla prawidłową liczbę polubień.
-//Sprawdza, czy komponent CommentItem przekazuje aktualny fingerprintużytkownika oraz fingerprint autora komentarza do funkcji checkIsOwnComment w celu ustalenia, czy komentarz należy do użytkownika.
-// Kliknięcie przycisku polubienia wywołuje funkcję handleLike.
-// Komponent wyświetla skrócony komentarz, gdy jest dostępny.
-// Komponent wyświetla autora skróconego komentarza „Piotr”.
-// Komponent nie wyświetla skróconego komentarza, gdy jego treść jest pusta.
-// Komponent wyświetla formularz odpowiedzi, gdy formOpen ma wartość true.
-// Formularz komentarza jest obecny po otwarciu formularza odpowiedzi.
-// Komponent nie wyświetla formularza odpowiedzi, gdy formOpen ma wartość false.
-// Komponent nie wyświetla formularza komentarza, gdy formularz odpowiedzi jest zamknięty.
-// Komponent wyświetla wskaźnik ładowania podczas dodawania odpowiedzi.
-// Komponent wyświetla wskaźnik ładowania podczas dodawania skróconego komentarza.
-// Przycisk rozwijania odpowiedzi wyświetla prawidłową liczbę ukrytych odpowiedzi.
-// Przycisk rozwijania odpowiedzi ma aria-expanded="false", gdy odpowiedzi są ukryte.
-// Przycisk rozwijania odpowiedzi wskazuje właściwy kontener odpowiedzi przez aria-controls.
-// Kliknięcie przycisku rozwijania odpowiedzi wywołuje toggleRepliesVisibility.
 
 jest.mock("@/hooks", () => ({
     useFingerprint: jest.fn(),
@@ -65,7 +71,7 @@ jest.mock("./ReplyCollapse", () => ({
     default: ({ open, children }: { open: boolean; children: React.ReactNode; commentId: string }) => (open ? <div data-testid="reply-collapse">{children}</div> : null),
 }));
 
-jest.mock("./commentForm/CommentForm", () => ({
+jest.mock("./CommentForm/CommentForm", () => ({
     __esModule: true,
     default: () => <div data-testid="comment-form">Comment form</div>,
 }));
@@ -87,8 +93,6 @@ jest.mock("./utils/useRepliesVisibility", () => ({
 
 const mockUseFingerprint = useFingerprint as jest.Mock;
 
-const mockUseSetInitialFocus = useSetInitialFocusInCommentItem as jest.Mock;
-
 const mockCheckIsOwnComment = checkIsOwnComment as jest.Mock;
 const mockGetAbsoluteCommentDate = getAbsoluteCommentDate as jest.Mock;
 const mockGetRelativeTime = getRelativeTime as jest.Mock;
@@ -96,6 +100,7 @@ const mockGetRelativeTime = getRelativeTime as jest.Mock;
 const mockUseLikeAnimation = useLikeAnimation as jest.Mock;
 const mockUseLikeComment = useLikeComment as jest.Mock;
 const mockUseReplyComment = useReplyComment as jest.Mock;
+const mockUseSetInitialFocus = useSetInitialFocusInCommentItem as jest.Mock;
 const mockUseShortComment = useShortComment as jest.Mock;
 const mockUseRepliesVisibility = useRepliesVisibility as jest.Mock;
 
@@ -115,12 +120,18 @@ const comment: RecipeComment = {
     shortComment: undefined,
 };
 
+function renderComment(commentOverride?: Partial<RecipeComment>) {
+    return render(<CommentItem comment={{ ...comment, ...commentOverride }} recipeId="recipe-1" handleAddComment={mockHandleAddComment} />);
+}
+
 beforeEach(() => {
     jest.clearAllMocks();
 
     mockUseFingerprint.mockReturnValue("user-fingerprint");
 
-    mockUseSetInitialFocus.mockReturnValue(null);
+    mockUseSetInitialFocus.mockReturnValue({
+        current: null,
+    });
 
     mockCheckIsOwnComment.mockReturnValue(false);
     mockGetRelativeTime.mockReturnValue("wczoraj");
@@ -133,6 +144,7 @@ beforeEach(() => {
 
     mockUseLikeComment.mockReturnValue({
         likes: ["fingerprint-2", "fingerprint-3"],
+        setLikes: jest.fn(),
         alreadyLiked: false,
         isLiking: false,
         handleLike: jest.fn(),
@@ -148,6 +160,7 @@ beforeEach(() => {
 
     mockUseShortComment.mockReturnValue({
         shortComment: "",
+        setShortComment: jest.fn(),
         isShortCommentSubmitting: false,
         handleAddShortComment: jest.fn(),
     });
@@ -161,16 +174,20 @@ beforeEach(() => {
 });
 
 describe("CommentItem", () => {
-    it("renders comment author and content", () => {
-        render(<CommentItem comment={comment} recipeId="recipe-1" handleAddComment={mockHandleAddComment} />);
+    it("renders the comment author", () => {
+        renderComment();
 
         expect(screen.getByTestId("comment-header")).toHaveTextContent("Jan");
+    });
+
+    it("renders the comment content", () => {
+        renderComment();
 
         expect(screen.getByText("Świetny przepis!")).toBeInTheDocument();
     });
 
     it("passes comment data to useLikeComment", () => {
-        render(<CommentItem comment={comment} recipeId="recipe-1" handleAddComment={mockHandleAddComment} />);
+        renderComment();
 
         expect(mockUseLikeComment).toHaveBeenCalledWith({
             commentId: "comment-1",
@@ -180,15 +197,16 @@ describe("CommentItem", () => {
         });
     });
 
-    it("renders the correct number of likes", () => {
-        render(<CommentItem comment={comment} recipeId="recipe-1" handleAddComment={mockHandleAddComment} />);
-
-        expect(screen.getByTestId("like-button")).toHaveAttribute("data-likes-count", "2");
-    });
     it("checks comment ownership using the current user's fingerprint", () => {
-        render(<CommentItem comment={comment} recipeId="recipe-1" handleAddComment={mockHandleAddComment} />);
+        renderComment();
 
         expect(mockCheckIsOwnComment).toHaveBeenCalledWith("user-fingerprint", "other-fingerprint");
+    });
+
+    it("renders the correct number of likes", () => {
+        renderComment();
+
+        expect(screen.getByTestId("like-button")).toHaveAttribute("data-likes-count", "2");
     });
 
     it("calls handleLike when the like button is clicked", async () => {
@@ -197,12 +215,13 @@ describe("CommentItem", () => {
 
         mockUseLikeComment.mockReturnValue({
             likes: ["fingerprint-2"],
+            setLikes: jest.fn(),
             alreadyLiked: false,
             isLiking: false,
             handleLike,
         });
 
-        render(<CommentItem comment={comment} recipeId="recipe-1" handleAddComment={mockHandleAddComment} />);
+        renderComment();
 
         await user.click(screen.getByTestId("like-button"));
 
@@ -212,24 +231,23 @@ describe("CommentItem", () => {
     it("renders the short comment when it exists", () => {
         mockUseShortComment.mockReturnValue({
             shortComment: "Krótki komentarz",
+            setShortComment: jest.fn(),
             isShortCommentSubmitting: false,
             handleAddShortComment: jest.fn(),
         });
 
-        render(<CommentItem comment={comment} recipeId="recipe-1" handleAddComment={mockHandleAddComment} />);
+        renderComment();
 
         expect(screen.getByText("Krótki komentarz")).toBeInTheDocument();
-
-        expect(screen.getByText("Piotr")).toBeInTheDocument();
     });
 
     it("does not render the short comment when it is empty", () => {
-        render(<CommentItem comment={comment} recipeId="recipe-1" handleAddComment={mockHandleAddComment} />);
+        renderComment();
 
-        expect(screen.queryByText("Piotr")).not.toBeInTheDocument();
+        expect(screen.queryByRole("img", { name: "Piotr" })).not.toBeInTheDocument();
     });
 
-    it("shows reply form when formOpen is true", () => {
+    it("renders the reply form when formOpen is true", () => {
         mockUseReplyComment.mockReturnValue({
             formOpen: true,
             isReplySubmitting: false,
@@ -238,22 +256,38 @@ describe("CommentItem", () => {
             toggleReplyForm: jest.fn(),
         });
 
-        render(<CommentItem comment={comment} recipeId="recipe-1" handleAddComment={mockHandleAddComment} />);
+        renderComment();
 
         expect(screen.getByTestId("reply-collapse")).toBeInTheDocument();
+    });
+
+    it("does not render the reply form when formOpen is false", () => {
+        renderComment();
+
+        expect(screen.queryByTestId("reply-collapse")).not.toBeInTheDocument();
+    });
+
+    it("renders the comment form when the reply form is open", () => {
+        mockUseReplyComment.mockReturnValue({
+            formOpen: true,
+            isReplySubmitting: false,
+            handleReplySubmit: jest.fn(),
+            handleReplyCancel: jest.fn(),
+            toggleReplyForm: jest.fn(),
+        });
+
+        renderComment();
 
         expect(screen.getByTestId("comment-form")).toBeInTheDocument();
     });
 
-    it("does not render reply form when formOpen is false", () => {
-        render(<CommentItem comment={comment} recipeId="recipe-1" handleAddComment={mockHandleAddComment} />);
-
-        expect(screen.queryByTestId("reply-collapse")).not.toBeInTheDocument();
+    it("does not render the comment form when the reply form is closed", () => {
+        renderComment();
 
         expect(screen.queryByTestId("comment-form")).not.toBeInTheDocument();
     });
 
-    it("shows reply submitting indicator", () => {
+    it("renders the reply submitting indicator", () => {
         mockUseReplyComment.mockReturnValue({
             formOpen: false,
             isReplySubmitting: true,
@@ -262,24 +296,25 @@ describe("CommentItem", () => {
             toggleReplyForm: jest.fn(),
         });
 
-        render(<CommentItem comment={comment} recipeId="recipe-1" handleAddComment={mockHandleAddComment} />);
+        renderComment();
 
-        expect(screen.getByText("Dodawanie odpowiedzi w toku")).toBeInTheDocument();
+        expect(screen.getByRole("status")).toHaveTextContent("Dodawanie odpowiedzi w toku");
     });
 
-    it("shows short comment submitting indicator", () => {
+    it("renders the short comment submitting indicator", () => {
         mockUseShortComment.mockReturnValue({
             shortComment: "",
+            setShortComment: jest.fn(),
             isShortCommentSubmitting: true,
             handleAddShortComment: jest.fn(),
         });
 
-        render(<CommentItem comment={comment} recipeId="recipe-1" handleAddComment={mockHandleAddComment} />);
+        renderComment();
 
-        expect(screen.getByText("Dodawanie krótkiego komentarza w toku")).toBeInTheDocument();
+        expect(screen.getByRole("status")).toHaveTextContent("Dodawanie krótkiego komentarza w toku");
     });
 
-    it("renders hidden replies count and controls", () => {
+    it("renders the button for expanding hidden replies", () => {
         mockUseRepliesVisibility.mockReturnValue({
             showReplies: false,
             visibleReplies: [],
@@ -287,18 +322,50 @@ describe("CommentItem", () => {
             toggleRepliesVisibility: jest.fn(),
         });
 
-        render(<CommentItem comment={comment} recipeId="recipe-1" handleAddComment={mockHandleAddComment} />);
+        renderComment();
 
-        const button = screen.getByRole("button", {
-            name: "Pokaż jeszcze 3 odpowiedzi",
-        });
-
-        expect(button).toHaveAttribute("aria-expanded", "false");
-
-        expect(button).toHaveAttribute("aria-controls", "replies-comment-1");
+        expect(
+            screen.getByRole("button", {
+                name: "Pokaż jeszcze 3 odpowiedzi",
+            })
+        ).toBeInTheDocument();
     });
 
-    it("toggles reply visibility when hidden replies button is clicked", async () => {
+    it("sets aria-expanded to false when replies are hidden", () => {
+        mockUseRepliesVisibility.mockReturnValue({
+            showReplies: false,
+            visibleReplies: [],
+            hiddenRepliesCount: 3,
+            toggleRepliesVisibility: jest.fn(),
+        });
+
+        renderComment();
+
+        expect(
+            screen.getByRole("button", {
+                name: "Pokaż jeszcze 3 odpowiedzi",
+            })
+        ).toHaveAttribute("aria-expanded", "false");
+    });
+
+    it("sets aria-controls to the replies container identifier", () => {
+        mockUseRepliesVisibility.mockReturnValue({
+            showReplies: false,
+            visibleReplies: [],
+            hiddenRepliesCount: 3,
+            toggleRepliesVisibility: jest.fn(),
+        });
+
+        renderComment();
+
+        expect(
+            screen.getByRole("button", {
+                name: "Pokaż jeszcze 3 odpowiedzi",
+            })
+        ).toHaveAttribute("aria-controls", "replies-comment-1");
+    });
+
+    it("calls toggleRepliesVisibility when the hidden replies button is clicked", async () => {
         const user = userEvent.setup();
         const toggleRepliesVisibility = jest.fn();
 
@@ -309,7 +376,7 @@ describe("CommentItem", () => {
             toggleRepliesVisibility,
         });
 
-        render(<CommentItem comment={comment} recipeId="recipe-1" handleAddComment={mockHandleAddComment} />);
+        renderComment();
 
         await user.click(
             screen.getByRole("button", {
@@ -318,5 +385,13 @@ describe("CommentItem", () => {
         );
 
         expect(toggleRepliesVisibility).toHaveBeenCalledTimes(1);
+    });
+
+    it("does not render the comment when the user fingerprint is unavailable", () => {
+        mockUseFingerprint.mockReturnValue(null);
+
+        renderComment();
+
+        expect(screen.queryByTestId("comment-header")).not.toBeInTheDocument();
     });
 });

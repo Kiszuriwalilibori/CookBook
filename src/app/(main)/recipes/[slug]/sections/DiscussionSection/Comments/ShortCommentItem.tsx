@@ -12,6 +12,7 @@ export default function ShortCommentItem({ comment }: Props) {
     if (!comment.shortComment) return null;
     return (
         <Box
+            data-testid="short-comment-item"
             id="Short_Comment"
             sx={{
                 display: "flex",

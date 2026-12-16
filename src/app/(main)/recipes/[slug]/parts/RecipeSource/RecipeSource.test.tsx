@@ -66,7 +66,7 @@ describe("RecipeSource", () => {
                 }}
             />
         );
-
+        expect(screen.getByTestId("recipe-source-content")).toBeInTheDocument();
         expect(screen.getByText("Źródło: http://example.com")).toBeInTheDocument();
     });
 

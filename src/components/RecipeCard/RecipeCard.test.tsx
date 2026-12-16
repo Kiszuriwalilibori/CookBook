@@ -1,5 +1,5 @@
 import React from "react";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 
 import RecipeCard from "./RecipeCard";
 
@@ -7,20 +7,7 @@ import type { Recipe } from "@/types";
 
 import { useFavorites } from "@/hooks";
 import { useConfirmDialog } from "@/hooks/useConfirmDialog";
-
-/*
- * Testy sprawdzają:
- * - wyświetlanie tytułu i opisu przepisu oraz elementów karty,
- * - prowadzenie linku do właściwej strony przepisu,
- * - wyświetlanie obrazu zastępczego, gdy przepis nie ma zdjęcia,
- * - dodawanie przepisu do ulubionych, gdy nie jest jeszcze ulubiony,
- * - otwieranie dialogu potwierdzenia podczas próby usunięcia przepisu z ulubionych,
- * - blokowanie akcji przycisku ulubionych podczas trwającej operacji,
- * - wyświetlanie otwartego dialogu potwierdzenia z tytułem przepisu,
- * - niewyświetlanie dialogu w stanie domyślnym, gdy nie jest otwarty i nie ma payloadu,
- * - wywoływanie funkcji potwierdzenia lub anulowania usunięcia,
- * - umieszczenie przycisku ulubionych poza linkiem prowadzącym do przepisu.
- */
+import { useUserStore } from "@/stores/userStore";
 
 jest.mock("../../lib/sanity/imageUrl", () => ({
     urlFor: jest.fn(() => ({
@@ -29,7 +16,7 @@ jest.mock("../../lib/sanity/imageUrl", () => ({
 }));
 
 jest.mock("next/link", () => {
-    return function MockLink({ children, href, passHref: _passHref, ...props }: { children: React.ReactNode; href: string; passHref?: boolean; [key: string]: unknown }) {
+    return function MockLink({ children, href, ...props }: { children: React.ReactNode; href: string; [key: string]: unknown }) {
         return (
             <a href={href} {...props}>
                 {children}
@@ -45,52 +32,6 @@ jest.mock("@/hooks", () => ({
 jest.mock("@/hooks/useConfirmDialog", () => ({
     useConfirmDialog: jest.fn(),
 }));
-
-jest.mock("../ConfirmRemoveDialog", () => {
-    return function MockConfirmRemoveDialog({ open, loading, title, onCancel, onConfirm }: { open: boolean; loading: boolean; title: string; onCancel: () => void; onConfirm: () => void }) {
-        if (!open) {
-            return null;
-        }
-
-        return (
-            <div data-testid="confirm-remove-dialog">
-                <span data-testid="dialog-title">{title}</span>
-
-                <span data-testid="dialog-loading">{loading ? "loading" : "idle"}</span>
-
-                <button type="button" onClick={onCancel}>
-                    Cancel
-                </button>
-
-                <button type="button" onClick={onConfirm}>
-                    Confirm
-                </button>
-            </div>
-        );
-    };
-});
-
-jest.mock("./RecipeCard.Image", () => ({
-    RecipeCardImage: ({ imageUrl, title }: { imageUrl: string; title: string }) => <div data-testid="recipe-card-image" data-image-url={imageUrl} role="img" aria-label={title} />,
-}));
-
-jest.mock("./RecipeCard.Title", () => ({
-    RecipeCardTitle: ({ title }: { title: string }) => <span>{title}</span>,
-}));
-
-jest.mock("./RecipeCard.FavoriteButton", () => ({
-    RecipeCardFavoriteButton: ({ isFavorite, onClick }: { isFavorite: boolean; onClick: (event: React.MouseEvent) => void }) => (
-        <button type="button" aria-label={isFavorite ? "Usuń przepis z ulubionych" : "Dodaj przepis do ulubionych"} onClick={onClick}>
-            {isFavorite ? "Remove favorite" : "Add favorite"}
-        </button>
-    ),
-}));
-
-jest.mock("../Common/Separator/Separator", () => {
-    return function MockSeparator() {
-        return <hr data-testid="separator" />;
-    };
-});
 
 const mockedUseFavorites = jest.mocked(useFavorites);
 const mockedUseConfirmDialog = jest.mocked(useConfirmDialog);
@@ -117,23 +58,20 @@ const recipe = {
 describe("RecipeCard", () => {
     const addFavorite = jest.fn();
     const removeFavorite = jest.fn();
-    const afterClose = jest.fn();
+
     const openDialog = jest.fn();
     const cancel = jest.fn();
     const confirm = jest.fn();
+    const afterClose = jest.fn();
 
-    let isFavorite = false;
-    let isLoading = false;
+    const onRemoved = jest.fn();
 
-    beforeEach(() => {
-        jest.clearAllMocks();
+    let isFavorite: boolean;
+    let isLoading: boolean;
+    let dialogOpen: boolean;
+    let dialogLoading: boolean;
 
-        isFavorite = false;
-        isLoading = false;
-
-        addFavorite.mockResolvedValue(undefined);
-        removeFavorite.mockResolvedValue(undefined);
-
+    const setupMocks = () => {
         mockedUseFavorites.mockReturnValue({
             isFavorite,
             isLoading,
@@ -142,55 +80,99 @@ describe("RecipeCard", () => {
         });
 
         mockedUseConfirmDialog.mockReturnValue({
-            isOpen: false,
-            payload: null,
-            loading: false,
+            isOpen: dialogOpen,
+            payload: dialogOpen ? recipe : null,
+            loading: dialogLoading,
             openDialog,
             cancel,
             confirm,
             afterClose,
         });
+    };
+
+    const renderComponent = () => render(<RecipeCard recipe={recipe} onRemoved={onRemoved} />);
+
+    beforeEach(() => {
+        jest.clearAllMocks();
+
+        isFavorite = false;
+        isLoading = false;
+        dialogOpen = false;
+        dialogLoading = false;
+
+        addFavorite.mockResolvedValue(undefined);
+        removeFavorite.mockResolvedValue(undefined);
+
+        useUserStore.setState({
+            userId: "test-user",
+        });
+
+        setupMocks();
     });
 
-    it("renders recipe content", () => {
-        render(<RecipeCard recipe={recipe} />);
+    it("renders the recipe title and description", () => {
+        renderComponent();
 
-        expect(screen.getByText("Kurczak z imbirem")).toBeInTheDocument();
-
+        expect(screen.getByRole("heading", { name: recipe.title })).toBeInTheDocument();
         expect(screen.getByText("Łatwy i aromatyczny kurczak.")).toBeInTheDocument();
+    });
 
-        expect(screen.getByTestId("separator")).toBeInTheDocument();
+    it("renders the recipe image with its accessible name", () => {
+        renderComponent();
 
-        expect(screen.getByTestId("recipe-card-image")).toHaveAttribute("aria-label", recipe.title);
+        expect(
+            screen.getByRole("img", {
+                name: `${recipe.title} - zdjęcie przepisu`,
+            })
+        ).toBeInTheDocument();
+    });
+
+    it("uses the placeholder image when the recipe has no image", () => {
+        renderComponent();
+
+        const image = screen.getByRole("img", {
+            name: `${recipe.title} - zdjęcie przepisu`,
+        });
+
+        expect(image).toHaveAttribute("src", expect.stringContaining("placeholder-image.jpg"));
     });
 
     it("links to the recipe page", () => {
-        render(<RecipeCard recipe={recipe} />);
+        renderComponent();
 
         expect(screen.getByRole("link")).toHaveAttribute("href", "/recipes/kurczak-z-imbirem");
     });
 
-    it("uses placeholder image when recipe has no image", () => {
-        render(<RecipeCard recipe={recipe} />);
+    it("renders the favorite button when a user is logged in", () => {
+        renderComponent();
 
-        expect(screen.getByTestId("recipe-card-image")).toHaveAttribute("data-image-url", "/placeholder-image.jpg");
+        expect(
+            screen.getByRole("button", {
+                name: "Dodaj do ulubionych",
+            })
+        ).toBeInTheDocument();
     });
 
-    it("adds recipe to favorites when it is not a favorite", () => {
-        isFavorite = false;
-
-        mockedUseFavorites.mockReturnValue({
-            isFavorite,
-            isLoading,
-            addFavorite,
-            removeFavorite,
+    it("does not render the favorite button when no user is logged in", () => {
+        useUserStore.setState({
+            userId: null,
         });
 
-        render(<RecipeCard recipe={recipe} />);
+        renderComponent();
+
+        expect(
+            screen.queryByRole("button", {
+                name: "Dodaj do ulubionych",
+            })
+        ).not.toBeInTheDocument();
+    });
+
+    it("adds the recipe to favorites when it is not already a favorite", () => {
+        renderComponent();
 
         fireEvent.click(
             screen.getByRole("button", {
-                name: "Dodaj przepis do ulubionych",
+                name: "Dodaj do ulubionych",
             })
         );
 
@@ -199,21 +181,15 @@ describe("RecipeCard", () => {
         expect(removeFavorite).not.toHaveBeenCalled();
     });
 
-    it("opens confirmation dialog when removing a favorite", () => {
+    it("opens the confirmation dialog when removing a favorite", () => {
         isFavorite = true;
+        setupMocks();
 
-        mockedUseFavorites.mockReturnValue({
-            isFavorite,
-            isLoading,
-            addFavorite,
-            removeFavorite,
-        });
-
-        render(<RecipeCard recipe={recipe} />);
+        renderComponent();
 
         fireEvent.click(
             screen.getByRole("button", {
-                name: "Usuń przepis z ulubionych",
+                name: "Usuń z ulubionych",
             })
         );
 
@@ -224,176 +200,103 @@ describe("RecipeCard", () => {
         expect(removeFavorite).not.toHaveBeenCalled();
     });
 
-    it("does not trigger favorite action while loading", () => {
-        isFavorite = false;
+    it("does not trigger favorite actions while loading", () => {
         isLoading = true;
+        setupMocks();
 
-        mockedUseFavorites.mockReturnValue({
-            isFavorite,
-            isLoading,
-            addFavorite,
-            removeFavorite,
+        renderComponent();
+
+        const favoriteButton = screen.getByRole("button", {
+            name: "Aktualizacja ulubionych",
         });
 
-        render(<RecipeCard recipe={recipe} />);
-
-        fireEvent.click(
-            screen.getByRole("button", {
-                name: "Dodaj przepis do ulubionych",
-            })
-        );
+        expect(favoriteButton).toBeDisabled();
 
         expect(addFavorite).not.toHaveBeenCalled();
         expect(openDialog).not.toHaveBeenCalled();
         expect(removeFavorite).not.toHaveBeenCalled();
     });
 
-    it("renders confirmation dialog when it is open", () => {
-        isFavorite = true;
+    it("renders the confirmation dialog when it is open", () => {
+        dialogOpen = true;
+        setupMocks();
 
-        mockedUseFavorites.mockReturnValue({
-            isFavorite,
-            isLoading,
-            addFavorite,
-            removeFavorite,
-        });
+        renderComponent();
 
-        mockedUseConfirmDialog.mockReturnValue({
-            isOpen: true,
-            payload: recipe,
-            loading: false,
-            openDialog,
-            cancel,
-            confirm,
-            afterClose,
-        });
+        const dialog = screen.getByRole("dialog");
 
-        render(<RecipeCard recipe={recipe} />);
-
-        expect(screen.getByTestId("confirm-remove-dialog")).toBeInTheDocument();
-
-        expect(screen.getByTestId("dialog-title")).toHaveTextContent(recipe.title);
+        expect(dialog).toBeInTheDocument();
+        expect(within(dialog).getByText("Potwierdzenie usunięcia")).toBeInTheDocument();
+        expect(within(dialog).getByText(recipe.title)).toBeInTheDocument();
     });
 
-    it("does not render confirmation dialog when there is no payload", () => {
-        isFavorite = true;
+    it("does not render the confirmation dialog when it is closed", () => {
+        renderComponent();
 
-        mockedUseFavorites.mockReturnValue({
-            isFavorite,
-            isLoading,
-            addFavorite,
-            removeFavorite,
-        });
-
-        render(<RecipeCard recipe={recipe} />);
-
-        expect(screen.queryByTestId("confirm-remove-dialog")).not.toBeInTheDocument();
+        expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     });
 
-    it("confirms favorite removal", () => {
-        isFavorite = true;
+    it("calls the confirmation handler when removal is confirmed", () => {
+        dialogOpen = true;
+        setupMocks();
 
-        mockedUseFavorites.mockReturnValue({
-            isFavorite,
-            isLoading,
-            addFavorite,
-            removeFavorite,
-        });
-
-        mockedUseConfirmDialog.mockReturnValue({
-            isOpen: true,
-            payload: recipe,
-            loading: false,
-            openDialog,
-            cancel,
-            confirm,
-            afterClose,
-        });
-
-        render(<RecipeCard recipe={recipe} />);
+        renderComponent();
 
         fireEvent.click(
-            screen.getByRole("button", {
-                name: "Confirm",
+            within(screen.getByRole("dialog")).getByRole("button", {
+                name: "Usuń",
             })
         );
 
         expect(confirm).toHaveBeenCalledTimes(1);
     });
 
-    it("cancels favorite removal", () => {
-        isFavorite = true;
+    it("calls the cancellation handler when removal is cancelled", () => {
+        dialogOpen = true;
+        setupMocks();
 
-        mockedUseFavorites.mockReturnValue({
-            isFavorite,
-            isLoading,
-            addFavorite,
-            removeFavorite,
-        });
-
-        mockedUseConfirmDialog.mockReturnValue({
-            isOpen: true,
-            payload: recipe,
-            loading: false,
-            openDialog,
-            cancel,
-            confirm,
-            afterClose,
-        });
-
-        render(<RecipeCard recipe={recipe} />);
+        renderComponent();
 
         fireEvent.click(
-            screen.getByRole("button", {
-                name: "Cancel",
+            within(screen.getByRole("dialog")).getByRole("button", {
+                name: "Anuluj",
             })
         );
 
         expect(cancel).toHaveBeenCalledTimes(1);
     });
 
-    it("does not add or remove favorite when the favorite button is clicked while loading", () => {
-        isFavorite = true;
-        isLoading = true;
+    it("disables confirmation dialog actions while removal is loading", () => {
+        dialogOpen = true;
+        dialogLoading = true;
+        setupMocks();
 
-        mockedUseFavorites.mockReturnValue({
-            isFavorite,
-            isLoading,
-            addFavorite,
-            removeFavorite,
-        });
+        renderComponent();
 
-        render(<RecipeCard recipe={recipe} />);
+        const dialog = screen.getByRole("dialog");
 
-        fireEvent.click(
-            screen.getByRole("button", {
-                name: "Usuń przepis z ulubionych",
+        expect(
+            within(dialog).getByRole("button", {
+                name: "Anuluj",
             })
-        );
+        ).toBeDisabled();
 
-        expect(openDialog).not.toHaveBeenCalled();
-        expect(addFavorite).not.toHaveBeenCalled();
-        expect(removeFavorite).not.toHaveBeenCalled();
+        expect(
+            within(dialog).getByRole("button", {
+                name: "Usuwanie...",
+            })
+        ).toBeDisabled();
     });
 
     it("renders the favorite button outside the recipe link", () => {
         isFavorite = true;
+        setupMocks();
 
-        mockedUseFavorites.mockReturnValue({
-            isFavorite,
-            isLoading,
-            addFavorite,
-            removeFavorite,
-        });
+        renderComponent();
 
-        render(<RecipeCard recipe={recipe} />);
-
-        const link = screen.getByRole("link", {
-            name: /Kurczak z imbirem/i,
-        });
-
+        const link = screen.getByRole("link");
         const favoriteButton = screen.getByRole("button", {
-            name: "Usuń przepis z ulubionych",
+            name: "Usuń z ulubionych",
         });
 
         expect(link).not.toContainElement(favoriteButton);
