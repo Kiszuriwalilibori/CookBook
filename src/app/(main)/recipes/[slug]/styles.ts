@@ -1,7 +1,7 @@
 import { SxProps, Theme } from "@mui/material";
+
 // import { design } from "@/themes/design";
 // const { radius } = design;
-const FONT_SIZE = { xs: "16px", sm: "17px", md: "18px" };
 
 export const styles: { [key: string]: SxProps<Theme> } = {
     root: {
@@ -179,16 +179,16 @@ export const styles: { [key: string]: SxProps<Theme> } = {
     // additionalInfoItem: {
     //     size: { xs: 12, sm: 6 },
     // },
-    sourceContainer: {
-        mt: 4,
-        pt: 2,
-        borderTop: 1,
-        borderColor: "divider",
-    },
-    sourceText: {
-        color: "text.secondary",
-        textAlign: "center",
-    },
+    // sourceContainer: {
+    //     mt: 4,
+    //     pt: 2,
+    //     borderTop: 1,
+    //     borderColor: "divider",
+    // },
+    // sourceText: {
+    //     color: "text.secondary",
+    //     textAlign: "center",
+    // },
     // accordion: {
     //     backgroundColor: "background.default",
     //     boxShadow: 0,
@@ -231,34 +231,6 @@ export const styles: { [key: string]: SxProps<Theme> } = {
     //     textAlign: "left",
     //     pr: 2,
     // },
-};
-
-export const portableTextSx: { [key: string]: SxProps<Theme> } = {
-    block: {
-        mb: 0,
-        fontSize: FONT_SIZE,
-        lineHeight: 1.3,
-    },
-    list: {
-        ml: 3,
-        mb: 0.5,
-        listStyleType: "disc",
-    },
-    listItem: {
-        px: 0,
-        py: 0,
-    },
-    strong: {
-        fontWeight: "bold",
-    },
-    em: {
-        fontStyle: "italic",
-    },
-    link: {
-        color: "primary.main",
-        textDecoration: "underline",
-        "&:hover": { textDecoration: "none" },
-    },
     // preparationProgressBar: {
     //     position: "sticky",
     //     top: 0,
@@ -285,3 +257,56 @@ export const portableTextSx: { [key: string]: SxProps<Theme> } = {
     //     minWidth: 0,
     // },
 };
+
+// export const portableTextSx: { [key: string]: SxProps<Theme> } = {
+//     block: {
+//         mb: 0,
+//         fontSize: FONT_SIZE,
+//         lineHeight: 1.3,
+//     },
+//     list: {
+//         ml: 3,
+//         mb: 0.5,
+//         listStyleType: "disc",
+//     },
+//     listItem: {
+//         px: 0,
+//         py: 0,
+//     },
+//     strong: {
+//         fontWeight: "bold",
+//     },
+//     em: {
+//         fontStyle: "italic",
+//     },
+//     link: {
+//         color: "primary.main",
+//         textDecoration: "underline",
+//         "&:hover": { textDecoration: "none" },
+//     },
+//     // preparationProgressBar: {
+//     //     position: "sticky",
+//     //     top: 0,
+//     //     zIndex: 10,
+//     //     display: "flex",
+//     //     alignItems: "center",
+//     //     gap: 2,
+//     //     py: 1.5,
+//     //     px: 2,
+//     //     mb: 2,
+//     //     backgroundColor: "background.paper",
+//     //     borderBottom: "1px solid",
+//     //     borderColor: "divider",
+//     // },
+
+//     // preparationProgressLabel: {
+//     //     flexShrink: 0,
+//     //     fontWeight: 600,
+//     //     whiteSpace: "nowrap",
+//     // },
+
+//     // preparationProgress: {
+//     //     flex: 1,
+//     //     minWidth: 0,
+//     // },
+// };

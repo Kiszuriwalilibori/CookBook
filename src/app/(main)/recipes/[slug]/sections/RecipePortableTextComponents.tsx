@@ -1,7 +1,7 @@
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import type { PortableTextComponents } from "@portabletext/react";
-import { portableTextSx } from "../styles";
+import { portableTextSx } from "./RecipePortableTextComponents.styles";
 
 export const RecipePortableTextComponents: Partial<PortableTextComponents> = {
     block: ({ children }) => (

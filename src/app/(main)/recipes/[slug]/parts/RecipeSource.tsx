@@ -2,8 +2,9 @@
 
 import { Box, Typography } from "@mui/material";
 import { Recipe } from "@/types";
-import { styles } from "../styles";
+
 import { useIsAdminLogged } from "@/stores/useAdminStore";
+import { styles } from "./RecipeSource.styles";
 
 interface RecipeSourceProps {
     recipe: Recipe;
