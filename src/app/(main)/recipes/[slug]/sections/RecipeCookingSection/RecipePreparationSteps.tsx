@@ -8,9 +8,10 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 
 import { Recipe } from "@/types";
 import { styles, imageStyle } from "./RecipePreparationSteps.styles";
-import { PortableContentComponents } from "./PortableContentComponents";
+
 import { useRecipePreparationProgress } from "./useRecipePreparationProgress";
 import { RecipePreparationProgressBar } from "./RecipePreparationProgressBar";
+import { RecipePortableTextComponents } from "../RecipePortableTextComponents";
 
 interface RecipePreparationStepsProps {
     recipe: Recipe;
@@ -51,7 +52,7 @@ export function RecipePreparationSteps({ recipe }: RecipePreparationStepsProps) 
                         </AccordionSummary>
 
                         <AccordionDetails sx={styles.recipeStepAccordionDetails}>
-                            {step.content && <PortableText value={step.content} components={PortableContentComponents} />}
+                            {step.content && <PortableText value={step.content} components={RecipePortableTextComponents} />}
                             {step.image?.asset?.url && (
                                 <Box sx={styles.stepImageContainer}>
                                     <Image

@@ -153,12 +153,12 @@ export const styles: { [key: string]: SxProps<Theme> } = {
     //     mb: 2,
     // },
 
-    stepTitle: {
-        fontSize: { xs: "1rem", md: "1.125rem" },
-        fontFamily: "Playfair Display, Georgia, serif",
-        fontWeight: "700",
-        mb: 1,
-    },
+    // stepTitle: {
+    //     fontSize: { xs: "1rem", md: "1.125rem" },
+    //     fontFamily: "Playfair Display, Georgia, serif",
+    //     fontWeight: "700",
+    //     mb: 1,
+    // },
 
     // stepImageContainer: {
     //     width: "100%",
