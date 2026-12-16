@@ -3,7 +3,7 @@ import { Box, Typography } from "@mui/material";
 import { PortableText } from "@portabletext/react";
 import type { PortableTextComponents } from "@portabletext/react";
 import { Recipe } from "@/types";
-import { styles, portableTextSx } from "../styles";
+import { styles, portableTextSx } from "../../styles";
 
 // Custom PortableText components (typed correctly for compatibility)
 const PortableTextComponents: Partial<PortableTextComponents> = {

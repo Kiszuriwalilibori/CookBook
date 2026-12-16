@@ -1,7 +1,6 @@
-export { default } from "./RecipeMetadata";
-export { RecipeDescription } from "./RecipeDescription";
-export { RecipeHero } from "./RecipeHero";
-export { default as RecipeMetadata } from "./RecipeMetadata";
+export { default } from "../sections/RecipeHeaderSection/RecipeMetadata";
+
+export { default as RecipeMetadata } from "../sections/RecipeHeaderSection/RecipeMetadata";
 export { RecipeSource } from "./RecipeSource";
-export { RecipeRatingSection } from "./RecipeRatingSection";
-export { default as RecipeRatingWidget } from "./RecipeRatingWidget";
+
+export { default as RecipeRatingWidget } from "../sections/RecipeHeaderSection/RecipeRatingWidget";

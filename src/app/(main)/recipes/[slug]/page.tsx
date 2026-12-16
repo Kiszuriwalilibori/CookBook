@@ -6,12 +6,12 @@ import { RecipeCookingSection } from "./sections/RecipeCookingSection";
 
 import { Separator } from "@/components";
 
-import { RecipeDescription, RecipeHero, RecipeMetadata, RecipeRatingSection, RecipeSource } from "./parts";
+import { RecipeSource } from "./parts";
 
 import Comments from "./parts/Comments";
 
 import { styles } from "./styles";
-import { mapRecipeToMetadata } from "./parts/RecipeMetadata/RecipeMetadata.utils";
+import { mapRecipeToMetadata } from "./sections/RecipeHeaderSection/RecipeMetadata/RecipeMetadata.utils";
 
 import { generateRecipeMetadata, generateRecipeSchema, getRecipeById, resolveRecipeIdFromSlug } from "@/utils";
 
@@ -21,6 +21,7 @@ import PrivateRecipeNotes from "./parts/Comments/PrivateRecipeNotes";
 import { getInitialRecipeNotes } from "./parts/Comments/utils/getInitialRecipeNotes";
 import LastRecipesTracker from "@/components/LastRecipesTracker";
 import { RecipeActionsSection } from "./sections/RecipeActionsSection";
+import { RecipeHeaderSection } from "./sections/RecipeHeaderSection";
 
 interface Params {
     slug: string;
@@ -87,13 +88,14 @@ export default async function RecipePage({ params }: { params: Promise<Params> }
             {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />}
             <LastRecipesTracker />
             <Box id="RecipePage" sx={styles.root}>
-                <RecipeHero recipe={recipe} />
+                <RecipeHeaderSection recipe={recipe} metadata={metadata} />
+                {/* <RecipeHero recipe={recipe} />
                 <RecipeMetadata metadata={metadata} />
                 <Separator />
                 <RecipeDescription recipe={recipe} />
                 <Separator />
                 <RecipeRatingSection recipeId={recipe._id} averageRating={recipe.ratingSummary?.average ?? null} totalRatings={recipe.ratingSummary?.count ?? 0} />
-                <Separator />
+                <Separator /> */}
                 <RecipeCookingSection recipe={recipe} />
 
                 <RecipeSource recipe={recipe} />
