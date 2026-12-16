@@ -1,6 +1,6 @@
 import { SxProps, Theme } from "@mui/material";
-import { design } from "@/themes/design";
-const { radius } = design;
+// import { design } from "@/themes/design";
+// const { radius } = design;
 const FONT_SIZE = { xs: "16px", sm: "17px", md: "18px" };
 
 export const styles: { [key: string]: SxProps<Theme> } = {
@@ -10,149 +10,148 @@ export const styles: { [key: string]: SxProps<Theme> } = {
         px: { xs: 2, md: 3 },
         py: 0,
     },
-    recipeStepAccordion: {
-        boxShadow: 0,
-        border: "none",
+    // recipeStepAccordion: {
+    //     boxShadow: 0,
+    //     border: "none",
 
-        "&:before": {
-            display: "none",
-        },
+    //     "&:before": {
+    //         display: "none",
+    //     },
 
-        "& .MuiAccordionSummary-root": {
-            px: 0,
-            minHeight: "auto",
-        },
+    //     "& .MuiAccordionSummary-root": {
+    //         px: 0,
+    //         minHeight: "auto",
+    //     },
 
-        "& .MuiAccordionSummary-content": {
-            margin: 0,
-        },
+    //     "& .MuiAccordionSummary-content": {
+    //         margin: 0,
+    //     },
 
-        "&.Mui-expanded": {
-            margin: 0,
-        },
-    },
+    //     "&.Mui-expanded": {
+    //         margin: 0,
+    //     },
+    // },
 
-    recipeStepAccordionSummary: {
-        justifyContent: "flex-start",
-        alignItems: "center",
-        px: 0,
-        minHeight: "auto",
-        py: 0.5,
+    // recipeStepAccordionSummary: {
+    //     justifyContent: "flex-start",
+    //     alignItems: "center",
+    //     px: 0,
+    //     minHeight: "auto",
+    //     py: 0.5,
 
-        "& .MuiAccordionSummary-content": {
-            ml: 0,
-        },
+    //     "& .MuiAccordionSummary-content": {
+    //         ml: 0,
+    //     },
 
-        "& .MuiAccordionSummary-content.Mui-expanded": {
-            margin: "8px 0",
-        },
-    },
+    //     "& .MuiAccordionSummary-content.Mui-expanded": {
+    //         margin: "8px 0",
+    //     },
+    // },
 
-    recipeStepIndex: {
-        fontWeight: 600,
-        fontSize: {
-            xs: "18px",
-            sm: "19px",
-            md: "20px",
-        },
-        mb: 0,
-        lineHeight: 1,
-    },
+    // recipeStepIndex: {
+    //     fontWeight: 600,
+    //     fontSize: {
+    //         xs: "18px",
+    //         sm: "19px",
+    //         md: "20px",
+    //     },
+    //     mb: 0,
+    //     lineHeight: 1,
+    // },
 
-    recipeStepExpandIcon: {
-        color: "grey.800",
-        ml: 1,
-        transform: "translateY(0px)",
-    },
-    recipeStepAccordionDetails: {
-        p: 0,
-        mt: -0.5,
-    },
+    // recipeStepExpandIcon: {
+    //     color: "grey.800",
+    //     ml: 1,
+    //     transform: "translateY(0px)",
+    // },
+    // recipeStepAccordionDetails: {
+    //     p: 0,
+    //     mt: -0.5,
+    // },
 
-    heroImageContainer: {
-        position: "relative",
-        height: 384,
-        mb: 3,
-        borderRadius: radius.sm,
-        overflow: "hidden",
-    },
+    // heroImageContainer: {
+    //     position: "relative",
+    //     height: 384,
+    //     mb: 3,
+    //     borderRadius: radius.sm,
+    //     overflow: "hidden",
+    // },
 
-    mainTitle: {
-        fontSize: { xs: "2rem", md: "3rem" },
-        fontFamily: "Playfair Display, Georgia, serif",
-        fontWeight: 500,
-        mb: 3,
-    },
-    descriptionContainer: {
-        mb: 4,
-    },
-    descriptionTitle: {
-        // fontSize: "1.25rem",
-        fontStyle: "italic",
-        fontFamily: "Playfair Display, Georgia, serif",
-        fontWeight: 500,
-        mb: 3,
-        mt: 3,
-    },
-    descriptionNotes: {
-        color: "text.secondary",
-        mb: 2,
-        fontStyle: "italic",
-    },
-    metadata: {
-        display: "grid",
-        gridTemplateColumns: { xs: "1fr", md: "repeat(2, 1fr)" },
-        gap: 2,
-        mb: 3,
-        mt: 3,
-        fontSize: "0.875rem",
-    },
-    ingredientsContainer: {
-        mb: 2,
-    },
-    ingredientsTitle: {
-        fontFamily: "Playfair Display, Georgia, serif",
-        fontWeight: 500,
-        mb: 2,
-    },
-    ingredientsList: {
-        ml: 0,
-        pl: 0,
-        px: 0,
-        py: 0,
-    },
-    ingredientsListItem: {
-        display: "flex",
-        justifyContent: "flex-start",
-        alignItems: "flex-start",
-        padding: 0,
-        py: 0.5,
-        listStyle: "none",
-    },
+    // mainTitle: {
+    //     fontSize: { xs: "2rem", md: "3rem" },
+    //     fontFamily: "Playfair Display, Georgia, serif",
+    //     fontWeight: 500,
+    //     mb: 3,
+    // },
+    // descriptionContainer: {
+    //     mb: 4,
+    // },
+    // descriptionTitle: {
+    //     fontStyle: "italic",
+    //     fontFamily: "Playfair Display, Georgia, serif",
+    //     fontWeight: 500,
+    //     mb: 3,
+    //     mt: 3,
+    // },
+    // descriptionNotes: {
+    //     color: "text.secondary",
+    //     mb: 2,
+    //     fontStyle: "italic",
+    // },
+    // metadata: {
+    //     display: "grid",
+    //     gridTemplateColumns: { xs: "1fr", md: "repeat(2, 1fr)" },
+    //     gap: 2,
+    //     mb: 3,
+    //     mt: 3,
+    //     fontSize: "0.875rem",
+    // },
+    // ingredientsContainer: {
+    //     mb: 2,
+    // },
+    // ingredientsTitle: {
+    //     fontFamily: "Playfair Display, Georgia, serif",
+    //     fontWeight: 500,
+    //     mb: 2,
+    // },
+    // ingredientsList: {
+    //     ml: 0,
+    //     pl: 0,
+    //     px: 0,
+    //     py: 0,
+    // },
+    // ingredientsListItem: {
+    //     display: "flex",
+    //     justifyContent: "flex-start",
+    //     alignItems: "flex-start",
+    //     padding: 0,
+    //     py: 0.5,
+    //     listStyle: "none",
+    // },
 
-    ingredientsListItemFull: {
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "flex-start",
-        width: "100%",
-        padding: 0,
-        px: 1,
-        py: 0.75,
-        borderRadius: 1,
-        listStyle: "none",
+    // ingredientsListItemFull: {
+    //     display: "flex",
+    //     justifyContent: "space-between",
+    //     alignItems: "flex-start",
+    //     width: "100%",
+    //     padding: 0,
+    //     px: 1,
+    //     py: 0.75,
+    //     borderRadius: 1,
+    //     listStyle: "none",
 
-        "&:nth-of-type(even)": {
-            backgroundColor: "action.hover",
-        },
-    },
-    preparationContainer: {
-        mb: 4,
-    },
-    preparationTitle: {
-        fontFamily: "Playfair Display, Georgia, serif",
-        fontWeight: 500,
-        mb: 2,
-    },
+    //     "&:nth-of-type(even)": {
+    //         backgroundColor: "action.hover",
+    //     },
+    // },
+    // preparationContainer: {
+    //     mb: 4,
+    // },
+    // preparationTitle: {
+    //     fontFamily: "Playfair Display, Georgia, serif",
+    //     fontWeight: 500,
+    //     mb: 2,
+    // },
 
     stepTitle: {
         fontSize: { xs: "1rem", md: "1.125rem" },
@@ -161,25 +160,25 @@ export const styles: { [key: string]: SxProps<Theme> } = {
         mb: 1,
     },
 
-    stepImageContainer: {
-        width: "100%",
-        height: "auto",
-        mt: 1,
-        mb: 0.5,
-        borderRadius: radius.sm,
-        overflow: "hidden",
-    },
-    stepNotes: {
-        color: "text.secondary",
-        mt: 0.5,
-        fontStyle: "italic",
-    },
-    additionalInfoGrid: {
-        fontSize: "0.875rem",
-    },
-    additionalInfoItem: {
-        size: { xs: 12, sm: 6 },
-    },
+    // stepImageContainer: {
+    //     width: "100%",
+    //     height: "auto",
+    //     mt: 1,
+    //     mb: 0.5,
+    //     borderRadius: radius.sm,
+    //     overflow: "hidden",
+    // },
+    // stepNotes: {
+    //     color: "text.secondary",
+    //     mt: 0.5,
+    //     fontStyle: "italic",
+    // },
+    // additionalInfoGrid: {
+    //     fontSize: "0.875rem",
+    // },
+    // additionalInfoItem: {
+    //     size: { xs: 12, sm: 6 },
+    // },
     sourceContainer: {
         mt: 4,
         pt: 2,
@@ -190,48 +189,48 @@ export const styles: { [key: string]: SxProps<Theme> } = {
         color: "text.secondary",
         textAlign: "center",
     },
-    accordion: {
-        backgroundColor: "background.default",
-        boxShadow: 0,
-        border: "none",
-        "&:before": { display: "none" },
-        "& .MuiAccordionSummary-root": { px: 0, minHeight: "auto" },
-    },
-    accordionSummary: {
-        justifyContent: "flex-start",
-        alignItems: "center",
-        px: 0,
-        minHeight: "auto",
-        "& .MuiAccordionSummary-content": { ml: 0 },
-    },
-    accordionDetails: {
-        p: 0,
-    },
+    // accordion: {
+    //     backgroundColor: "background.default",
+    //     boxShadow: 0,
+    //     border: "none",
+    //     "&:before": { display: "none" },
+    //     "& .MuiAccordionSummary-root": { px: 0, minHeight: "auto" },
+    // },
+    // accordionSummary: {
+    //     justifyContent: "flex-start",
+    //     alignItems: "center",
+    //     px: 0,
+    //     minHeight: "auto",
+    //     "& .MuiAccordionSummary-content": { ml: 0 },
+    // },
+    // accordionDetails: {
+    //     p: 0,
+    // },
 
-    ingredientsPrepWrapper: {
-        display: { xs: "block", md: "flex" },
-        alignItems: "stretch",
-        mb: 4,
-        mt: 4,
-    },
-    ingredientsWrapper: {
-        width: { md: "25%" },
-        pr: { md: 2 },
-        borderRight: { md: 1 },
-        borderColor: "divider",
-    },
-    preparationSectionWrapper: {
-        flex: 1,
-        pl: { md: 2 },
-        mt: { xs: 2, md: 0 },
-    },
+    // ingredientsPrepWrapper: {
+    //     display: { xs: "block", md: "flex" },
+    //     alignItems: "stretch",
+    //     mb: 4,
+    //     mt: 4,
+    // },
+    // ingredientsWrapper: {
+    //     width: { md: "25%" },
+    //     pr: { md: 2 },
+    //     borderRight: { md: 1 },
+    //     borderColor: "divider",
+    // },
+    // preparationSectionWrapper: {
+    //     flex: 1,
+    //     pl: { md: 2 },
+    //     mt: { xs: 2, md: 0 },
+    // },
 
-    ingredientsName: {
-        fontSize: FONT_SIZE,
-        flex: 1,
-        textAlign: "left",
-        pr: 2,
-    },
+    // ingredientsName: {
+    //     fontSize: FONT_SIZE,
+    //     flex: 1,
+    //     textAlign: "left",
+    //     pr: 2,
+    // },
 };
 
 export const portableTextSx: { [key: string]: SxProps<Theme> } = {
@@ -260,29 +259,29 @@ export const portableTextSx: { [key: string]: SxProps<Theme> } = {
         textDecoration: "underline",
         "&:hover": { textDecoration: "none" },
     },
-    preparationProgressBar: {
-        position: "sticky",
-        top: 0,
-        zIndex: 10,
-        display: "flex",
-        alignItems: "center",
-        gap: 2,
-        py: 1.5,
-        px: 2,
-        mb: 2,
-        backgroundColor: "background.paper",
-        borderBottom: "1px solid",
-        borderColor: "divider",
-    },
+    // preparationProgressBar: {
+    //     position: "sticky",
+    //     top: 0,
+    //     zIndex: 10,
+    //     display: "flex",
+    //     alignItems: "center",
+    //     gap: 2,
+    //     py: 1.5,
+    //     px: 2,
+    //     mb: 2,
+    //     backgroundColor: "background.paper",
+    //     borderBottom: "1px solid",
+    //     borderColor: "divider",
+    // },
 
-    preparationProgressLabel: {
-        flexShrink: 0,
-        fontWeight: 600,
-        whiteSpace: "nowrap",
-    },
+    // preparationProgressLabel: {
+    //     flexShrink: 0,
+    //     fontWeight: 600,
+    //     whiteSpace: "nowrap",
+    // },
 
-    preparationProgress: {
-        flex: 1,
-        minWidth: 0,
-    },
+    // preparationProgress: {
+    //     flex: 1,
+    //     minWidth: 0,
+    // },
 };

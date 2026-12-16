@@ -73,8 +73,6 @@ export default async function RecipePage({ params }: { params: Promise<Params> }
     if (canonicalSlug && canonicalSlug !== slug) {
         redirect(`/recipes/${canonicalSlug}`);
     }
-    // 4️⃣ initial comments
-    // const initialComments = await getInitialRecipeComments(recipe._id);
 
     const { comments, totalComments, totalThreads, commentsLoadError } = await getInitialRecipeComments(recipe._id);
     // 4️ schema.org
@@ -89,13 +87,7 @@ export default async function RecipePage({ params }: { params: Promise<Params> }
             <LastRecipesTracker />
             <Box id="RecipePage" sx={styles.root}>
                 <RecipeHeaderSection recipe={recipe} metadata={metadata} />
-                {/* <RecipeHero recipe={recipe} />
-                <RecipeMetadata metadata={metadata} />
-                <Separator />
-                <RecipeDescription recipe={recipe} />
-                <Separator />
-                <RecipeRatingSection recipeId={recipe._id} averageRating={recipe.ratingSummary?.average ?? null} totalRatings={recipe.ratingSummary?.count ?? 0} />
-                <Separator /> */}
+
                 <RecipeCookingSection recipe={recipe} />
 
                 <RecipeSource recipe={recipe} />

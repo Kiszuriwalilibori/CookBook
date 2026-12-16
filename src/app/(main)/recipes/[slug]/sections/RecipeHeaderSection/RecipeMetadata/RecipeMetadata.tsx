@@ -1,10 +1,11 @@
 // app/recipes/[slug]/parts/RecipeMetadata/RecipeMetadata.tsx
 import { Box } from "@mui/material";
-import { styles } from "../../../styles";
+
 import RecipeMetadataItem from "./RecipeMetadataItem";
 import { recipeMetadataConfig } from "./RecipeMetadata.config";
 import { hasValue } from "./RecipeMetadata.utils";
 import { RecipeMetadataFlat } from "./RecipeMetadata.types";
+import { styles } from "../RecipeHeaderSection.styles";
 
 interface RecipeMetadataProps {
     metadata: RecipeMetadataFlat;

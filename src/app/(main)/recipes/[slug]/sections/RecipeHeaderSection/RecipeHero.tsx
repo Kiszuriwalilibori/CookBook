@@ -2,7 +2,7 @@
 import { Box, Typography } from "@mui/material";
 import Image from "next/image";
 import { Recipe } from "@/types";
-import { styles } from "../../styles";
+import { styles } from "./RecipeHeaderSection.styles";
 
 interface RecipeHeroProps {
     recipe: Recipe;

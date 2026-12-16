@@ -21,7 +21,7 @@ export function RecipeIngredientsGeneric({ recipe, title, id, ingredients }: Rec
                 {title}
             </Typography>
 
-            <List sx={styles.lList}>
+            <List sx={styles.list}>
                 {ingredients.map(ingredient => (
                     <RecipeIngredientItem key={getIngredientKey(recipe._id, ingredient)} recipeId={recipe._id} ingredient={ingredient} />
                 ))}

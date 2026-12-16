@@ -5,15 +5,15 @@ import { design } from "@/themes/design";
 const { radius } = design;
 
 export const styles: Record<string, SxProps<Theme>> = {
-    container: {
+    preparationContainer: {
         mb: 4,
     },
-    title: {
+    preparationTitle: {
         fontFamily: "Playfair Display, Georgia, serif",
         fontWeight: 500,
         mb: 2,
     },
-    accordion: {
+    recipeStepAccordion: {
         boxShadow: 0,
         border: "none",
 
@@ -34,7 +34,7 @@ export const styles: Record<string, SxProps<Theme>> = {
             margin: 0,
         },
     },
-    accordionSummary: {
+    recipeStepAccordionSummary: {
         justifyContent: "flex-start",
         alignItems: "center",
         px: 0,
@@ -49,7 +49,7 @@ export const styles: Record<string, SxProps<Theme>> = {
             margin: "8px 0",
         },
     },
-    stepIndex: {
+    recipeStepIndex: {
         fontWeight: 600,
         fontSize: {
             xs: "18px",
@@ -59,16 +59,16 @@ export const styles: Record<string, SxProps<Theme>> = {
         mb: 0,
         lineHeight: 1,
     },
-    expandIcon: {
+    recipeStepExpandIcon: {
         color: "grey.800",
         ml: 1,
         transform: "translateY(0px)",
     },
-    accordionDetails: {
+    recipeStepAccordionDetails: {
         p: 0,
         mt: -0.5,
     },
-    imageContainer: {
+    stepImageContainer: {
         width: "100%",
         height: "auto",
         mt: 1,
