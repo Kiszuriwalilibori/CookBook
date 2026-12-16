@@ -16,6 +16,8 @@ export function RecipeShareButton({ title }: Props) {
     const url = typeof window !== "undefined" ? window.location.href : "";
 
     const handleShareClick = async (event: React.MouseEvent<HTMLElement>) => {
+        const anchor = event.currentTarget;
+
         if (navigator.share) {
             try {
                 await navigator.share({
@@ -26,11 +28,11 @@ export function RecipeShareButton({ title }: Props) {
 
                 return;
             } catch {
-                setAnchorEl(event.currentTarget);
+                setAnchorEl(anchor);
             }
         }
 
-        setAnchorEl(event.currentTarget);
+        setAnchorEl(anchor);
     };
 
     return (

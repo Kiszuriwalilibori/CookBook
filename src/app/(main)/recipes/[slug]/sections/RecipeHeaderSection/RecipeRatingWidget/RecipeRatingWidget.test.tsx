@@ -1,10 +1,67 @@
 /*
- * Testy sprawdzają:
- * - poprawne wyświetlanie informacji o ocenach przepisu,
- * - obsługę oddawania głosu,
- * - aktualizowanie prezentowanych danych po oddaniu głosu,
- * - obsługę błędów związanych z ocenianiem przepisu.
- */
+================================================================================
+TESTY KOMPONENTU RecipeRatingWidget
+================================================================================
+
+1. Wyświetlanie ocen
+   - obecność informacji o średniej ocenie,
+   - obecność wartości średniej,
+   - obecność skali ocen,
+   - obecność liczby ocen,
+   - obecność tekstu określającego liczbę ocen,
+   - obecność zachęty do oceniania.
+
+2. Stan bez ocen
+   - obecność komunikatu o braku ocen,
+   - obecność zachęty do oceniania.
+
+3. Wysyłanie oceny
+   - wysłanie żądania POST z prawidłowymi danymi,
+   - wywołanie callbacka aktualizującego oceny,
+   - wyświetlenie komunikatu sukcesu.
+
+4. Komunikat sukcesu
+   - obecność komunikatu przed upływem 5 sekund,
+   - brak komunikatu po upływie 5 sekund.
+
+5. Komunikat o niezmienionej ocenie
+   - obecność komunikatu przed upływem 5 sekund,
+   - brak komunikatu po upływie 5 sekund.
+
+6. Dialog nadpisania oceny
+   - obecność dialogu,
+   - wyświetlenie dotychczasowej oceny,
+   - wyświetlenie proponowanej oceny.
+
+7. Anulowanie nadpisania
+   - obecność dialogu przed anulowaniem,
+   - brak dialogu po anulowaniu.
+
+8. Potwierdzenie nadpisania
+   - obecność dialogu przed potwierdzeniem,
+   - wysłanie drugiego żądania POST,
+   - wysłanie danych z overwrite=true,
+   - wywołanie callbacka aktualizującego oceny,
+   - wyświetlenie komunikatu sukcesu.
+
+9. Obsługa błędów API
+   - przekazanie błędu do handlera,
+   - brak komunikatu sukcesu.
+
+10. Obsługa błędu połączenia
+    - przekazanie błędu do handlera.
+
+11. Brak fingerprintu
+    - niewysłanie żądania do API.
+
+12. Stan ładowania
+    - wyłączenie kontrolki oceniania podczas żądania,
+    - obecność wskaźnika ładowania podczas żądania,
+    - ponowne włączenie kontrolki po zakończeniu żądania,
+    - brak wskaźnika ładowania po zakończeniu żądania.
+
+================================================================================
+*/
 
 import { render, screen, fireEvent, waitFor, act } from "@testing-library/react";
 
@@ -333,7 +390,7 @@ describe("RecipeRatingWidget", () => {
         expect(global.fetch).not.toHaveBeenCalled();
     });
 
-    it("disables rating control while request is loading", async () => {
+    it("disables rating control and displays loader while request is loading", async () => {
         let resolveFetch!: (value: unknown) => void;
 
         (global.fetch as jest.Mock).mockReturnValue(
@@ -350,17 +407,23 @@ describe("RecipeRatingWidget", () => {
             expect(screen.getByRole("button", { name: "Ocena" })).toBeDisabled();
         });
 
-        resolveFetch({
-            json: async () => ({
-                ok: true,
-                data: {
-                    status: "updated",
-                },
-            }),
+        expect(screen.getByRole("progressbar")).toBeInTheDocument();
+
+        await act(async () => {
+            resolveFetch({
+                json: async () => ({
+                    ok: true,
+                    data: {
+                        status: "updated",
+                    },
+                }),
+            });
         });
 
         await waitFor(() => {
             expect(screen.getByRole("button", { name: "Ocena" })).not.toBeDisabled();
         });
+
+        expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
     });
 });
