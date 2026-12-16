@@ -2,7 +2,7 @@
 
 import { IconButton, Tooltip } from "@mui/material";
 import ChatBubbleOutlineIcon from "@mui/icons-material/ChatBubbleOutline";
-import { styles } from "../styles";
+import { styles } from "./RecipeActionsSection.styles";
 
 export function RecipeCommentsButton() {
     return (

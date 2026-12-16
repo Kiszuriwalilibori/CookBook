@@ -6,7 +6,7 @@ import { useIsAdminLogged } from "@/stores/useAdminStore";
 import { useState } from "react";
 import { useIsUserSet } from "@/stores/userStore";
 import { Recipe } from "@/types";
-import { styles } from "../styles";
+import { styles } from "./RecipeActionsSection.styles";
 import { ApiResponse } from "@/models/apiResponse";
 
 interface RecipeCopyButtonProps {

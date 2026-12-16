@@ -226,39 +226,39 @@ export const styles: { [key: string]: SxProps<Theme> } = {
         mt: { xs: 2, md: 0 },
     },
 
-    copyButtonContainer: {
-        width: "100%",
-        display: "flex",
-        justifyContent: "center",
-        flexWrap: "wrap",
-        gap: 1,
-        mb: 2,
-    },
+    // copyButtonContainer: {
+    //     width: "100%",
+    //     display: "flex",
+    //     justifyContent: "center",
+    //     flexWrap: "wrap",
+    //     gap: 1,
+    //     mb: 2,
+    // },
 
-    recipeButton: {
-        color: theme => theme.palette.secondary.main,
+    // recipeButton: {
+    //     color: theme => theme.palette.secondary.main,
 
-        fontSize: { xs: "0.875rem", sm: "1rem" },
-        py: { xs: 1, sm: 1.5 },
-        px: { xs: 2, sm: 3 },
-        minHeight: "44px",
-        borderRadius: radius.sm,
+    //     fontSize: { xs: "0.875rem", sm: "1rem" },
+    //     py: { xs: 1, sm: 1.5 },
+    //     px: { xs: 2, sm: 3 },
+    //     minHeight: "44px",
+    //     borderRadius: radius.sm,
 
-        borderColor: theme => theme.palette.secondary.main,
-        transition: "all 0.2s ease-in-out",
-        "@media (prefers-reduced-motion: reduce)": {
-            transition: "none",
-        },
-        "&:hover": {
-            borderColor: theme => theme.palette.secondary.light,
-            color: theme => theme.palette.secondary.light,
-            backgroundColor: "transparent",
-        },
-    },
+    //     borderColor: theme => theme.palette.secondary.main,
+    //     transition: "all 0.2s ease-in-out",
+    //     "@media (prefers-reduced-motion: reduce)": {
+    //         transition: "none",
+    //     },
+    //     "&:hover": {
+    //         borderColor: theme => theme.palette.secondary.light,
+    //         color: theme => theme.palette.secondary.light,
+    //         backgroundColor: "transparent",
+    //     },
+    // },
 
-    recipeButtonIcon: {
-        fontSize: "48px",
-    },
+    // recipeButtonIcon: {
+    //     fontSize: "48px",
+    // },
 
     // ingredientsQuantity: {
     //     fontSize: FONT_SIZE,

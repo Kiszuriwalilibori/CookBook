@@ -5,7 +5,7 @@ import { IconButton, Tooltip } from "@mui/material";
 import NotesIcon from "@mui/icons-material/Notes";
 import { RecipeNotesModal } from "@/components";
 import { useIsUserSet } from "@/stores/userStore";
-import { styles } from "../styles";
+import { styles } from "./RecipeActionsSection.styles";
 interface Props {
     recipeId: string;
     initialRecipeNotes?: string;

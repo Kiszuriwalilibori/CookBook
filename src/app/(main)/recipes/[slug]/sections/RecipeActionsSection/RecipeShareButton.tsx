@@ -1,38 +1,19 @@
 "use client";
 
 import { useState } from "react";
-
 import ShareIcon from "@mui/icons-material/ShareOutlined";
-import FacebookIcon from "@mui/icons-material/Facebook";
-import XIcon from "@mui/icons-material/X";
-import WhatsAppIcon from "@mui/icons-material/WhatsApp";
-import TelegramIcon from "@mui/icons-material/Telegram";
-import ContentCopyIcon from "@mui/icons-material/ContentCopy";
-import { styles } from "../styles";
-
-import { IconButton, Tooltip, Menu, MenuItem, ListItemIcon, ListItemText } from "@mui/material";
-
-import { useSnackbar } from "notistack";
+import { styles } from "./RecipeActionsSection.styles";
+import { RecipeShareMenu } from "./RecipeShareMenu";
+import { IconButton, Tooltip } from "@mui/material";
 
 interface Props {
     title: string;
 }
 
 export function RecipeShareButton({ title }: Props) {
-    const { enqueueSnackbar } = useSnackbar();
-
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
     const url = typeof window !== "undefined" ? window.location.href : "";
-
-    const encodedUrl = encodeURIComponent(url);
-    const encodedTitle = encodeURIComponent(title);
-
-    const openWindow = (shareUrl: string) => {
-        window.open(shareUrl, "_blank", "noopener,noreferrer,width=700,height=700");
-
-        setAnchorEl(null);
-    };
 
     const handleShareClick = async (event: React.MouseEvent<HTMLElement>) => {
         if (navigator.share) {
@@ -52,16 +33,6 @@ export function RecipeShareButton({ title }: Props) {
         setAnchorEl(event.currentTarget);
     };
 
-    const handleCopy = async () => {
-        await navigator.clipboard.writeText(url);
-
-        enqueueSnackbar("Link skopiowany do schowka", {
-            variant: "success",
-        });
-
-        setAnchorEl(null);
-    };
-
     return (
         <>
             <Tooltip title="Udostępnij przepis">
@@ -69,8 +40,9 @@ export function RecipeShareButton({ title }: Props) {
                     <ShareIcon sx={styles.recipeButtonIcon} />
                 </IconButton>
             </Tooltip>
+            <RecipeShareMenu anchorEl={anchorEl} url={url} title={title} onClose={() => setAnchorEl(null)} />
 
-            <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={() => setAnchorEl(null)}>
+            {/* <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={() => setAnchorEl(null)}>
                 <MenuItem onClick={() => openWindow(`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`)}>
                     <ListItemIcon>
                         <FacebookIcon fontSize="small" />
@@ -105,7 +77,7 @@ export function RecipeShareButton({ title }: Props) {
                     </ListItemIcon>
                     <ListItemText>Kopiuj link</ListItemText>
                 </MenuItem>
-            </Menu>
+            </Menu> */}
         </>
     );
 }

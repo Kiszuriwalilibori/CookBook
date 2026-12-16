@@ -4,7 +4,7 @@
 import { IconButton, Tooltip } from "@mui/material";
 import BrightnessHighIcon from "@mui/icons-material/BrightnessHigh";
 import { useState, useEffect, useCallback } from "react";
-import { styles } from "../styles";
+import { styles } from "./RecipeActionsSection.styles";
 
 // Minimal local type for Wake Lock API (avoids conflicts)
 type WakeLockSentinel = {

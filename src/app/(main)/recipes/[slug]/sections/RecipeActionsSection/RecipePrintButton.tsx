@@ -2,7 +2,7 @@
 
 import { IconButton, Tooltip } from "@mui/material";
 import PrintIcon from "@mui/icons-material/Print";
-import { styles } from "../styles";
+import { styles } from "./RecipeActionsSection.styles";
 
 export function RecipePrintButton() {
     const handlePrint = () => {

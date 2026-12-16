@@ -6,7 +6,7 @@ import { RecipeCookingSection } from "./sections/RecipeCookingSection";
 
 import { Separator } from "@/components";
 
-import { RecipeCommentsButton, RecipeCopyButton, RecipeDescription, RecipeHero, RecipeKeepAwakeButton, RecipeMetadata, RecipeNotesButton, RecipePdfButton, RecipePrintButton, RecipeRatingSection, RecipeShareButton, RecipeSource } from "./parts";
+import { RecipeDescription, RecipeHero, RecipeMetadata, RecipeRatingSection, RecipeSource } from "./parts";
 
 import Comments from "./parts/Comments";
 
@@ -20,6 +20,7 @@ import { getUserIdFromCookies } from "@/utils/server/getUserIdFromCookies";
 import PrivateRecipeNotes from "./parts/Comments/PrivateRecipeNotes";
 import { getInitialRecipeNotes } from "./parts/Comments/utils/getInitialRecipeNotes";
 import LastRecipesTracker from "@/components/LastRecipesTracker";
+import { RecipeActionsSection } from "./sections/RecipeActionsSection";
 
 interface Params {
     slug: string;
@@ -99,19 +100,10 @@ export default async function RecipePage({ params }: { params: Promise<Params> }
 
                 <Separator />
                 {userId && recipeNotes?.trim() && <PrivateRecipeNotes recipeNotes={recipeNotes} />}
-                <Box sx={styles.copyButtonContainer}>
-                    <RecipeCopyButton recipe={recipe} />
-                    <RecipePrintButton />
-                    <RecipePdfButton recipe={recipe} slug={slug} />
-                    <RecipeKeepAwakeButton />
-                    <RecipeShareButton title={recipe.title} />
-                    <RecipeNotesButton recipeId={recipe._id} initialRecipeNotes={recipeNotes} />
-                    <RecipeCommentsButton />
-                </Box>
+                <RecipeActionsSection recipe={recipe} slug={slug} initialRecipeNotes={recipeNotes} />
+
                 <Separator />
                 <Comments recipeId={recipe._id} initialComments={comments} totalComments={totalComments} totalThreads={totalThreads} />
-                {/* <Comments recipeId={recipe._id} initialComments={initialComments.comments} totalComments={initialComments.totalComments} totalThreads={initialComments.totalThreads} /> */}
-                {/* <Comments recipeId={recipe._id} /> */}
             </Box>
         </>
     );

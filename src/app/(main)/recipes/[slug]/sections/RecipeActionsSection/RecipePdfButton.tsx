@@ -2,7 +2,7 @@
 
 import { IconButton, Tooltip } from "@mui/material";
 import PictureAsPdfIcon from "@mui/icons-material/PictureAsPdf";
-import { styles } from "../styles";
+import { styles } from "./RecipeActionsSection.styles";
 import { Recipe } from "@/types";
 
 interface RecipePdfButtonProps {
