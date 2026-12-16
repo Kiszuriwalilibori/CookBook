@@ -15,16 +15,16 @@ export function RecipeDescription({ recipe }: RecipeDescriptionProps) {
             {recipe.description && (
                 <>
                     {recipe.description.title && (
-                        <Typography variant="h2" sx={styles.descriptionTitle}>
+                        <Typography variant="h2" sx={styles.descriptionTitle} data-testid="recipe-description-title">
                             {recipe.description.title}
                         </Typography>
                     )}
                     {recipe.description.notes && (
-                        <Typography variant="body2" sx={styles.descriptionNotes}>
+                        <Typography variant="body2" sx={styles.descriptionNotes} data-testid="recipe-description-notes">
                             {recipe.description.notes}
                         </Typography>
                     )}
-                    {recipe.description.content && <PortableText value={recipe.description.content} components={RecipePortableTextComponents} />}
+                    {recipe.description.content && <PortableText data-testid="recipe-description-content" value={recipe.description.content} components={RecipePortableTextComponents} />}
                 </>
             )}
         </Box>

@@ -131,7 +131,7 @@ export function RecipeNutrition({ nutrition }: RecipeNutritionTableProps) {
     if (macroRows.length === 0 && microRows.length === 0) return null;
 
     return (
-        <Accordion defaultExpanded={false} elevation={0} sx={recipeNutritionAccordion}>
+        <Accordion data-testid="recipe-nutrition" defaultExpanded={false} elevation={0} sx={recipeNutritionAccordion}>
             <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                 <Typography variant="h5">Wartości odżywcze (na 100 g)</Typography>
             </AccordionSummary>
