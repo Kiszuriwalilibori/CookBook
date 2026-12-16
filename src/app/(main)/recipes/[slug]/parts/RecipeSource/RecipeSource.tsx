@@ -10,7 +10,7 @@ interface RecipeSourceProps {
     recipe: Recipe;
 }
 
-export function RecipeSource({ recipe }: RecipeSourceProps) {
+export default function RecipeSource({ recipe }: RecipeSourceProps) {
     const isAdminLogged = useIsAdminLogged();
 
     if (!isAdminLogged || !recipe.source) {

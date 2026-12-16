@@ -6,7 +6,7 @@
  */
 
 import { render, screen } from "@testing-library/react";
-import { RecipeSource } from "./RecipeSource";
+
 import { Recipe, Status } from "@/types";
 
 // Mockujemy cały moduł store z named exportami
@@ -15,6 +15,7 @@ jest.mock("@/stores/useAdminStore", () => ({
 }));
 
 import { useIsAdminLogged } from "@/stores/useAdminStore";
+import RecipeSource from "./RecipeSource";
 const mockedUseIsAdminLogged = useIsAdminLogged as jest.MockedFunction<typeof useIsAdminLogged>;
 
 describe("RecipeSource", () => {

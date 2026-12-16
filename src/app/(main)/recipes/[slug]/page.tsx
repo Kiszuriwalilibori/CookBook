@@ -16,9 +16,10 @@ import { mapRecipeToMetadata } from "./sections/RecipeHeaderSection/RecipeMetada
 
 import PrivateRecipeNotes from "./parts/PrivateRecipeNotes";
 import { getInitialRecipeNotes } from "./parts/PrivateRecipeNotes/getInitialRecipeNotes";
-import { RecipeSource } from "./parts";
 
 import { styles } from "./RecipePage.styles";
+import RecipeSource from "./parts/RecipeSource";
+
 interface Params {
     slug: string;
 }

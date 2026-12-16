@@ -10,5 +10,9 @@ interface RecipeIngredientsNotesProps {
 export function RecipeIngredientsNotes({ recipe }: RecipeIngredientsNotesProps) {
     if (!recipe.ingredientsNotes) return null;
 
-    return <Typography sx={styles.notes}>{recipe.ingredientsNotes}</Typography>;
+    return (
+        <Typography data-testid="recipe-ingredients-notes" sx={styles.notes}>
+            {recipe.ingredientsNotes}
+        </Typography>
+    );
 }
