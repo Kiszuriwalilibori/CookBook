@@ -1,28 +1,24 @@
 import { Box } from "@mui/material";
 import { notFound, redirect } from "next/navigation";
-import { getInitialRecipeComments } from "@/utils/getInitialRecipeComments";
-import ShowSnackbar from "@/components/ShowSnackBar";
-import { RecipeCookingSection } from "./sections/RecipeCookingSection";
 
 import { Separator } from "@/components";
-
-import { RecipeSource } from "./parts";
-
-import Comments from "./parts/Comments";
-
-import { styles } from "./styles";
-import { mapRecipeToMetadata } from "./sections/RecipeHeaderSection/RecipeMetadata/RecipeMetadata.utils";
-
+import ShowSnackbar from "@/components/ShowSnackBar";
+import LastRecipesTracker from "@/components/LastRecipesTracker";
 import { generateRecipeMetadata, generateRecipeSchema, getRecipeById, resolveRecipeIdFromSlug } from "@/utils";
-
+import { getInitialRecipeComments } from "@/utils/getInitialRecipeComments";
 import { getUserIdFromCookies } from "@/utils/server/getUserIdFromCookies";
 
+import { RecipeActionsSection } from "./sections/RecipeActionsSection";
+import { RecipeCookingSection } from "./sections/RecipeCookingSection";
+import { RecipeHeaderSection } from "./sections/RecipeHeaderSection";
+import { mapRecipeToMetadata } from "./sections/RecipeHeaderSection/RecipeMetadata/RecipeMetadata.utils";
+
+import Comments from "./parts/Comments";
 import PrivateRecipeNotes from "./parts/Comments/PrivateRecipeNotes";
 import { getInitialRecipeNotes } from "./parts/Comments/utils/getInitialRecipeNotes";
-import LastRecipesTracker from "@/components/LastRecipesTracker";
-import { RecipeActionsSection } from "./sections/RecipeActionsSection";
-import { RecipeHeaderSection } from "./sections/RecipeHeaderSection";
+import { RecipeSource } from "./parts";
 
+import { styles } from "./RecipePage.styles";
 interface Params {
     slug: string;
 }

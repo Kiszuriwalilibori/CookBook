@@ -1,5 +1,5 @@
 import { Box, Typography } from "@mui/material";
-import { containerStyles, textStyles } from "../../PrivateUserNotes.styles";
+import { containerStyles, textStyles } from "./PrivateRecipeNotes.styles";
 
 interface PrivateRecipeNotesProps {
     recipeNotes: string;
