@@ -61,6 +61,7 @@ export const useNavItems = (): NavItem[] => {
     const pathname = usePathname();
 
     const { areFavoritesEmpty } = useFavoritesStore();
+    const lastRecipesView = useLastRecipesStore(state => state.lastRecipesView);
 
     const lastRecipesListUrl = useLastRecipesStore(state => state.lastRecipesListUrl);
     const lastRecipeDetailUrl = useLastRecipesStore(state => state.lastRecipeDetailUrl);
@@ -71,8 +72,7 @@ export const useNavItems = (): NavItem[] => {
 
     const isRecipesPage = pathname === "/recipes" || pathname.startsWith("/recipes/");
 
-    const recipesHref = isRecipesPage ? (lastRecipesListUrl ?? "/recipes") : (lastRecipeDetailUrl ?? lastRecipesListUrl ?? "/recipes");
-
+    const recipesHref = isRecipesPage ? (lastRecipesListUrl ?? "/recipes") : lastRecipesView === "detail" ? (lastRecipeDetailUrl ?? lastRecipesListUrl ?? "/recipes") : (lastRecipesListUrl ?? lastRecipeDetailUrl ?? "/recipes");
     return [
         { label: "Home", href: "/", icon: <HomeIcon /> },
         { label: "Przepisy", href: recipesHref, icon: <MenuBookIcon /> },

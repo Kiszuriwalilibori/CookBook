@@ -100,6 +100,7 @@ export class LastRecipes {
         if (!parsedUrl || !/^\/recipes\/?$/.test(parsedUrl.pathname)) return;
 
         useLastRecipesStore.getState().setLastRecipesListUrl(`${parsedUrl.pathname}${parsedUrl.search}`);
+        useLastRecipesStore.getState().setLastRecipesView("list");
     }
 
     static saveDetail(url: string): void {
@@ -108,6 +109,7 @@ export class LastRecipes {
         if (!parsedUrl || !/^\/recipes\/[^/]+\/?$/.test(parsedUrl.pathname)) return;
 
         useLastRecipesStore.getState().setLastRecipeDetailUrl(`${parsedUrl.pathname}${parsedUrl.search}`);
+        useLastRecipesStore.getState().setLastRecipesView("detail");
     }
 
     // Tymczasowa metoda zgodności dla dotychczasowych wywołań.
@@ -136,5 +138,6 @@ export class LastRecipes {
 
         store.setLastRecipesListUrl(null);
         store.setLastRecipeDetailUrl(null);
+        store.setLastRecipesView(null);
     }
 }
