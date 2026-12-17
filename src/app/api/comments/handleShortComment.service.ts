@@ -1,3 +1,4 @@
+import { COMMENT_VALIDATION_RULES } from "@/app/(main)/recipes/[slug]/sections/DiscussionSection/Comments/CommentForm/commentValidationRules";
 import { ApiError } from "@/models/apiResponse";
 import { writeClient, client } from "@/utils";
 import { getUserFromCookies } from "@/utils/server/getUserFromCookies";
@@ -20,8 +21,8 @@ function validateArgs(args: HandleShortCommentArgs) {
         throw new ApiError("EMPTY_SHORT_COMMENT", "Skrócony komentarz nie może być pusty", 400);
     }
 
-    if (trimmed.length > 300) {
-        throw new ApiError("SHORT_COMMENT_TOO_LONG", "Skrócony komentarz jest za długi (max 300 znaków)", 400);
+    if (trimmed.length > COMMENT_VALIDATION_RULES.shortContent.maxLength) {
+        throw new ApiError("SHORT_COMMENT_TOO_LONG", `Skrócony komentarz jest za długi (max ${COMMENT_VALIDATION_RULES.shortContent.maxLength} znaków)`, 400);
     }
 }
 

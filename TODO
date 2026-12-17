@@ -361,4 +361,6 @@ nazwa goodSummary jest kiepska, lepsze by było publicSummary
 
 useFingerprits - tam jest cała notatka o todo
 
-Powinien być sposób, żeby z jednego wybranego przpisu wrócić do tego co wyświetla pozycja przepisy z aktualnymi filtrami
+
+
+import COMMENT_VALIDATION_RULES  jest dziwnie skonstruowany - powinien być gdzieś wysoko źródło chyba

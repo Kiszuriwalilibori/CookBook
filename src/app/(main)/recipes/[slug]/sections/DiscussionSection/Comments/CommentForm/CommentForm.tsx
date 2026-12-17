@@ -5,6 +5,7 @@ import { RefObject, useState, useId } from "react";
 import { Box, TextField, Button, Paper, FormLabel, FormControlLabel, Checkbox, Collapse } from "@mui/material";
 
 import { useIsAdminLogged } from "@/stores";
+import { COMMENT_VALIDATION_RULES } from "./commentValidationRules";
 
 import { Honeypot } from "./Honeypot";
 import { ValidationErrorBox } from "./ValidationErrorBox";
@@ -69,6 +70,8 @@ export default function CommentForm({ textAreaRef, formContainerRef, commentId, 
 
     const authorId = `${formId}-author`;
     const contentId = `${formId}-content`;
+    const authorCharacterHint = `${COMMENT_VALIDATION_RULES.author.minLength}–${COMMENT_VALIDATION_RULES.author.maxLength} znaków`;
+    const contentCharacterHint = isShortComment ? `${COMMENT_VALIDATION_RULES.content.minLength}–${COMMENT_VALIDATION_RULES.shortContent.maxLength} znaków` : `${COMMENT_VALIDATION_RULES.content.minLength}–${COMMENT_VALIDATION_RULES.content.maxLength} znaków`;
 
     // Single source of truth for validation
     const validation = validateComment({
@@ -164,7 +167,7 @@ export default function CommentForm({ textAreaRef, formContainerRef, commentId, 
 
             {!isAdminLogged && (
                 <>
-                    <TextFieldRow id="Author Text Field Row" activated={authorActivated} onShowErrors={() => setAuthorShowErrors(true)} hint={<Box sx={characterHintSx}>2–40 znaków</Box>}>
+                    <TextFieldRow id="Author Text Field Row" activated={authorActivated} onShowErrors={() => setAuthorShowErrors(true)} hint={<Box sx={characterHintSx}>{authorCharacterHint}</Box>}>
                         <FormLabel required sx={formLabelSx} htmlFor={authorId}>
                             Przedstaw się
                         </FormLabel>
@@ -198,7 +201,7 @@ export default function CommentForm({ textAreaRef, formContainerRef, commentId, 
                 </>
             )}
 
-            <TextFieldRow id="Content Text Field Row" activated={contentActivated} onShowErrors={() => setContentShowErrors(true)} hint={<Box sx={characterHintSx}>3–1000 znaków</Box>}>
+            <TextFieldRow id="Content Text Field Row" activated={contentActivated} onShowErrors={() => setContentShowErrors(true)} hint={<Box sx={characterHintSx}>{contentCharacterHint}</Box>}>
                 <FormLabel id="Content Form Label" required sx={formLabelSx} htmlFor={contentId}>
                     Skomentuj
                 </FormLabel>
