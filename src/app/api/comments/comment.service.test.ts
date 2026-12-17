@@ -35,7 +35,7 @@ jest.mock("@/utils", () => ({
     analyzeComment: (...args: unknown[]) => mockAnalyzeComment(...args),
 }));
 
-jest.mock("@/app/(main)/recipes/[slug]/parts/Comments/utils", () => ({
+jest.mock("@/app/(main)/recipes/[slug]/sections/DiscussionSection/Comments/utils", () => ({
     checkCommentCooldown: (...args: unknown[]) => mockCheckCommentCooldown(...args),
 }));
 
