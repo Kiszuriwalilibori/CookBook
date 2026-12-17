@@ -1,25 +1,27 @@
-/*
- * Testy sprawdzają:
- * - domyślny adres /recipes pozycji „Przepisy”, gdy brak zapamiętanego URL,
- * - dynamiczną aktualizację href pozycji „Przepisy” po zmianie store'a,
- * - wywołanie ręcznej hydratacji store'a po zamontowaniu hooka useNavItems.
- */
-
 import { act, renderHook } from "@testing-library/react";
 
 import { useNavItems } from "./useNavItems";
 import { useFavoritesStore } from "@/stores/useFavoritesStore";
 import { useLastRecipesStore } from "@/stores/useLastRecipesStore";
 
+const mockUsePathname = jest.fn();
+
+jest.mock("next/navigation", () => ({
+    usePathname: () => mockUsePathname(),
+}));
+
 describe("useNavItems", () => {
     beforeEach(() => {
         sessionStorage.clear();
 
+        mockUsePathname.mockReturnValue("/");
+
         useLastRecipesStore.setState({
-            lastRecipesUrl: null,
+            lastRecipesListUrl: null,
+            lastRecipeDetailUrl: null,
+            lastRecipesView: null,
         });
 
-        sessionStorage.clear();
         useFavoritesStore.getState().reset();
     });
 
@@ -35,11 +37,59 @@ describe("useNavItems", () => {
         expect(recipesItem?.href).toBe("/recipes");
     });
 
-    it("updates the recipes href when the stored URL changes", () => {
+    it("uses the last visited detail URL outside the recipes section", () => {
+        useLastRecipesStore.setState({
+            lastRecipesListUrl: "/recipes?category=dinner",
+            lastRecipeDetailUrl: "/recipes/example-recipe",
+            lastRecipesView: "detail",
+        });
+
+        const { result } = renderHook(() => useNavItems());
+
+        const recipesItem = result.current.find(item => item.label === "Przepisy");
+
+        expect(recipesItem?.href).toBe("/recipes/example-recipe");
+    });
+
+    it("uses the last visited list URL outside the recipes section", () => {
+        useLastRecipesStore.setState({
+            lastRecipesListUrl: "/recipes?category=dinner",
+            lastRecipeDetailUrl: "/recipes/example-recipe",
+            lastRecipesView: "list",
+        });
+
+        const { result } = renderHook(() => useNavItems());
+
+        const recipesItem = result.current.find(item => item.label === "Przepisy");
+
+        expect(recipesItem?.href).toBe("/recipes?category=dinner");
+    });
+
+    it("uses the list URL when currently inside the recipes section", () => {
+        mockUsePathname.mockReturnValue("/recipes/example-recipe");
+
+        useLastRecipesStore.setState({
+            lastRecipesListUrl: "/recipes?category=dinner",
+            lastRecipeDetailUrl: "/recipes/example-recipe",
+            lastRecipesView: "detail",
+        });
+
+        const { result } = renderHook(() => useNavItems());
+
+        const recipesItem = result.current.find(item => item.label === "Przepisy");
+
+        expect(recipesItem?.href).toBe("/recipes?category=dinner");
+    });
+
+    it("updates the recipes href when the store changes", () => {
         const { result } = renderHook(() => useNavItems());
 
         act(() => {
-            useLastRecipesStore.getState().setLastRecipesUrl("/recipes/example-recipe");
+            useLastRecipesStore.setState({
+                lastRecipesListUrl: "/recipes?category=lunch",
+                lastRecipeDetailUrl: "/recipes/example-recipe",
+                lastRecipesView: "detail",
+            });
         });
 
         const recipesItem = result.current.find(item => item.label === "Przepisy");

@@ -18,64 +18,112 @@ describe("useLastRecipesStore", () => {
         sessionStorage.clear();
 
         useLastRecipesStore.setState({
-            lastRecipesUrl: null,
+            lastRecipesListUrl: null,
+            lastRecipeDetailUrl: null,
+            lastRecipesView: null,
         });
 
         sessionStorage.clear();
     });
 
-    it("initializes with a null lastRecipesUrl", () => {
-        expect(useLastRecipesStore.getState().lastRecipesUrl).toBeNull();
+    it("initializes with null values", () => {
+        const state = useLastRecipesStore.getState();
+
+        expect(state.lastRecipesListUrl).toBeNull();
+        expect(state.lastRecipeDetailUrl).toBeNull();
+        expect(state.lastRecipesView).toBeNull();
     });
 
-    it("persists the last recipes URL in sessionStorage", () => {
-        const url = "/recipes?tags=vegetarian";
-
+    it("persists all recipes navigation data in sessionStorage", () => {
         act(() => {
-            useLastRecipesStore.getState().setLastRecipesUrl(url);
+            const store = useLastRecipesStore.getState();
+
+            store.setLastRecipesListUrl("/recipes?tags=vegetarian");
+            store.setLastRecipeDetailUrl("/recipes/example-recipe");
+            store.setLastRecipesView("detail");
         });
 
         const storedValue = sessionStorage.getItem(STORAGE_KEY);
 
         expect(storedValue).not.toBeNull();
-        expect(JSON.parse(storedValue!).state.lastRecipesUrl).toBe(url);
+
+        const persistedState = JSON.parse(storedValue!).state;
+
+        expect(persistedState.lastRecipesListUrl).toBe("/recipes?tags=vegetarian");
+        expect(persistedState.lastRecipeDetailUrl).toBe("/recipes/example-recipe");
+        expect(persistedState.lastRecipesView).toBe("detail");
     });
 
-    it("restores the last recipes URL after manual rehydration", async () => {
-        const url = "/recipes/example-recipe";
-
+    it("restores all navigation data after manual rehydration", async () => {
         sessionStorage.setItem(
             STORAGE_KEY,
             JSON.stringify({
                 state: {
-                    lastRecipesUrl: url,
+                    lastRecipesListUrl: "/recipes?tags=vegetarian",
+                    lastRecipeDetailUrl: "/recipes/example-recipe",
+                    lastRecipesView: "detail",
                 },
                 version: 0,
             })
         );
 
-        expect(useLastRecipesStore.getState().lastRecipesUrl).toBeNull();
+        expect(useLastRecipesStore.getState().lastRecipesListUrl).toBeNull();
 
         await act(async () => {
             await useLastRecipesStore.persist.rehydrate();
         });
 
-        expect(useLastRecipesStore.getState().lastRecipesUrl).toBe(url);
+        const state = useLastRecipesStore.getState();
+
+        expect(state.lastRecipesListUrl).toBe("/recipes?tags=vegetarian");
+        expect(state.lastRecipeDetailUrl).toBe("/recipes/example-recipe");
+        expect(state.lastRecipesView).toBe("detail");
     });
 
-    it("clears the last recipes URL", () => {
+    it("does not automatically rehydrate the store", () => {
+        sessionStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({
+                state: {
+                    lastRecipesListUrl: "/recipes?tags=vegetarian",
+                    lastRecipeDetailUrl: null,
+                    lastRecipesView: "list",
+                },
+                version: 0,
+            })
+        );
+
+        expect(useLastRecipesStore.getState().lastRecipesListUrl).toBeNull();
+    });
+
+    it("clears all navigation data and persists the cleared state", () => {
         act(() => {
-            useLastRecipesStore.getState().setLastRecipesUrl("/recipes/example-recipe");
+            const store = useLastRecipesStore.getState();
+
+            store.setLastRecipesListUrl("/recipes?tags=vegetarian");
+            store.setLastRecipeDetailUrl("/recipes/example-recipe");
+            store.setLastRecipesView("detail");
         });
 
         act(() => {
-            useLastRecipesStore.getState().setLastRecipesUrl(null);
+            const store = useLastRecipesStore.getState();
+
+            store.setLastRecipesListUrl(null);
+            store.setLastRecipeDetailUrl(null);
+            store.setLastRecipesView(null);
         });
 
-        expect(useLastRecipesStore.getState().lastRecipesUrl).toBeNull();
+        const state = useLastRecipesStore.getState();
+
+        expect(state.lastRecipesListUrl).toBeNull();
+        expect(state.lastRecipeDetailUrl).toBeNull();
+        expect(state.lastRecipesView).toBeNull();
 
         const storedValue = sessionStorage.getItem(STORAGE_KEY);
+        const persistedState = JSON.parse(storedValue!).state;
 
-        expect(JSON.parse(storedValue!).state.lastRecipesUrl).toBeNull();
+        expect(persistedState.lastRecipesListUrl).toBeNull();
+        expect(persistedState.lastRecipeDetailUrl).toBeNull();
+        expect(persistedState.lastRecipesView).toBeNull();
     });
 });

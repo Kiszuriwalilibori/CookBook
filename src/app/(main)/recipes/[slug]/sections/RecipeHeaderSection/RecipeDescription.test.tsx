@@ -118,7 +118,7 @@ describe("RecipeDescription", () => {
             />
         );
 
-        expect(screen.getByTestId("recipe-description-content")).toBeInTheDocument();
+        expect(screen.getByText("Description content")).toBeInTheDocument();
     });
 
     it("does not render Portable Text content when missing", () => {
