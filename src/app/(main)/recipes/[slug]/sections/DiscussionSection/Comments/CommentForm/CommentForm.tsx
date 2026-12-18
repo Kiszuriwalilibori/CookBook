@@ -5,7 +5,6 @@ import { RefObject, useState, useId } from "react";
 import { Box, TextField, Button, Paper, FormLabel, FormControlLabel, Checkbox, Collapse } from "@mui/material";
 
 import { useIsAdminLogged } from "@/stores";
-import { COMMENT_VALIDATION_RULES } from "./commentValidationRules";
 
 import { Honeypot } from "./Honeypot";
 import { ValidationErrorBox } from "./ValidationErrorBox";
@@ -14,10 +13,11 @@ import { CommentFormCancelButton } from "./CommentFormCancelButton";
 
 import { useMessage } from "@/hooks";
 
-import { validateComment } from "./validateComment";
 import { errorMessages } from "./errorMessages";
 
 import { actionsBoxSx, characterHintSx, collapseSx, formLabelSx, paperSx, submitButtonSx, textFieldSx } from "./CommentForm.styles";
+import { COMMENT_VALIDATION_RULES } from "@/utils/commentValidation.ts/commentValidationRules";
+import validateComment from "@/utils/commentValidation.ts/validateComments";
 
 export interface CommentFormProps {
     /** Ref do pola tekstowego (używany m.in. do focusa po błędzie) */

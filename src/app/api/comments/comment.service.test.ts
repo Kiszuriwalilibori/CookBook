@@ -184,4 +184,119 @@ describe("createComment", () => {
 
         expect(result.comment).toEqual(mockCreate.mock.calls[0][0]);
     });
+    describe("input validation", () => {
+        it("rejects a non-object input", async () => {
+            await expect(createComment(null as unknown as CreateCommentInput)).rejects.toMatchObject({
+                code: "INVALID_INPUT",
+                status: 400,
+            });
+
+            expect(mockGetUserFromCookies).not.toHaveBeenCalled();
+        });
+
+        it("rejects a non-string content", async () => {
+            await expect(
+                createComment({
+                    ...validInput,
+                    content: 123 as unknown as string,
+                })
+            ).rejects.toMatchObject({
+                code: "MISSING_FIELDS",
+                status: 400,
+            });
+
+            expect(mockGetUserFromCookies).not.toHaveBeenCalled();
+        });
+
+        it("rejects an author shorter than the minimum", async () => {
+            await expect(
+                createComment({
+                    ...validInput,
+                    author: "A",
+                })
+            ).rejects.toMatchObject({
+                code: "INVALID_COMMENT",
+                status: 400,
+            });
+
+            expect(mockGetUserFromCookies).not.toHaveBeenCalled();
+        });
+
+        it("rejects an author longer than the maximum", async () => {
+            await expect(
+                createComment({
+                    ...validInput,
+                    author: "A".repeat(41),
+                })
+            ).rejects.toMatchObject({
+                code: "INVALID_COMMENT",
+                status: 400,
+            });
+        });
+
+        it("rejects content longer than the maximum", async () => {
+            await expect(
+                createComment({
+                    ...validInput,
+                    content: "abcde".repeat(201),
+                })
+            ).rejects.toMatchObject({
+                code: "INVALID_COMMENT",
+                status: 400,
+            });
+
+            expect(mockAnalyzeComment).not.toHaveBeenCalled();
+            expect(mockCreate).not.toHaveBeenCalled();
+        });
+
+        it("rejects content containing HTML", async () => {
+            await expect(
+                createComment({
+                    ...validInput,
+                    content: "Dobry przepis <script>alert(1)</script>",
+                })
+            ).rejects.toMatchObject({
+                code: "INVALID_COMMENT",
+                status: 400,
+            });
+        });
+
+        it("rejects content containing a banned word", async () => {
+            await expect(
+                createComment({
+                    ...validInput,
+                    content: "To jest casino",
+                })
+            ).rejects.toMatchObject({
+                code: "INVALID_COMMENT",
+                status: 400,
+            });
+        });
+
+        it("rejects a non-string parentId", async () => {
+            await expect(
+                createComment({
+                    ...validInput,
+                    parentId: 123 as unknown as string,
+                })
+            ).rejects.toMatchObject({
+                code: "INVALID_INPUT",
+                status: 400,
+            });
+
+            expect(mockGetDocument).not.toHaveBeenCalled();
+        });
+
+        it("rejects a non-string website", async () => {
+            await expect(
+                createComment({
+                    ...validInput,
+                    website: 123 as unknown as string,
+                })
+            ).rejects.toMatchObject({
+                code: "INVALID_INPUT",
+                status: 400,
+            });
+        });
+    });
 });

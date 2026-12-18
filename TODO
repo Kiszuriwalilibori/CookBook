@@ -361,6 +361,4 @@ nazwa goodSummary jest kiepska, lepsze by było publicSummary
 
 useFingerprits - tam jest cała notatka o todo
 
-
-
-import COMMENT_VALIDATION_RULES  jest dziwnie skonstruowany - powinien być gdzieś wysoko źródło chyba
+Czy aby nie powinno być opcji uzuwania komentarzy własnych?

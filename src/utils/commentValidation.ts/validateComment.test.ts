@@ -9,8 +9,9 @@
  * - uppercase ratio validation,
  * - empty content validation.
  */
+
 import { COMMENT_VALIDATION_RULES } from "./commentValidationRules";
-import { validateComment } from "./validateComment";
+import validateComment from "./validateComments";
 
 const { author: authorRules, content: contentRules, shortContent: shortContentRules } = COMMENT_VALIDATION_RULES;
 
