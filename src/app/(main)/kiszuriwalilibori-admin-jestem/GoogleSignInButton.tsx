@@ -11,6 +11,9 @@ import { useGoogleSignIn } from "@/hooks";
 
 import { closeButtonSx, googleSignInPaperSx, googleSignInStatusSx, signinButtonWrapperStyles } from "./GoogleSignInButton.styles";
 
+export const GOOGLE_INITIALIZATION_POLL_INTERVAL_MS = 100;
+export const GOOGLE_SIGN_IN_BUTTON_TIMEOUT_MS = 30000;
+
 export default function GoogleSignInButton() {
     const isAdminLogged = useIsAdminLogged();
     const [visible, setVisible] = useState(true);
@@ -20,7 +23,7 @@ export default function GoogleSignInButton() {
     useEffect(() => {
         const timer = setTimeout(() => {
             setVisible(false);
-        }, 100000000);
+        }, GOOGLE_SIGN_IN_BUTTON_TIMEOUT_MS);
 
         return () => clearTimeout(timer);
     }, []);
@@ -34,7 +37,7 @@ export default function GoogleSignInButton() {
                     setLoaded(true);
                     clearInterval(interval);
                 }
-            }, 100);
+            }, GOOGLE_INITIALIZATION_POLL_INTERVAL_MS);
 
             return () => clearInterval(interval);
         }
