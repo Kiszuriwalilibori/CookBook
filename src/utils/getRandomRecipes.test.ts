@@ -5,7 +5,7 @@
  * - obsługę pustego wyniku i błędów występujących podczas pobierania danych.
  */
 
-import { GET_RANDOM_RECIPES_ERROR } from "./getRandomRecipes";
+import { DEFAULT_RANDOM_RECIPES_COUNT, GET_RANDOM_RECIPES_ERROR } from "./getRandomRecipes";
 
 jest.mock("next-sanity", () => ({
     groq: jest.fn(),
@@ -54,7 +54,7 @@ describe("getRandomRecipes", () => {
             },
         ]);
 
-        const result = await getRandomRecipes(5);
+        const result = await getRandomRecipes(DEFAULT_RANDOM_RECIPES_COUNT);
 
         expect(result.ok).toBe(true);
 
@@ -93,47 +93,81 @@ describe("getRandomRecipes", () => {
         }
     });
 
-    it("limits number of recipes", async () => {
-        (client.fetch as jest.Mock).mockResolvedValue([
-            {
-                _id: "1",
-                slug: "recipe-1",
-                image: {
-                    _type: "image",
-                    asset: { _ref: "image-1" },
-                },
-            },
-            {
-                _id: "2",
-                slug: "recipe-2",
-                image: {
-                    _type: "image",
-                    asset: { _ref: "image-2" },
-                },
-            },
-            {
-                _id: "3",
-                slug: "recipe-3",
-                image: {
-                    _type: "image",
-                    asset: { _ref: "image-3" },
-                },
-            },
-        ]);
+    // it("limits number of recipes", async () => {
+    //     (client.fetch as jest.Mock).mockResolvedValue([
+    //         {
+    //             _id: "1",
+    //             slug: "recipe-1",
+    //             image: {
+    //                 _type: "image",
+    //                 asset: { _ref: "image-1" },
+    //             },
+    //         },
+    //         {
+    //             _id: "2",
+    //             slug: "recipe-2",
+    //             image: {
+    //                 _type: "image",
+    //                 asset: { _ref: "image-2" },
+    //             },
+    //         },
+    //         {
+    //             _id: "3",
+    //             slug: "recipe-3",
+    //             image: {
+    //                 _type: "image",
+    //                 asset: { _ref: "image-3" },
+    //             },
+    //         },
+    //     ]);
 
-        const result = await getRandomRecipes(2);
+    //     const result = await getRandomRecipes(2);
+
+    //     expect(result.ok).toBe(true);
+
+    //     if (result.ok) {
+    //         expect(result.data).toHaveLength(2);
+    //     }
+    // });
+    it("uses the default number of recipes when count is not provided", async () => {
+        const recipes = Array.from({ length: DEFAULT_RANDOM_RECIPES_COUNT + 2 }, (_, index) => ({
+            _id: String(index + 1),
+            slug: `recipe-${index + 1}`,
+        }));
+
+        (client.fetch as jest.Mock).mockResolvedValue(recipes);
+
+        const result = await getRandomRecipes();
 
         expect(result.ok).toBe(true);
 
         if (result.ok) {
-            expect(result.data).toHaveLength(2);
+            expect(result.data).toHaveLength(DEFAULT_RANDOM_RECIPES_COUNT);
         }
     });
 
+    it("uses the provided count instead of the default number", async () => {
+        const customCount = DEFAULT_RANDOM_RECIPES_COUNT + 1;
+
+        const recipes = Array.from({ length: customCount + 2 }, (_, index) => ({
+            _id: String(index + 1),
+            slug: `recipe-${index + 1}`,
+        }));
+
+        (client.fetch as jest.Mock).mockResolvedValue(recipes);
+
+        const result = await getRandomRecipes(customCount);
+
+        expect(result.ok).toBe(true);
+
+        if (result.ok) {
+            expect(result.data).toHaveLength(customCount);
+        }
+    });
     it("returns error ApiResponse when Sanity fails", async () => {
         (client.fetch as jest.Mock).mockRejectedValue(new Error("Sanity error"));
 
-        const result = await getRandomRecipes(5);
+        const result = await getRandomRecipes(DEFAULT_RANDOM_RECIPES_COUNT);
 
         expect(result.ok).toBe(false);
 
@@ -145,7 +179,7 @@ describe("getRandomRecipes", () => {
     it("returns empty data when there are no recipes", async () => {
         (client.fetch as jest.Mock).mockResolvedValue([]);
 
-        const result = await getRandomRecipes(5);
+        const result = await getRandomRecipes(DEFAULT_RANDOM_RECIPES_COUNT);
 
         expect(result).toEqual({
             ok: true,

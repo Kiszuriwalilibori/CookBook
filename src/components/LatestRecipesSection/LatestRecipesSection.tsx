@@ -2,7 +2,7 @@ import React from "react";
 import { Box, Typography } from "@mui/material";
 import RecipeCard from "@/components/RecipeCard/RecipeCard";
 import { styles } from "./LatestRecipeSection.styles";
-import getLatestRecipes from "@/utils/getLatestRecipes";
+import getLatestRecipes from "./getLatestRecipes";
 
 export default async function LatestRecipesSection() {
     try {

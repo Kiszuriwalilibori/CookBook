@@ -1,9 +1,12 @@
 import { Status, type Recipe } from "@/types";
-import client from "./client";
+import client from "../../utils/client";
 
-export default async function getTopRatedRecipes(limit = 6): Promise<Recipe[]> {
+const RECIPE_FETCH_BUFFER_MULTIPLIER = 3;
+const DEFAULT_RECIPES_LIMIT = 6;
+
+export default async function getTopRatedRecipes(limit = DEFAULT_RECIPES_LIMIT): Promise<Recipe[]> {
     // 🔥 Pobieramy WIĘCEJ niż potrzebujemy (buffer)
-    const bufferSize = limit * 3;
+    const bufferSize = limit * RECIPE_FETCH_BUFFER_MULTIPLIER;
     const recipes: Recipe[] = await client.fetch(
         `
         *[

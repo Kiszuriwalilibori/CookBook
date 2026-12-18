@@ -1,6 +1,7 @@
 // // utils/perspective.ts
 
 const API_URL = `https://commentanalyzer.googleapis.com/v1alpha1/comments:analyze?key=${process.env.PERSPECTIVE_COMMENT_ANALYZER_API_KEY}`;
+const COMMENT_MODERATION_THRESHOLD = 0.75;
 
 const CONFIG = {
     languages: ["pl", "en"],
@@ -36,7 +37,7 @@ export async function analyzeComment(text: string) {
     const maxScore = Math.max(toxicity, insult, threat);
 
     return {
-        valid: maxScore < 0.75,
+        valid: maxScore < COMMENT_MODERATION_THRESHOLD,
         score: maxScore,
         raw: scores,
     };

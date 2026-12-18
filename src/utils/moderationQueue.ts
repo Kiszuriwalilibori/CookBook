@@ -2,6 +2,8 @@
 import { writeClient } from "@/utils";
 import { analyzeComment } from "@/utils/perspective";
 
+const MODERATION_BATCH_SIZE = 10;
+
 type Job = {
     id: string;
     content: string;
@@ -22,7 +24,7 @@ setInterval(async () => {
 
     console.log(`[MODERATION] processing batch size: ${queue.length}`);
 
-    const batch = queue.splice(0, 10);
+    const batch = queue.splice(0, MODERATION_BATCH_SIZE);
 
     await Promise.all(batch.map(job => moderate(job)));
 }, 1000);

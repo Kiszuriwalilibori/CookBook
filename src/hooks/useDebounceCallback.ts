@@ -6,7 +6,9 @@ type DebounceOptions = {
     trailing?: boolean;
 };
 
-export function useDebouncedCallback<T extends (...args: unknown[]) => void>(fn: T, { delay = 400, leading = false, trailing = true }: DebounceOptions = {}) {
+const DEFAULT_DEBOUNCE_DELAY = 400;
+
+export function useDebouncedCallback<T extends (...args: unknown[]) => void>(fn: T, { delay = DEFAULT_DEBOUNCE_DELAY, leading = false, trailing = true }: DebounceOptions = {}) {
     const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
     const lastArgs = useRef<Parameters<T> | null>(null);
     const hasCalledLeading = useRef(false);

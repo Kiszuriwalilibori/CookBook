@@ -3,7 +3,7 @@ import { Box, Typography } from "@mui/material";
 import { RecipeCard } from "@/components/RecipeCard/RecipeCard";
 
 import { styles } from "./TopRatedRecipesSection.styles";
-import getTopRatedRecipes from "@/utils/getTopRatedRecipes";
+import getTopRatedRecipes from "./getTopRatedRecipes";
 
 export default async function TopRatedRecipesSection() {
     try {

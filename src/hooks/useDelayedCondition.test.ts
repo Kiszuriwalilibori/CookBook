@@ -111,4 +111,35 @@ describe("useDelayedCondition", () => {
 
         expect(result.current).toBe(false);
     });
+    it("uses default delay and duration values", () => {
+        const { result, rerender } = renderHook(({ condition }) => useDelayedCondition(condition), {
+            initialProps: { condition: true },
+        });
+
+        act(() => {
+            jest.advanceTimersByTime(499);
+        });
+
+        expect(result.current).toBe(false);
+
+        act(() => {
+            jest.advanceTimersByTime(1);
+        });
+
+        expect(result.current).toBe(true);
+
+        rerender({ condition: false });
+
+        act(() => {
+            jest.advanceTimersByTime(999);
+        });
+
+        expect(result.current).toBe(true);
+
+        act(() => {
+            jest.advanceTimersByTime(1);
+        });
+
+        expect(result.current).toBe(false);
+    });
 });

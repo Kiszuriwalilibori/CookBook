@@ -6,10 +6,10 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
 import LatestRecipesSection from "./LatestRecipesSection";
-import getLatestRecipes from "@/utils/getLatestRecipes";
+import getLatestRecipes from "@/components/LatestRecipesSection/getLatestRecipes";
 import type { Recipe } from "@/types";
 
-jest.mock("@/utils/getLatestRecipes", () => ({
+jest.mock("./getLatestRecipes", () => ({
     __esModule: true,
     default: jest.fn(),
 }));

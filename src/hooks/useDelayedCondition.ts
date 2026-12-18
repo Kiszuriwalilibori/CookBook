@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const DELAY = 500;
-const DURATION = 1000;
+const DEFAULT_DELAY = 500;
+const DEFAULT_DURATION = 1000;
 
-export const useDelayedCondition = (condition: boolean, delay = DELAY, duration = DURATION) => {
+export const useDelayedCondition = (condition: boolean, delay = DEFAULT_DELAY, duration = DEFAULT_DURATION) => {
     const [delayedCondition, setDelayedCondition] = useState(false);
     const delayTimeout = useRef(undefined as undefined | NodeJS.Timeout);
     const startTime = useRef(undefined as undefined | number);

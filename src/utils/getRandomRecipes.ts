@@ -36,7 +36,10 @@ function shuffle<T>(arr: T[]) {
  *  - posiada description.image.asset
  *  - zwraca gotowy imageUrl dla karuzeli
  */
-export async function getRandomRecipes(count = 5): Promise<ApiResponse<MinimalRecipe[]>> {
+
+export const DEFAULT_RANDOM_RECIPES_COUNT = 5;
+
+export async function getRandomRecipes(count = DEFAULT_RANDOM_RECIPES_COUNT): Promise<ApiResponse<MinimalRecipe[]>> {
     try {
         const statuses = REGULAR_USER_STATUSES.map(s => String(s).toLowerCase());
 
