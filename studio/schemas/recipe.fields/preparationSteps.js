@@ -1,5 +1,6 @@
 // recipe.fields/preparationSteps.js
 import PreparationStepsInput from '../../components/PreparationStepsInput'
+const PREVIEW_TEXT_MAX_LENGTH = 120
 
 export default {
   name: 'preparationSteps',
@@ -99,7 +100,8 @@ export default {
                 .join('')
             }
           }
-          if (text.length > 120) text = text.slice(0, 120).trim() + '…'
+          if (text.length > PREVIEW_TEXT_MAX_LENGTH)
+            text = text.slice(0, PREVIEW_TEXT_MAX_LENGTH).trim() + '…'
 
           return {
             title: text || '(pusty krok)',
