@@ -77,6 +77,7 @@ export default function CommentForm({ textAreaRef, formContainerRef, commentId, 
     const validation = validateComment({
         author: isAdminLogged ? "Piotr" : author.trim(),
         content,
+        isShortComment,
     });
 
     function resetForm() {
@@ -105,12 +106,7 @@ export default function CommentForm({ textAreaRef, formContainerRef, commentId, 
             return;
         }
 
-        const result = validateComment({
-            author: isAdminLogged ? "Piotr" : author.trim(),
-            content,
-        });
-
-        if (!result.isValid) {
+        if (!validation.isValid) {
             setContentShowErrors(true);
             return;
         }

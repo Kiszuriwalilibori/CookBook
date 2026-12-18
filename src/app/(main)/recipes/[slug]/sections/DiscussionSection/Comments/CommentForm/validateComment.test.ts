@@ -1,10 +1,23 @@
+/**
+ * Tests for comment validation.
+ *
+ * Covers:
+ * - author length validation,
+ * - regular and short comment content length limits,
+ * - repeated character detection,
+ * - link validation,
+ * - uppercase ratio validation,
+ * - empty content validation.
+ */
 import { COMMENT_VALIDATION_RULES } from "./commentValidationRules";
 import { validateComment } from "./validateComment";
 
-const { author: authorRules, content: contentRules } = COMMENT_VALIDATION_RULES;
+const { author: authorRules, content: contentRules, shortContent: shortContentRules } = COMMENT_VALIDATION_RULES;
 
 const validAuthor = "A".repeat(authorRules.minLength);
 const validContent = "a".repeat(contentRules.minLength);
+
+const createValidContent = (length: number) => "abcde".repeat(Math.ceil(length / 5)).slice(0, length);
 
 describe("validateComment", () => {
     describe("author length", () => {
@@ -46,40 +59,78 @@ describe("validateComment", () => {
     });
 
     describe("content length", () => {
-        it("rejects content shorter than the minimum", () => {
-            const result = validateComment({
-                author: validAuthor,
-                content: "a".repeat(contentRules.minLength - 1),
+        describe("regular comment", () => {
+            it("rejects content shorter than the minimum", () => {
+                const result = validateComment({
+                    author: validAuthor,
+                    content: "a".repeat(contentRules.minLength - 1),
+                });
+
+                expect(result.contentErrors).toContain("content_too_short");
             });
 
-            expect(result.contentErrors).toContain("content_too_short");
+            it("accepts content at the minimum length", () => {
+                const result = validateComment({
+                    author: validAuthor,
+                    content: validContent,
+                });
+
+                expect(result.contentErrors).not.toContain("content_too_short");
+            });
+
+            it("accepts content at the maximum length", () => {
+                const result = validateComment({
+                    author: validAuthor,
+                    content: createValidContent(contentRules.maxLength),
+                });
+
+                expect(result.contentErrors).not.toContain("content_too_long");
+                expect(result.isValid).toBe(true);
+            });
+
+            it("rejects content longer than the maximum", () => {
+                const result = validateComment({
+                    author: validAuthor,
+                    content: createValidContent(contentRules.maxLength + 1),
+                });
+
+                expect(result.contentErrors).toContain("content_too_long");
+                expect(result.isValid).toBe(false);
+            });
         });
 
-        it("accepts content at the minimum length", () => {
-            const result = validateComment({
-                author: validAuthor,
-                content: validContent,
+        describe("short comment", () => {
+            it("accepts content at the short comment maximum length", () => {
+                const result = validateComment({
+                    author: validAuthor,
+                    content: createValidContent(shortContentRules.maxLength),
+                    isShortComment: true,
+                });
+
+                expect(result.contentErrors).not.toContain("content_too_long");
+                expect(result.isValid).toBe(true);
             });
 
-            expect(result.contentErrors).not.toContain("content_too_short");
-        });
+            it("rejects content longer than the short comment maximum", () => {
+                const result = validateComment({
+                    author: validAuthor,
+                    content: createValidContent(shortContentRules.maxLength + 1),
+                    isShortComment: true,
+                });
 
-        it("accepts content at the maximum length", () => {
-            const result = validateComment({
-                author: validAuthor,
-                content: "a".repeat(contentRules.maxLength),
+                expect(result.contentErrors).toContain("content_too_long");
+                expect(result.isValid).toBe(false);
             });
 
-            expect(result.contentErrors).not.toContain("content_too_long");
-        });
+            it("accepts content longer than the short comment limit when regular mode is used", () => {
+                const result = validateComment({
+                    author: validAuthor,
+                    content: createValidContent(shortContentRules.maxLength + 1),
+                });
 
-        it("rejects content longer than the maximum", () => {
-            const result = validateComment({
-                author: validAuthor,
-                content: "a".repeat(contentRules.maxLength + 1),
+                expect(result.contentErrors).not.toContain("content_too_long");
+                expect(result.isValid).toBe(true);
             });
-
-            expect(result.contentErrors).toContain("content_too_long");
         });
     });
 
