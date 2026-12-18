@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useId } from "react";
+import { DEFAULT_AUTOPLAY_INTERVAL_MS } from "../Carousel/carousel.constants";
 
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
@@ -76,7 +77,7 @@ export default function SliderServer({ initialSlides = [], error = null }: Slide
                 </div>
             </div>
 
-            <SliderClient viewportId={viewportId} intervalMs={5000} error={error} />
+            <SliderClient viewportId={viewportId} intervalMs={DEFAULT_AUTOPLAY_INTERVAL_MS} error={error} />
         </section>
     );
 }

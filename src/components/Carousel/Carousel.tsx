@@ -19,6 +19,8 @@ import CarouselItem from "./Carousel.item";
 import { Slide } from "./Carousel.types";
 import { useCarouselSlides } from "./useCarouselSlides";
 
+import { DEFAULT_AUTOPLAY_INTERVAL_MS, DEFAULT_CAROUSEL_RECIPE_COUNT } from "./carousel.constants";
+
 interface CarouselProps {
     count?: number;
     intervalMs?: number;
@@ -28,7 +30,7 @@ interface CarouselProps {
 export const DELAY = 500;
 export const DURATION = 1000;
 
-export default function Carousel({ count = 5, intervalMs = 5000, initialSlides = null }: CarouselProps) {
+export default function Carousel({ count = DEFAULT_CAROUSEL_RECIPE_COUNT, intervalMs = DEFAULT_AUTOPLAY_INTERVAL_MS, initialSlides = null }: CarouselProps) {
     const { items, status } = useCarouselSlides({
         count,
         initialSlides,

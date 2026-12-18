@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import EmblaCarousel from "embla-carousel";
 import useMessage from "@/hooks/useMessage";
+import { DEFAULT_AUTOPLAY_INTERVAL_MS } from "../Carousel/carousel.constants";
 
 interface SliderClientProps {
     viewportId: string;
@@ -10,7 +11,7 @@ interface SliderClientProps {
     error?: string | null;
 }
 
-export default function SliderClient({ viewportId, intervalMs = 5000, error }: SliderClientProps) {
+export default function SliderClient({ viewportId, intervalMs = DEFAULT_AUTOPLAY_INTERVAL_MS, error }: SliderClientProps) {
     const showMessage = useMessage();
 
     useEffect(() => {
