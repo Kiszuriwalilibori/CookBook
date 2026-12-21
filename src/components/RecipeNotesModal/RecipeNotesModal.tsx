@@ -17,14 +17,14 @@ interface Props {
     initialRecipeNotes?: string;
     recipeId: string;
 }
-
+const FADE_TRANSITION_DURATION_MS = 600;
 export const NOTES_SAVE_STATUS_ID = "notes-save-status";
 
 export const RecipeNotesModal = ({ open, onClose, initialRecipeNotes = "", recipeId }: Props) => {
     const [recipeNotes, setRecipeNotes] = useState(initialRecipeNotes);
     const [saving, setSaving] = useState(false);
     const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
-    const textFieldRef = useRecipeNotesModalFocus(open);
+    const { inputRef: textFieldRef, focusInput } = useRecipeNotesModalFocus();
     const router = useRouter();
     const prefersReducedMotion = useReducedMotion();
     const handleApiResponseError = useApiResponseErrorHandler();
@@ -125,11 +125,11 @@ export const RecipeNotesModal = ({ open, onClose, initialRecipeNotes = "", recip
                 disableEnforceFocus
                 slotProps={{
                     backdrop: {
-                        timeout: prefersReducedMotion ? 0 : 600,
+                        timeout: prefersReducedMotion ? 0 : FADE_TRANSITION_DURATION_MS,
                     },
                 }}
             >
-                <Fade in={open} timeout={prefersReducedMotion ? 0 : 600}>
+                <Fade onEntered={focusInput} in={open} timeout={prefersReducedMotion ? 0 : FADE_TRANSITION_DURATION_MS}>
                     <Box sx={modalStyles} role="dialog" aria-modal="true" aria-labelledby="notes-modal-title" tabIndex={-1}>
                         <Box id="notes-modal-title" sx={visuallyHidden}>
                             Notatki do przepisu

@@ -1,32 +1,20 @@
-import { useEffect, useRef } from "react";
+import { useCallback, useRef } from "react";
 
-export const useRecipeNotesModalFocus = (open: boolean, delay = 100) => {
+export const useRecipeNotesModalFocus = () => {
     const inputRef = useRef<HTMLTextAreaElement | HTMLInputElement | null>(null);
 
-    const hasOpenedOnce = useRef(false);
+    const focusInput = useCallback(() => {
+        const input = inputRef.current;
 
-    useEffect(() => {
-        if (!open || hasOpenedOnce.current) {
+        if (!input) {
             return;
         }
 
-        hasOpenedOnce.current = true;
+        input.focus();
 
-        const timeoutId = setTimeout(() => {
-            const input = inputRef.current;
+        const length = input.value.length;
+        input.setSelectionRange(length, length);
+    }, []);
 
-            if (!input) {
-                return;
-            }
-
-            input.focus();
-
-            const length = input.value.length;
-            input.setSelectionRange(length, length);
-        }, delay);
-
-        return () => clearTimeout(timeoutId);
-    }, [open, delay]);
-
-    return inputRef;
+    return { inputRef, focusInput };
 };
