@@ -28,6 +28,9 @@ interface RecipeRatingWidgetProps {
 
 const RATING_DIALOG_MESSAGE = (date: string, rating: number | undefined, pendingRating: RatingValue | null) => `Twoja ocena tego przepisu z dnia ${date} to ${rating}⭐. Czy chcesz zmienić ją na ${pendingRating}⭐?`;
 
+const RATING_FEEDBACK_DURATION_MS = 5000;
+const RATING_DIALOG_TRANSITION_DURATION_MS = 700;
+
 export function RecipeRatingWidget({ recipeId, averageRating, totalRatings, onRatingUpdated }: RecipeRatingWidgetProps) {
     const [rating, setRating] = useState<RatingValue | 0>(0);
     const [isLoading, setIsLoading] = useState(false);
@@ -48,7 +51,7 @@ export function RecipeRatingWidget({ recipeId, averageRating, totalRatings, onRa
         setTimeout(() => {
             setShowThanks(false);
             setMessage(null);
-        }, 5000);
+        }, RATING_FEEDBACK_DURATION_MS);
     };
 
     const fingerprintHash = useFingerprint();
@@ -168,7 +171,6 @@ export function RecipeRatingWidget({ recipeId, averageRating, totalRatings, onRa
                 </Box>
             )}
 
-            {/* {error && <Typography sx={errorSx}>{error}</Typography>} */}
             {showThanks && <Typography sx={successSx}>{message}</Typography>}
 
             <Dialog
@@ -176,7 +178,7 @@ export function RecipeRatingWidget({ recipeId, averageRating, totalRatings, onRa
                 onClose={handleOverwriteCancel}
                 slotProps={{
                     transition: {
-                        timeout: prefersReducedMotion ? 0 : 700,
+                        timeout: prefersReducedMotion ? 0 : RATING_DIALOG_TRANSITION_DURATION_MS,
                     },
                 }}
             >

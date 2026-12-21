@@ -1,7 +1,8 @@
 "use client";
 import { useCallback, useRef, useEffect, useState } from "react";
-
-export function useLikeAnimation(duration: number = 300) {
+const LIKE_VIBRATION_DURATION_MS = 10;
+const DEFAULT_LIKE_ANIMATION_DURATION_MS = 300;
+export function useLikeAnimation(duration: number = DEFAULT_LIKE_ANIMATION_DURATION_MS) {
     const [animateLike, setAnimateLike] = useState(false);
     const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -12,7 +13,7 @@ export function useLikeAnimation(duration: number = 300) {
         }
 
         setAnimateLike(true);
-        navigator.vibrate?.(10);
+        navigator.vibrate?.(LIKE_VIBRATION_DURATION_MS);
 
         timeoutRef.current = setTimeout(() => {
             setAnimateLike(false);

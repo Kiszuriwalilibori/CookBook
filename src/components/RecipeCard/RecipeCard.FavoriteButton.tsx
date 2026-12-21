@@ -17,7 +17,7 @@ interface RecipeCardFavoriteButtonProps {
 export const RecipeCardFavoriteButton = React.memo(function RecipeCardFavoriteButton({ disabled, isFavorite, onClick, isLoading }: RecipeCardFavoriteButtonProps) {
     const isUserSet = useIsUserSet();
 
-    const showLoading = useDelayedCondition(isLoading, 500, 1000);
+    const showLoading = useDelayedCondition(isLoading);
 
     if (!isUserSet) return null;
     return (

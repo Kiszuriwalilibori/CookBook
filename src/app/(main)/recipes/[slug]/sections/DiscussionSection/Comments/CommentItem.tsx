@@ -42,7 +42,7 @@ export default function CommentItem({ comment, recipeId, depth = 0, handleAddCom
     const isAdminComment = comment.isAdmin === true;
     const isOwnComment = checkIsOwnComment(fingerprint, comment.fingerprint);
 
-    const { animateLike, triggerLikeAnimation } = useLikeAnimation(300);
+    const { animateLike, triggerLikeAnimation } = useLikeAnimation();
 
     // =========================
     // LIKE HOOK

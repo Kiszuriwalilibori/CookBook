@@ -11,7 +11,7 @@ type LikeItButtonProps = {
     animate: boolean;
     onLike: () => void;
 };
-
+const LIKE_COUNTER_ANIMATION_DURATION_MS = 200;
 export function LikeItButton({ alreadyLiked, likesCount, isLiking, animate, onLike }: LikeItButtonProps) {
     const [animateCounter, setAnimateCounter] = useState(false);
     const prefersReducedMotion = useReducedMotion();
@@ -19,7 +19,7 @@ export function LikeItButton({ alreadyLiked, likesCount, isLiking, animate, onLi
     useEffect(() => {
         if (animate) {
             setAnimateCounter(true);
-            const t = setTimeout(() => setAnimateCounter(false), 200);
+            const t = setTimeout(() => setAnimateCounter(false), LIKE_COUNTER_ANIMATION_DURATION_MS);
             return () => clearTimeout(t);
         }
     }, [animate]);

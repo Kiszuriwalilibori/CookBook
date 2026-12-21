@@ -3,6 +3,7 @@ import { writeClient } from "@/utils";
 import { analyzeComment } from "@/utils/perspective";
 
 const MODERATION_BATCH_SIZE = 10;
+const MODERATION_POLL_INTERVAL_MS = 1000;
 
 type Job = {
     id: string;
@@ -27,7 +28,7 @@ setInterval(async () => {
     const batch = queue.splice(0, MODERATION_BATCH_SIZE);
 
     await Promise.all(batch.map(job => moderate(job)));
-}, 1000);
+}, MODERATION_POLL_INTERVAL_MS);
 
 async function moderate(job: Job) {
     try {

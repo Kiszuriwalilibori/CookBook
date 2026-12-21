@@ -226,8 +226,6 @@ export default function CommentForm({ textAreaRef, formContainerRef, commentId, 
                         color="secondary"
                         sx={textFieldSx}
                     />
-
-                    {/* <Box sx={characterHintSx}>3–1000 znaków</Box> */}
                 </Box>
             </TextFieldRow>
 
