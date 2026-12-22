@@ -70,6 +70,71 @@ describe("RecipeSource", () => {
         expect(screen.getByText("Źródło: http://example.com")).toBeInTheDocument();
     });
 
+    it("renders private recipe notes for admin", () => {
+        mockedUseIsAdminLogged.mockReturnValue(true);
+
+        render(
+            <RecipeSource
+                recipe={{
+                    ...baseRecipe,
+                    notes: "Moje prywatne uwagi do przepisu",
+                }}
+            />
+        );
+
+        expect(screen.getByTestId("recipe-private-notes")).toHaveTextContent("Moje prywatne uwagi do przepisu");
+    });
+
+    it("does not render private notes for non-admin", () => {
+        mockedUseIsAdminLogged.mockReturnValue(false);
+
+        render(
+            <RecipeSource
+                recipe={{
+                    ...baseRecipe,
+                    notes: "Moje prywatne uwagi do przepisu",
+                }}
+            />
+        );
+
+        expect(screen.queryByTestId("recipe-private-notes")).not.toBeInTheDocument();
+    });
+
+    it("renders private notes without recipe source", () => {
+        mockedUseIsAdminLogged.mockReturnValue(true);
+
+        render(
+            <RecipeSource
+                recipe={{
+                    ...baseRecipe,
+                    notes: "Notatki bez źródła",
+                }}
+            />
+        );
+
+        expect(screen.getByTestId("recipe-private-notes")).toBeInTheDocument();
+        expect(screen.queryByTestId("recipe-source-content")).not.toBeInTheDocument();
+    });
+
+    it("renders both private notes and recipe source", () => {
+        mockedUseIsAdminLogged.mockReturnValue(true);
+
+        render(
+            <RecipeSource
+                recipe={{
+                    ...baseRecipe,
+                    notes: "Prywatne notatki",
+                    source: {
+                        url: "https://example.com",
+                    },
+                }}
+            />
+        );
+
+        expect(screen.getByTestId("recipe-private-notes")).toBeInTheDocument();
+        expect(screen.getByTestId("recipe-source-content")).toBeInTheDocument();
+    });
+
     it("renders combined source when no valid HTTP exists", () => {
         mockedUseIsAdminLogged.mockReturnValue(true);
 

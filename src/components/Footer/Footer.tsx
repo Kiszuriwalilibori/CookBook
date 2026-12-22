@@ -22,7 +22,7 @@ const Footer = () => {
                             Terms of Service
                         </MuiLink>
                         <MuiLink component={Link} href="/contact" color="common.black" variant="body2" sx={linkStyle}>
-                            Contact Us
+                            Contact me
                         </MuiLink>
                     </Box>
                 </Box>
