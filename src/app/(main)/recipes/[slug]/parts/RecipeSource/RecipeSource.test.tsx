@@ -3,6 +3,12 @@
  * - wyświetlanie źródła przepisu,
  * - uzależnienie widoczności informacji o źródle od uprawnień użytkownika,
  * - zachowanie komponentu w przypadku braku lub nieprawidłowych danych źródłowych.
+ * - dodano wyświetlanie prywatnych notatek do przepisu dla administratora
+ * - sprawdzono widoczność notatek wyłącznie dla administratora
+ * - sprawdzono wyświetlanie notatek bez dostępnego źródła przepisu
+ * - sprawdzono jednoczesne wyświetlanie notatek i źródła
+ * - sprawdzono pomijanie pustych notatek
+ * - zachowano dotychczasowe wyświetlanie źródła przepisu
  */
 
 import { render, screen } from "@testing-library/react";
